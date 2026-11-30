@@ -95,10 +95,18 @@ class NamedDependency implements ICacheDependency {
  * A logger that keeps what it is told.
  */
 class KeepingLogger implements ILogger {
-    readonly errors: string[] = [];
+    readonly told: Array<[level: string, message: string, context: Record<string, unknown> | null]> = [];
 
-    error(message: string): void {
-        this.errors.push(message);
+    error(message: string, context: Record<string, unknown> | null = null): void {
+        this.told.push(['error', message, context]);
+    }
+
+    log(message: string, context: Record<string, unknown> | null = null): void {
+        this.told.push(['log', message, context]);
+    }
+
+    warn(message: string, context: Record<string, unknown> | null = null): void {
+        this.told.push(['warn', message, context]);
     }
 }
 
@@ -327,11 +335,17 @@ dbDescribe('Dcore', () => {
         const first = await Dcore.cache()?.getOrSet('dcore.test', async () => await Dcore.connection().createCommand('SELECT 2').queryScalar());
         const kept = await Dcore.cache()?.getOrSet('dcore.test', async () => await Promise.resolve('not called'));
 
-        Dcore.logger()?.error('told');
+        Dcore.logger()?.error('failed', { table: 'contents' });
+        Dcore.logger()?.warn('careful');
+        Dcore.logger()?.log('done', { rows: 2 });
 
         expect(Number(first)).toBe(2);
         expect(kept).toBe(first);
-        expect(logger.errors).toEqual(['told']);
+        expect(logger.told).toEqual([
+            ['error', 'failed', { table: 'contents' }],
+            ['warn', 'careful', null],
+            ['log', 'done', { rows: 2 }],
+        ]);
         expect(Dcore.previewManager().isActive()).toBe(true);
         expect(Dcore.previewManager().getSimulateDate()).toBe('2026-01-15');
     });
