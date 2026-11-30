@@ -5,6 +5,8 @@
  */
 
 export { DependencyCache } from './cache/dependency-cache';
+export { EmptyDataReader } from './data/empty-data-reader';
+export { PreparedDataReader } from './data/prepared-data-reader';
 export { Dcore } from './dcore';
 export { ElasticSchemaKind } from './enums/elastic-schema-kind.enums';
 export { JsonLdKind } from './enums/json-ld-kind.enums';
@@ -13,5 +15,17 @@ export { type ICacheDependency, type IDependencyCache } from './interfaces/cache
 export { type IDcoreConfiguration, type ILogger, type IScopeMemory } from './interfaces/dcore.interfaces';
 export { type IJsonLdBuilder } from './interfaces/json-ld.interfaces';
 export { type IPreviewContext, type IPreviewData, type IPreviewManager } from './interfaces/preview.interfaces';
+export { type IScoped, type IScopedQuery } from './interfaces/query.interfaces';
 export { type IErrorHandlerInfo, type IHandlerInfo, type ISsrRouteProvider } from './interfaces/ssr-route-provider.interfaces';
+export { ElasticHazeltreeQuery } from './models/elastic-hazeltree-query';
+export { ElasticQuery } from './models/elastic-query';
+export { HazeltreeQuery } from './models/hazeltree-query';
+export { ScopableQuery } from './models/scopable-query';
+export { Scoped } from './models/scoped.mixin';
+export { ActiveScope } from './models/scopes/active-scope';
+export { AtDateScope } from './models/scopes/at-date-scope';
+export { AvailableScope } from './models/scopes/available-scope';
+export { CacheScope } from './models/scopes/cache-scope';
+export { LanguageScope } from './models/scopes/language-scope';
+export { PublishableScope } from './models/scopes/publishable-scope';
 export { PreviewManager } from './services/preview-manager';

@@ -1,0 +1,1724 @@
+{
+    "off": {
+        "plain": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopePlain`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopePlain`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "plain active": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopePlain`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopePlain`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "plain language": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopePlain`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopePlain`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "plain available": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopePlain`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopePlain`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "plain publishable": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopePlain`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopePlain`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "flagged": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeFlagged`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeFlagged`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "flagged active": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeFlagged` WHERE `nodeDcoreScopeFlagged`.`active` = TRUE",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeFlagged` WHERE `nodeDcoreScopeFlagged`.`active` = TRUE",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "flagged inactive": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeFlagged` WHERE `nodeDcoreScopeFlagged`.`active` = FALSE",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeFlagged` WHERE `nodeDcoreScopeFlagged`.`active` = FALSE",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "flagged language": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeFlagged` WHERE `nodeDcoreScopeFlagged`.`languageId` = 'fr'",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeFlagged` WHERE `nodeDcoreScopeFlagged`.`languageId` = 'fr'",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "flagged language without value": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeFlagged`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeFlagged`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "flagged available": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeFlagged` WHERE `nodeDcoreScopeFlagged`.`active` = TRUE",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeFlagged` WHERE `nodeDcoreScopeFlagged`.`active` = TRUE",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "flagged unavailable": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeFlagged` WHERE `nodeDcoreScopeFlagged`.`active` = FALSE",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeFlagged` WHERE `nodeDcoreScopeFlagged`.`active` = FALSE",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "flagged publishable": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeFlagged` WHERE `nodeDcoreScopeFlagged`.`active` = TRUE",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeFlagged` WHERE `nodeDcoreScopeFlagged`.`active` = TRUE",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "flagged not publishable": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeFlagged` WHERE `nodeDcoreScopeFlagged`.`active` = FALSE",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeFlagged` WHERE `nodeDcoreScopeFlagged`.`active` = FALSE",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "flagged atDate": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeFlagged`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeFlagged`",
+            "state": {
+                "referenceDate": "2026-02-01 08:00:00",
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "flagged atDate without value": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeFlagged`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeFlagged`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "dated available": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDated` WHERE (`nodeDcoreScopeDated`.`active` = TRUE) AND ((`nodeDcoreScopeDated`.`dateStart` IS NULL) OR (`nodeDcoreScopeDated`.`dateStart` <= NOW())) AND ((`nodeDcoreScopeDated`.`dateEnd` IS NULL) OR (`nodeDcoreScopeDated`.`dateEnd` >= NOW()))",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDated` WHERE (`nodeDcoreScopeDated`.`active` = TRUE) AND ((`nodeDcoreScopeDated`.`dateStart` IS NULL) OR (`nodeDcoreScopeDated`.`dateStart` <= NOW())) AND ((`nodeDcoreScopeDated`.`dateEnd` IS NULL) OR (`nodeDcoreScopeDated`.`dateEnd` >= NOW()))",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "dated unavailable": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDated` WHERE (`nodeDcoreScopeDated`.`active` = FALSE) AND ((`nodeDcoreScopeDated`.`dateStart` > NOW()) OR (`nodeDcoreScopeDated`.`dateEnd` < NOW()))",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDated` WHERE (`nodeDcoreScopeDated`.`active` = FALSE) AND ((`nodeDcoreScopeDated`.`dateStart` > NOW()) OR (`nodeDcoreScopeDated`.`dateEnd` < NOW()))",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "dated atDate available": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDated` WHERE (`nodeDcoreScopeDated`.`active` = TRUE) AND ((`nodeDcoreScopeDated`.`dateStart` IS NULL) OR (`nodeDcoreScopeDated`.`dateStart` <= '2026-02-01 08:00:00')) AND ((`nodeDcoreScopeDated`.`dateEnd` IS NULL) OR (`nodeDcoreScopeDated`.`dateEnd` >= '2026-02-01 08:00:00'))",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDated` WHERE (`nodeDcoreScopeDated`.`active` = TRUE) AND ((`nodeDcoreScopeDated`.`dateStart` IS NULL) OR (`nodeDcoreScopeDated`.`dateStart` <= '2026-02-01 08:00:00')) AND ((`nodeDcoreScopeDated`.`dateEnd` IS NULL) OR (`nodeDcoreScopeDated`.`dateEnd` >= '2026-02-01 08:00:00'))",
+            "state": {
+                "referenceDate": "2026-02-01 08:00:00",
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "dated atDate unavailable": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDated` WHERE (`nodeDcoreScopeDated`.`active` = FALSE) AND ((`nodeDcoreScopeDated`.`dateStart` > '2026-02-01 08:00:00') OR (`nodeDcoreScopeDated`.`dateEnd` < '2026-02-01 08:00:00'))",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDated` WHERE (`nodeDcoreScopeDated`.`active` = FALSE) AND ((`nodeDcoreScopeDated`.`dateStart` > '2026-02-01 08:00:00') OR (`nodeDcoreScopeDated`.`dateEnd` < '2026-02-01 08:00:00'))",
+            "state": {
+                "referenceDate": "2026-02-01 08:00:00",
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "dated available then atDate": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDated` WHERE (`nodeDcoreScopeDated`.`active` = TRUE) AND ((`nodeDcoreScopeDated`.`dateStart` IS NULL) OR (`nodeDcoreScopeDated`.`dateStart` <= NOW())) AND ((`nodeDcoreScopeDated`.`dateEnd` IS NULL) OR (`nodeDcoreScopeDated`.`dateEnd` >= NOW()))",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDated` WHERE (`nodeDcoreScopeDated`.`active` = TRUE) AND ((`nodeDcoreScopeDated`.`dateStart` IS NULL) OR (`nodeDcoreScopeDated`.`dateStart` <= NOW())) AND ((`nodeDcoreScopeDated`.`dateEnd` IS NULL) OR (`nodeDcoreScopeDated`.`dateEnd` >= NOW()))",
+            "state": {
+                "referenceDate": "2026-02-01 08:00:00",
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "dated publishable": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDated` WHERE (`nodeDcoreScopeDated`.`active` = TRUE) AND ((`nodeDcoreScopeDated`.`dateStart` IS NULL) OR (`nodeDcoreScopeDated`.`dateStart` <= NOW())) AND ((`nodeDcoreScopeDated`.`dateEnd` IS NULL) OR (`nodeDcoreScopeDated`.`dateEnd` >= NOW()))",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDated` WHERE (`nodeDcoreScopeDated`.`active` = TRUE) AND ((`nodeDcoreScopeDated`.`dateStart` IS NULL) OR (`nodeDcoreScopeDated`.`dateStart` <= NOW())) AND ((`nodeDcoreScopeDated`.`dateEnd` IS NULL) OR (`nodeDcoreScopeDated`.`dateEnd` >= NOW()))",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "dated not publishable": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDated` WHERE (`nodeDcoreScopeDated`.`active` = FALSE) AND ((`nodeDcoreScopeDated`.`dateStart` > NOW()) OR (`nodeDcoreScopeDated`.`dateEnd` < NOW()))",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDated` WHERE (`nodeDcoreScopeDated`.`active` = FALSE) AND ((`nodeDcoreScopeDated`.`dateStart` > NOW()) OR (`nodeDcoreScopeDated`.`dateEnd` < NOW()))",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "dated active language": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDated` WHERE (`nodeDcoreScopeDated`.`active` = TRUE) AND (`nodeDcoreScopeDated`.`languageId` = 'fr')",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDated` WHERE (`nodeDcoreScopeDated`.`active` = TRUE) AND (`nodeDcoreScopeDated`.`languageId` = 'fr')",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "dated alias available": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDated` `d` WHERE (d.`active` = TRUE) AND ((d.`dateStart` IS NULL) OR (d.`dateStart` <= NOW())) AND ((d.`dateEnd` IS NULL) OR (d.`dateEnd` >= NOW()))",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDated` `d` WHERE (d.`active` = TRUE) AND ((d.`dateStart` IS NULL) OR (d.`dateStart` <= NOW())) AND ((d.`dateEnd` IS NULL) OR (d.`dateEnd` >= NOW()))",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "dated available twice": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDated` WHERE (`nodeDcoreScopeDated`.`active` = TRUE) AND ((`nodeDcoreScopeDated`.`dateStart` IS NULL) OR (`nodeDcoreScopeDated`.`dateStart` <= NOW())) AND ((`nodeDcoreScopeDated`.`dateEnd` IS NULL) OR (`nodeDcoreScopeDated`.`dateEnd` >= NOW())) AND (`nodeDcoreScopeDated`.`active` = TRUE) AND ((`nodeDcoreScopeDated`.`dateStart` IS NULL) OR (`nodeDcoreScopeDated`.`dateStart` <= NOW())) AND ((`nodeDcoreScopeDated`.`dateEnd` IS NULL) OR (`nodeDcoreScopeDated`.`dateEnd` >= NOW()))",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDated` WHERE (`nodeDcoreScopeDated`.`active` = TRUE) AND ((`nodeDcoreScopeDated`.`dateStart` IS NULL) OR (`nodeDcoreScopeDated`.`dateStart` <= NOW())) AND ((`nodeDcoreScopeDated`.`dateEnd` IS NULL) OR (`nodeDcoreScopeDated`.`dateEnd` >= NOW())) AND (`nodeDcoreScopeDated`.`active` = TRUE) AND ((`nodeDcoreScopeDated`.`dateStart` IS NULL) OR (`nodeDcoreScopeDated`.`dateStart` <= NOW())) AND ((`nodeDcoreScopeDated`.`dateEnd` IS NULL) OR (`nodeDcoreScopeDated`.`dateEnd` >= NOW()))",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "dated where available": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDated` WHERE (`nodeDcoreScopeDated`.`name` = 'home') AND (`nodeDcoreScopeDated`.`active` = TRUE) AND ((`nodeDcoreScopeDated`.`dateStart` IS NULL) OR (`nodeDcoreScopeDated`.`dateStart` <= NOW())) AND ((`nodeDcoreScopeDated`.`dateEnd` IS NULL) OR (`nodeDcoreScopeDated`.`dateEnd` >= NOW())) ORDER BY `name`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDated` WHERE (`nodeDcoreScopeDated`.`name` = 'home') AND (`nodeDcoreScopeDated`.`active` = TRUE) AND ((`nodeDcoreScopeDated`.`dateStart` IS NULL) OR (`nodeDcoreScopeDated`.`dateStart` <= NOW())) AND ((`nodeDcoreScopeDated`.`dateEnd` IS NULL) OR (`nodeDcoreScopeDated`.`dateEnd` >= NOW())) ORDER BY `name`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "dated cache": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDated`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDated`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": true,
+                "cacheTtl": 3600,
+                "deferPublishable": null
+            }
+        },
+        "dated cache without ttl": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDated`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDated`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": true,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "dated publishable cache": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDated` WHERE (`nodeDcoreScopeDated`.`active` = TRUE) AND ((`nodeDcoreScopeDated`.`dateStart` IS NULL) OR (`nodeDcoreScopeDated`.`dateStart` <= NOW())) AND ((`nodeDcoreScopeDated`.`dateEnd` IS NULL) OR (`nodeDcoreScopeDated`.`dateEnd` >= NOW()))",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDated` WHERE (`nodeDcoreScopeDated`.`active` = TRUE) AND ((`nodeDcoreScopeDated`.`dateStart` IS NULL) OR (`nodeDcoreScopeDated`.`dateStart` <= NOW())) AND ((`nodeDcoreScopeDated`.`dateEnd` IS NULL) OR (`nodeDcoreScopeDated`.`dateEnd` >= NOW()))",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": true,
+                "cacheTtl": 3600,
+                "deferPublishable": null
+            }
+        },
+        "dated deferred": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDated` WHERE (`nodeDcoreScopeDated`.`active` = TRUE) AND ((`nodeDcoreScopeDated`.`dateStart` IS NULL) OR (`nodeDcoreScopeDated`.`dateStart` <= NOW())) AND ((`nodeDcoreScopeDated`.`dateEnd` IS NULL) OR (`nodeDcoreScopeDated`.`dateEnd` >= NOW()))",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDated` WHERE (`nodeDcoreScopeDated`.`active` = TRUE) AND ((`nodeDcoreScopeDated`.`dateStart` IS NULL) OR (`nodeDcoreScopeDated`.`dateStart` <= NOW())) AND ((`nodeDcoreScopeDated`.`dateEnd` IS NULL) OR (`nodeDcoreScopeDated`.`dateEnd` >= NOW()))",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": false
+            }
+        },
+        "node active": {
+            "class": "HazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeNodes` WHERE `nodeDcoreScopeNodes`.`active` = TRUE ORDER BY `nodeDcoreScopeNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeNodes` WHERE `nodeDcoreScopeNodes`.`active` = TRUE ORDER BY `nodeDcoreScopeNodes`.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "node available": {
+            "class": "HazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeNodes` WHERE `nodeDcoreScopeNodes`.`active` = TRUE ORDER BY `nodeDcoreScopeNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeNodes` WHERE `nodeDcoreScopeNodes`.`active` = TRUE ORDER BY `nodeDcoreScopeNodes`.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "node publishable": {
+            "class": "HazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeNodes` WHERE NOT EXISTS (SELECT 1 FROM `nodeDcoreScopeNodes` `ancestors` WHERE (ancestors.`left` <= `nodeDcoreScopeNodes`.`left` AND ancestors.`right` >= `nodeDcoreScopeNodes`.`right`) AND (ancestors.`active` = 0)) ORDER BY `nodeDcoreScopeNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeNodes` WHERE NOT EXISTS (SELECT 1 FROM `nodeDcoreScopeNodes` `ancestors` WHERE (ancestors.`left` <= `nodeDcoreScopeNodes`.`left` AND ancestors.`right` >= `nodeDcoreScopeNodes`.`right`) AND (ancestors.`active` = 0)) ORDER BY `nodeDcoreScopeNodes`.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "node not publishable": {
+            "class": "HazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeNodes` WHERE EXISTS (SELECT 1 FROM `nodeDcoreScopeNodes` `ancestors` WHERE (ancestors.`left` <= `nodeDcoreScopeNodes`.`left` AND ancestors.`right` >= `nodeDcoreScopeNodes`.`right`) AND (ancestors.`active` = 0)) ORDER BY `nodeDcoreScopeNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeNodes` WHERE EXISTS (SELECT 1 FROM `nodeDcoreScopeNodes` `ancestors` WHERE (ancestors.`left` <= `nodeDcoreScopeNodes`.`left` AND ancestors.`right` >= `nodeDcoreScopeNodes`.`right`) AND (ancestors.`active` = 0)) ORDER BY `nodeDcoreScopeNodes`.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "node alias publishable": {
+            "class": "HazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeNodes` `n` WHERE NOT EXISTS (SELECT 1 FROM `nodeDcoreScopeNodes` `ancestors` WHERE (ancestors.`left` <= n.`left` AND ancestors.`right` >= n.`right`) AND (ancestors.`active` = 0)) ORDER BY n.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeNodes` `n` WHERE NOT EXISTS (SELECT 1 FROM `nodeDcoreScopeNodes` `ancestors` WHERE (ancestors.`left` <= n.`left` AND ancestors.`right` >= n.`right`) AND (ancestors.`active` = 0)) ORDER BY n.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "node deferred": {
+            "class": "HazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeNodes` WHERE NOT EXISTS (SELECT 1 FROM `nodeDcoreScopeNodes` `ancestors` WHERE (ancestors.`left` <= `nodeDcoreScopeNodes`.`left` AND ancestors.`right` >= `nodeDcoreScopeNodes`.`right`) AND (ancestors.`active` = 0)) ORDER BY `nodeDcoreScopeNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeNodes` WHERE NOT EXISTS (SELECT 1 FROM `nodeDcoreScopeNodes` `ancestors` WHERE (ancestors.`left` <= `nodeDcoreScopeNodes`.`left` AND ancestors.`right` >= `nodeDcoreScopeNodes`.`right`) AND (ancestors.`active` = 0)) ORDER BY `nodeDcoreScopeNodes`.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": false
+            }
+        },
+        "datedNode available": {
+            "class": "HazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDatedNodes` WHERE (`nodeDcoreScopeDatedNodes`.`active` = TRUE) AND ((`nodeDcoreScopeDatedNodes`.`dateStart` IS NULL) OR (`nodeDcoreScopeDatedNodes`.`dateStart` <= NOW())) AND ((`nodeDcoreScopeDatedNodes`.`dateEnd` IS NULL) OR (`nodeDcoreScopeDatedNodes`.`dateEnd` >= NOW())) ORDER BY `nodeDcoreScopeDatedNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDatedNodes` WHERE (`nodeDcoreScopeDatedNodes`.`active` = TRUE) AND ((`nodeDcoreScopeDatedNodes`.`dateStart` IS NULL) OR (`nodeDcoreScopeDatedNodes`.`dateStart` <= NOW())) AND ((`nodeDcoreScopeDatedNodes`.`dateEnd` IS NULL) OR (`nodeDcoreScopeDatedNodes`.`dateEnd` >= NOW())) ORDER BY `nodeDcoreScopeDatedNodes`.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "datedNode publishable": {
+            "class": "HazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDatedNodes` WHERE NOT EXISTS (SELECT 1 FROM `nodeDcoreScopeDatedNodes` `ancestors` WHERE (ancestors.`left` <= `nodeDcoreScopeDatedNodes`.`left` AND ancestors.`right` >= `nodeDcoreScopeDatedNodes`.`right`) AND ((ancestors.`active` = 0) OR ((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > NOW())) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < NOW())))) ORDER BY `nodeDcoreScopeDatedNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDatedNodes` WHERE NOT EXISTS (SELECT 1 FROM `nodeDcoreScopeDatedNodes` `ancestors` WHERE (ancestors.`left` <= `nodeDcoreScopeDatedNodes`.`left` AND ancestors.`right` >= `nodeDcoreScopeDatedNodes`.`right`) AND ((ancestors.`active` = 0) OR ((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > NOW())) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < NOW())))) ORDER BY `nodeDcoreScopeDatedNodes`.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "datedNode not publishable": {
+            "class": "HazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDatedNodes` WHERE EXISTS (SELECT 1 FROM `nodeDcoreScopeDatedNodes` `ancestors` WHERE (ancestors.`left` <= `nodeDcoreScopeDatedNodes`.`left` AND ancestors.`right` >= `nodeDcoreScopeDatedNodes`.`right`) AND ((ancestors.`active` = 0) OR ((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > NOW())) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < NOW())))) ORDER BY `nodeDcoreScopeDatedNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDatedNodes` WHERE EXISTS (SELECT 1 FROM `nodeDcoreScopeDatedNodes` `ancestors` WHERE (ancestors.`left` <= `nodeDcoreScopeDatedNodes`.`left` AND ancestors.`right` >= `nodeDcoreScopeDatedNodes`.`right`) AND ((ancestors.`active` = 0) OR ((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > NOW())) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < NOW())))) ORDER BY `nodeDcoreScopeDatedNodes`.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "datedNode atDate publishable": {
+            "class": "HazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDatedNodes` WHERE NOT EXISTS (SELECT 1 FROM `nodeDcoreScopeDatedNodes` `ancestors` WHERE (ancestors.`left` <= `nodeDcoreScopeDatedNodes`.`left` AND ancestors.`right` >= `nodeDcoreScopeDatedNodes`.`right`) AND ((ancestors.`active` = 0) OR ((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > '2026-02-01 08:00:00')) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < '2026-02-01 08:00:00')))) ORDER BY `nodeDcoreScopeDatedNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDatedNodes` WHERE NOT EXISTS (SELECT 1 FROM `nodeDcoreScopeDatedNodes` `ancestors` WHERE (ancestors.`left` <= `nodeDcoreScopeDatedNodes`.`left` AND ancestors.`right` >= `nodeDcoreScopeDatedNodes`.`right`) AND ((ancestors.`active` = 0) OR ((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > '2026-02-01 08:00:00')) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < '2026-02-01 08:00:00')))) ORDER BY `nodeDcoreScopeDatedNodes`.`left`",
+            "state": {
+                "referenceDate": "2026-02-01 08:00:00",
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "datedNode alias publishable": {
+            "class": "HazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDatedNodes` `c` WHERE NOT EXISTS (SELECT 1 FROM `nodeDcoreScopeDatedNodes` `ancestors` WHERE (ancestors.`left` <= c.`left` AND ancestors.`right` >= c.`right`) AND ((ancestors.`active` = 0) OR ((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > NOW())) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < NOW())))) ORDER BY c.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDatedNodes` `c` WHERE NOT EXISTS (SELECT 1 FROM `nodeDcoreScopeDatedNodes` `ancestors` WHERE (ancestors.`left` <= c.`left` AND ancestors.`right` >= c.`right`) AND ((ancestors.`active` = 0) OR ((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > NOW())) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < NOW())))) ORDER BY c.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "datedNode publishable active language": {
+            "class": "HazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDatedNodes` WHERE (NOT EXISTS (SELECT 1 FROM `nodeDcoreScopeDatedNodes` `ancestors` WHERE (ancestors.`left` <= `nodeDcoreScopeDatedNodes`.`left` AND ancestors.`right` >= `nodeDcoreScopeDatedNodes`.`right`) AND ((ancestors.`active` = 0) OR ((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > NOW())) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < NOW()))))) AND (`nodeDcoreScopeDatedNodes`.`active` = TRUE) AND (`nodeDcoreScopeDatedNodes`.`languageId` = 'fr') ORDER BY `nodeDcoreScopeDatedNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDatedNodes` WHERE (NOT EXISTS (SELECT 1 FROM `nodeDcoreScopeDatedNodes` `ancestors` WHERE (ancestors.`left` <= `nodeDcoreScopeDatedNodes`.`left` AND ancestors.`right` >= `nodeDcoreScopeDatedNodes`.`right`) AND ((ancestors.`active` = 0) OR ((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > NOW())) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < NOW()))))) AND (`nodeDcoreScopeDatedNodes`.`active` = TRUE) AND (`nodeDcoreScopeDatedNodes`.`languageId` = 'fr') ORDER BY `nodeDcoreScopeDatedNodes`.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "datedNode publishable available": {
+            "class": "HazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDatedNodes` WHERE (NOT EXISTS (SELECT 1 FROM `nodeDcoreScopeDatedNodes` `ancestors` WHERE (ancestors.`left` <= `nodeDcoreScopeDatedNodes`.`left` AND ancestors.`right` >= `nodeDcoreScopeDatedNodes`.`right`) AND ((ancestors.`active` = 0) OR ((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > NOW())) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < NOW()))))) AND (`nodeDcoreScopeDatedNodes`.`active` = TRUE) AND ((`nodeDcoreScopeDatedNodes`.`dateStart` IS NULL) OR (`nodeDcoreScopeDatedNodes`.`dateStart` <= NOW())) AND ((`nodeDcoreScopeDatedNodes`.`dateEnd` IS NULL) OR (`nodeDcoreScopeDatedNodes`.`dateEnd` >= NOW())) ORDER BY `nodeDcoreScopeDatedNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDatedNodes` WHERE (NOT EXISTS (SELECT 1 FROM `nodeDcoreScopeDatedNodes` `ancestors` WHERE (ancestors.`left` <= `nodeDcoreScopeDatedNodes`.`left` AND ancestors.`right` >= `nodeDcoreScopeDatedNodes`.`right`) AND ((ancestors.`active` = 0) OR ((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > NOW())) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < NOW()))))) AND (`nodeDcoreScopeDatedNodes`.`active` = TRUE) AND ((`nodeDcoreScopeDatedNodes`.`dateStart` IS NULL) OR (`nodeDcoreScopeDatedNodes`.`dateStart` <= NOW())) AND ((`nodeDcoreScopeDatedNodes`.`dateEnd` IS NULL) OR (`nodeDcoreScopeDatedNodes`.`dateEnd` >= NOW())) ORDER BY `nodeDcoreScopeDatedNodes`.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "datedNode deferred": {
+            "class": "HazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDatedNodes` WHERE NOT EXISTS (SELECT 1 FROM `nodeDcoreScopeDatedNodes` `ancestors` WHERE (ancestors.`left` <= `nodeDcoreScopeDatedNodes`.`left` AND ancestors.`right` >= `nodeDcoreScopeDatedNodes`.`right`) AND ((ancestors.`active` = 0) OR ((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > NOW())) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < NOW())))) ORDER BY `nodeDcoreScopeDatedNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDatedNodes` WHERE NOT EXISTS (SELECT 1 FROM `nodeDcoreScopeDatedNodes` `ancestors` WHERE (ancestors.`left` <= `nodeDcoreScopeDatedNodes`.`left` AND ancestors.`right` >= `nodeDcoreScopeDatedNodes`.`right`) AND ((ancestors.`active` = 0) OR ((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > NOW())) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < NOW())))) ORDER BY `nodeDcoreScopeDatedNodes`.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": false
+            }
+        },
+        "elastic available": {
+            "class": "ElasticQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeElastic` WHERE (`nodeDcoreScopeElastic`.`active` = TRUE) AND ((`nodeDcoreScopeElastic`.`dateStart` IS NULL) OR (`nodeDcoreScopeElastic`.`dateStart` <= NOW())) AND ((`nodeDcoreScopeElastic`.`dateEnd` IS NULL) OR (`nodeDcoreScopeElastic`.`dateEnd` >= NOW()))",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeElastic` WHERE (`nodeDcoreScopeElastic`.`active` = TRUE) AND ((`nodeDcoreScopeElastic`.`dateStart` IS NULL) OR (`nodeDcoreScopeElastic`.`dateStart` <= NOW())) AND ((`nodeDcoreScopeElastic`.`dateEnd` IS NULL) OR (`nodeDcoreScopeElastic`.`dateEnd` >= NOW()))",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "elastic publishable": {
+            "class": "ElasticQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeElastic` WHERE (`nodeDcoreScopeElastic`.`active` = TRUE) AND ((`nodeDcoreScopeElastic`.`dateStart` IS NULL) OR (`nodeDcoreScopeElastic`.`dateStart` <= NOW())) AND ((`nodeDcoreScopeElastic`.`dateEnd` IS NULL) OR (`nodeDcoreScopeElastic`.`dateEnd` >= NOW()))",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeElastic` WHERE (`nodeDcoreScopeElastic`.`active` = TRUE) AND ((`nodeDcoreScopeElastic`.`dateStart` IS NULL) OR (`nodeDcoreScopeElastic`.`dateStart` <= NOW())) AND ((`nodeDcoreScopeElastic`.`dateEnd` IS NULL) OR (`nodeDcoreScopeElastic`.`dateEnd` >= NOW()))",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "elastic property available": {
+            "class": "ElasticQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeElastic` WHERE (JSON_VALUE(`nodeDcoreScopeElastic`.`_extras`, '$.color') = 'red') AND (`nodeDcoreScopeElastic`.`active` = TRUE) AND ((`nodeDcoreScopeElastic`.`dateStart` IS NULL) OR (`nodeDcoreScopeElastic`.`dateStart` <= NOW())) AND ((`nodeDcoreScopeElastic`.`dateEnd` IS NULL) OR (`nodeDcoreScopeElastic`.`dateEnd` >= NOW()))",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeElastic` WHERE (JSON_VALUE(`nodeDcoreScopeElastic`.`_extras`, '$.color') = 'red') AND (`nodeDcoreScopeElastic`.`active` = TRUE) AND ((`nodeDcoreScopeElastic`.`dateStart` IS NULL) OR (`nodeDcoreScopeElastic`.`dateStart` <= NOW())) AND ((`nodeDcoreScopeElastic`.`dateEnd` IS NULL) OR (`nodeDcoreScopeElastic`.`dateEnd` >= NOW()))",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "elasticNode publishable": {
+            "class": "ElasticHazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeElasticNodes` WHERE NOT EXISTS (SELECT 1 FROM `nodeDcoreScopeElasticNodes` `ancestors` WHERE (ancestors.`left` <= `nodeDcoreScopeElasticNodes`.`left` AND ancestors.`right` >= `nodeDcoreScopeElasticNodes`.`right`) AND ((ancestors.`active` = 0) OR ((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > NOW())) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < NOW())))) ORDER BY `nodeDcoreScopeElasticNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeElasticNodes` WHERE NOT EXISTS (SELECT 1 FROM `nodeDcoreScopeElasticNodes` `ancestors` WHERE (ancestors.`left` <= `nodeDcoreScopeElasticNodes`.`left` AND ancestors.`right` >= `nodeDcoreScopeElasticNodes`.`right`) AND ((ancestors.`active` = 0) OR ((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > NOW())) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < NOW())))) ORDER BY `nodeDcoreScopeElasticNodes`.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "elasticNode not publishable": {
+            "class": "ElasticHazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeElasticNodes` WHERE EXISTS (SELECT 1 FROM `nodeDcoreScopeElasticNodes` `ancestors` WHERE (ancestors.`left` <= `nodeDcoreScopeElasticNodes`.`left` AND ancestors.`right` >= `nodeDcoreScopeElasticNodes`.`right`) AND ((ancestors.`active` = 0) OR ((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > NOW())) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < NOW())))) ORDER BY `nodeDcoreScopeElasticNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeElasticNodes` WHERE EXISTS (SELECT 1 FROM `nodeDcoreScopeElasticNodes` `ancestors` WHERE (ancestors.`left` <= `nodeDcoreScopeElasticNodes`.`left` AND ancestors.`right` >= `nodeDcoreScopeElasticNodes`.`right`) AND ((ancestors.`active` = 0) OR ((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > NOW())) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < NOW())))) ORDER BY `nodeDcoreScopeElasticNodes`.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "elasticNode property publishable": {
+            "class": "ElasticHazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeElasticNodes` WHERE (JSON_VALUE(`nodeDcoreScopeElasticNodes`.`_extras`, '$.color') = 'red') AND (NOT EXISTS (SELECT 1 FROM `nodeDcoreScopeElasticNodes` `ancestors` WHERE (ancestors.`left` <= `nodeDcoreScopeElasticNodes`.`left` AND ancestors.`right` >= `nodeDcoreScopeElasticNodes`.`right`) AND ((ancestors.`active` = 0) OR ((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > NOW())) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < NOW()))))) ORDER BY `nodeDcoreScopeElasticNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeElasticNodes` WHERE (JSON_VALUE(`nodeDcoreScopeElasticNodes`.`_extras`, '$.color') = 'red') AND (NOT EXISTS (SELECT 1 FROM `nodeDcoreScopeElasticNodes` `ancestors` WHERE (ancestors.`left` <= `nodeDcoreScopeElasticNodes`.`left` AND ancestors.`right` >= `nodeDcoreScopeElasticNodes`.`right`) AND ((ancestors.`active` = 0) OR ((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > NOW())) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < NOW()))))) ORDER BY `nodeDcoreScopeElasticNodes`.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "elasticNode atDate publishable": {
+            "class": "ElasticHazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeElasticNodes` WHERE NOT EXISTS (SELECT 1 FROM `nodeDcoreScopeElasticNodes` `ancestors` WHERE (ancestors.`left` <= `nodeDcoreScopeElasticNodes`.`left` AND ancestors.`right` >= `nodeDcoreScopeElasticNodes`.`right`) AND ((ancestors.`active` = 0) OR ((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > '2026-02-01 08:00:00')) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < '2026-02-01 08:00:00')))) ORDER BY `nodeDcoreScopeElasticNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeElasticNodes` WHERE NOT EXISTS (SELECT 1 FROM `nodeDcoreScopeElasticNodes` `ancestors` WHERE (ancestors.`left` <= `nodeDcoreScopeElasticNodes`.`left` AND ancestors.`right` >= `nodeDcoreScopeElasticNodes`.`right`) AND ((ancestors.`active` = 0) OR ((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > '2026-02-01 08:00:00')) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < '2026-02-01 08:00:00')))) ORDER BY `nodeDcoreScopeElasticNodes`.`left`",
+            "state": {
+                "referenceDate": "2026-02-01 08:00:00",
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        }
+    },
+    "on": {
+        "plain": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopePlain`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopePlain`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "plain active": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopePlain`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopePlain`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "plain language": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopePlain`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopePlain`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "plain available": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopePlain`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopePlain`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "plain publishable": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopePlain`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopePlain`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "flagged": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeFlagged`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeFlagged`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "flagged active": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeFlagged` WHERE `nodeDcoreScopeFlagged`.`active` = TRUE",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeFlagged` WHERE `nodeDcoreScopeFlagged`.`active` = TRUE",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "flagged inactive": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeFlagged` WHERE `nodeDcoreScopeFlagged`.`active` = FALSE",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeFlagged` WHERE `nodeDcoreScopeFlagged`.`active` = FALSE",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "flagged language": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeFlagged` WHERE `nodeDcoreScopeFlagged`.`languageId` = 'fr'",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeFlagged` WHERE `nodeDcoreScopeFlagged`.`languageId` = 'fr'",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "flagged language without value": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeFlagged`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeFlagged`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "flagged available": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeFlagged`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeFlagged`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "flagged unavailable": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeFlagged`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeFlagged`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "flagged publishable": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeFlagged`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeFlagged`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "flagged not publishable": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeFlagged`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeFlagged`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "flagged atDate": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeFlagged`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeFlagged`",
+            "state": {
+                "referenceDate": "2026-02-01 08:00:00",
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "flagged atDate without value": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeFlagged`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeFlagged`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "dated available": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDated`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDated`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "dated unavailable": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDated`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDated`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "dated atDate available": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDated`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDated`",
+            "state": {
+                "referenceDate": "2026-02-01 08:00:00",
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "dated atDate unavailable": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDated`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDated`",
+            "state": {
+                "referenceDate": "2026-02-01 08:00:00",
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "dated available then atDate": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDated`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDated`",
+            "state": {
+                "referenceDate": "2026-02-01 08:00:00",
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "dated publishable": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDated`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDated`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "dated not publishable": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDated`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDated`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "dated active language": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDated` WHERE (`nodeDcoreScopeDated`.`active` = TRUE) AND (`nodeDcoreScopeDated`.`languageId` = 'fr')",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDated` WHERE (`nodeDcoreScopeDated`.`active` = TRUE) AND (`nodeDcoreScopeDated`.`languageId` = 'fr')",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "dated alias available": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDated` `d`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDated` `d`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "dated available twice": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDated`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDated`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "dated where available": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDated` WHERE `nodeDcoreScopeDated`.`name` = 'home' ORDER BY `name`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDated` WHERE `nodeDcoreScopeDated`.`name` = 'home' ORDER BY `name`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "dated cache": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDated`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDated`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": true,
+                "cacheTtl": 3600,
+                "deferPublishable": null
+            }
+        },
+        "dated cache without ttl": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDated`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDated`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": true,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "dated publishable cache": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDated`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDated`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": true,
+                "cacheTtl": 3600,
+                "deferPublishable": null
+            }
+        },
+        "dated deferred": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDated`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDated`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": false
+            }
+        },
+        "node active": {
+            "class": "HazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeNodes` WHERE `nodeDcoreScopeNodes`.`active` = TRUE ORDER BY `nodeDcoreScopeNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeNodes` WHERE `nodeDcoreScopeNodes`.`active` = TRUE ORDER BY `nodeDcoreScopeNodes`.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "node available": {
+            "class": "HazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeNodes` ORDER BY `nodeDcoreScopeNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeNodes` ORDER BY `nodeDcoreScopeNodes`.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "node publishable": {
+            "class": "HazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeNodes` ORDER BY `nodeDcoreScopeNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeNodes` ORDER BY `nodeDcoreScopeNodes`.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "node not publishable": {
+            "class": "HazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeNodes` ORDER BY `nodeDcoreScopeNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeNodes` ORDER BY `nodeDcoreScopeNodes`.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "node alias publishable": {
+            "class": "HazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeNodes` `n` ORDER BY n.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeNodes` `n` ORDER BY n.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "node deferred": {
+            "class": "HazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeNodes` ORDER BY `nodeDcoreScopeNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeNodes` ORDER BY `nodeDcoreScopeNodes`.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": false
+            }
+        },
+        "datedNode available": {
+            "class": "HazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDatedNodes` ORDER BY `nodeDcoreScopeDatedNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDatedNodes` ORDER BY `nodeDcoreScopeDatedNodes`.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "datedNode publishable": {
+            "class": "HazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDatedNodes` ORDER BY `nodeDcoreScopeDatedNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDatedNodes` ORDER BY `nodeDcoreScopeDatedNodes`.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "datedNode not publishable": {
+            "class": "HazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDatedNodes` ORDER BY `nodeDcoreScopeDatedNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDatedNodes` ORDER BY `nodeDcoreScopeDatedNodes`.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "datedNode atDate publishable": {
+            "class": "HazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDatedNodes` ORDER BY `nodeDcoreScopeDatedNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDatedNodes` ORDER BY `nodeDcoreScopeDatedNodes`.`left`",
+            "state": {
+                "referenceDate": "2026-02-01 08:00:00",
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "datedNode alias publishable": {
+            "class": "HazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDatedNodes` `c` ORDER BY c.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDatedNodes` `c` ORDER BY c.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "datedNode publishable active language": {
+            "class": "HazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDatedNodes` WHERE (`nodeDcoreScopeDatedNodes`.`active` = TRUE) AND (`nodeDcoreScopeDatedNodes`.`languageId` = 'fr') ORDER BY `nodeDcoreScopeDatedNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDatedNodes` WHERE (`nodeDcoreScopeDatedNodes`.`active` = TRUE) AND (`nodeDcoreScopeDatedNodes`.`languageId` = 'fr') ORDER BY `nodeDcoreScopeDatedNodes`.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "datedNode publishable available": {
+            "class": "HazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDatedNodes` ORDER BY `nodeDcoreScopeDatedNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDatedNodes` ORDER BY `nodeDcoreScopeDatedNodes`.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "datedNode deferred": {
+            "class": "HazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDatedNodes` ORDER BY `nodeDcoreScopeDatedNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDatedNodes` ORDER BY `nodeDcoreScopeDatedNodes`.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": false
+            }
+        },
+        "elastic available": {
+            "class": "ElasticQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeElastic`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeElastic`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "elastic publishable": {
+            "class": "ElasticQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeElastic`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeElastic`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "elastic property available": {
+            "class": "ElasticQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeElastic` WHERE JSON_VALUE(`nodeDcoreScopeElastic`.`_extras`, '$.color') = 'red'",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeElastic` WHERE JSON_VALUE(`nodeDcoreScopeElastic`.`_extras`, '$.color') = 'red'",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "elasticNode publishable": {
+            "class": "ElasticHazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeElasticNodes` ORDER BY `nodeDcoreScopeElasticNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeElasticNodes` ORDER BY `nodeDcoreScopeElasticNodes`.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "elasticNode not publishable": {
+            "class": "ElasticHazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeElasticNodes` ORDER BY `nodeDcoreScopeElasticNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeElasticNodes` ORDER BY `nodeDcoreScopeElasticNodes`.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "elasticNode property publishable": {
+            "class": "ElasticHazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeElasticNodes` WHERE JSON_VALUE(`nodeDcoreScopeElasticNodes`.`_extras`, '$.color') = 'red' ORDER BY `nodeDcoreScopeElasticNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeElasticNodes` WHERE JSON_VALUE(`nodeDcoreScopeElasticNodes`.`_extras`, '$.color') = 'red' ORDER BY `nodeDcoreScopeElasticNodes`.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "elasticNode atDate publishable": {
+            "class": "ElasticHazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeElasticNodes` ORDER BY `nodeDcoreScopeElasticNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeElasticNodes` ORDER BY `nodeDcoreScopeElasticNodes`.`left`",
+            "state": {
+                "referenceDate": "2026-02-01 08:00:00",
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        }
+    },
+    "simulated": {
+        "plain": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopePlain`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopePlain`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "plain active": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopePlain`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopePlain`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "plain language": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopePlain`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopePlain`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "plain available": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopePlain`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopePlain`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "plain publishable": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopePlain`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopePlain`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "flagged": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeFlagged`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeFlagged`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "flagged active": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeFlagged` WHERE `nodeDcoreScopeFlagged`.`active` = TRUE",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeFlagged` WHERE `nodeDcoreScopeFlagged`.`active` = TRUE",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "flagged inactive": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeFlagged` WHERE `nodeDcoreScopeFlagged`.`active` = FALSE",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeFlagged` WHERE `nodeDcoreScopeFlagged`.`active` = FALSE",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "flagged language": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeFlagged` WHERE `nodeDcoreScopeFlagged`.`languageId` = 'fr'",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeFlagged` WHERE `nodeDcoreScopeFlagged`.`languageId` = 'fr'",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "flagged language without value": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeFlagged`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeFlagged`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "flagged available": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeFlagged`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeFlagged`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "flagged unavailable": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeFlagged`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeFlagged`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "flagged publishable": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeFlagged`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeFlagged`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "flagged not publishable": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeFlagged`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeFlagged`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "flagged atDate": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeFlagged`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeFlagged`",
+            "state": {
+                "referenceDate": "2026-02-01 08:00:00",
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "flagged atDate without value": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeFlagged`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeFlagged`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "dated available": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDated` WHERE ((`nodeDcoreScopeDated`.`dateStart` IS NULL) OR (`nodeDcoreScopeDated`.`dateStart` <= '2026-03-01 10:00:00')) AND ((`nodeDcoreScopeDated`.`dateEnd` IS NULL) OR (`nodeDcoreScopeDated`.`dateEnd` >= '2026-03-01 10:00:00'))",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDated` WHERE ((`nodeDcoreScopeDated`.`dateStart` IS NULL) OR (`nodeDcoreScopeDated`.`dateStart` <= '2026-03-01 10:00:00')) AND ((`nodeDcoreScopeDated`.`dateEnd` IS NULL) OR (`nodeDcoreScopeDated`.`dateEnd` >= '2026-03-01 10:00:00'))",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "dated unavailable": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDated` WHERE (`nodeDcoreScopeDated`.`dateStart` > '2026-03-01 10:00:00') OR (`nodeDcoreScopeDated`.`dateEnd` < '2026-03-01 10:00:00')",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDated` WHERE (`nodeDcoreScopeDated`.`dateStart` > '2026-03-01 10:00:00') OR (`nodeDcoreScopeDated`.`dateEnd` < '2026-03-01 10:00:00')",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "dated atDate available": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDated` WHERE ((`nodeDcoreScopeDated`.`dateStart` IS NULL) OR (`nodeDcoreScopeDated`.`dateStart` <= '2026-03-01 10:00:00')) AND ((`nodeDcoreScopeDated`.`dateEnd` IS NULL) OR (`nodeDcoreScopeDated`.`dateEnd` >= '2026-03-01 10:00:00'))",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDated` WHERE ((`nodeDcoreScopeDated`.`dateStart` IS NULL) OR (`nodeDcoreScopeDated`.`dateStart` <= '2026-03-01 10:00:00')) AND ((`nodeDcoreScopeDated`.`dateEnd` IS NULL) OR (`nodeDcoreScopeDated`.`dateEnd` >= '2026-03-01 10:00:00'))",
+            "state": {
+                "referenceDate": "2026-02-01 08:00:00",
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "dated atDate unavailable": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDated` WHERE (`nodeDcoreScopeDated`.`dateStart` > '2026-03-01 10:00:00') OR (`nodeDcoreScopeDated`.`dateEnd` < '2026-03-01 10:00:00')",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDated` WHERE (`nodeDcoreScopeDated`.`dateStart` > '2026-03-01 10:00:00') OR (`nodeDcoreScopeDated`.`dateEnd` < '2026-03-01 10:00:00')",
+            "state": {
+                "referenceDate": "2026-02-01 08:00:00",
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "dated available then atDate": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDated` WHERE ((`nodeDcoreScopeDated`.`dateStart` IS NULL) OR (`nodeDcoreScopeDated`.`dateStart` <= '2026-03-01 10:00:00')) AND ((`nodeDcoreScopeDated`.`dateEnd` IS NULL) OR (`nodeDcoreScopeDated`.`dateEnd` >= '2026-03-01 10:00:00'))",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDated` WHERE ((`nodeDcoreScopeDated`.`dateStart` IS NULL) OR (`nodeDcoreScopeDated`.`dateStart` <= '2026-03-01 10:00:00')) AND ((`nodeDcoreScopeDated`.`dateEnd` IS NULL) OR (`nodeDcoreScopeDated`.`dateEnd` >= '2026-03-01 10:00:00'))",
+            "state": {
+                "referenceDate": "2026-02-01 08:00:00",
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "dated publishable": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDated` WHERE ((`nodeDcoreScopeDated`.`dateStart` IS NULL) OR (`nodeDcoreScopeDated`.`dateStart` <= '2026-03-01 10:00:00')) AND ((`nodeDcoreScopeDated`.`dateEnd` IS NULL) OR (`nodeDcoreScopeDated`.`dateEnd` >= '2026-03-01 10:00:00'))",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDated` WHERE ((`nodeDcoreScopeDated`.`dateStart` IS NULL) OR (`nodeDcoreScopeDated`.`dateStart` <= '2026-03-01 10:00:00')) AND ((`nodeDcoreScopeDated`.`dateEnd` IS NULL) OR (`nodeDcoreScopeDated`.`dateEnd` >= '2026-03-01 10:00:00'))",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "dated not publishable": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDated` WHERE (`nodeDcoreScopeDated`.`dateStart` > '2026-03-01 10:00:00') OR (`nodeDcoreScopeDated`.`dateEnd` < '2026-03-01 10:00:00')",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDated` WHERE (`nodeDcoreScopeDated`.`dateStart` > '2026-03-01 10:00:00') OR (`nodeDcoreScopeDated`.`dateEnd` < '2026-03-01 10:00:00')",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "dated active language": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDated` WHERE (`nodeDcoreScopeDated`.`active` = TRUE) AND (`nodeDcoreScopeDated`.`languageId` = 'fr')",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDated` WHERE (`nodeDcoreScopeDated`.`active` = TRUE) AND (`nodeDcoreScopeDated`.`languageId` = 'fr')",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "dated alias available": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDated` `d` WHERE ((d.`dateStart` IS NULL) OR (d.`dateStart` <= '2026-03-01 10:00:00')) AND ((d.`dateEnd` IS NULL) OR (d.`dateEnd` >= '2026-03-01 10:00:00'))",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDated` `d` WHERE ((d.`dateStart` IS NULL) OR (d.`dateStart` <= '2026-03-01 10:00:00')) AND ((d.`dateEnd` IS NULL) OR (d.`dateEnd` >= '2026-03-01 10:00:00'))",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "dated available twice": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDated` WHERE ((`nodeDcoreScopeDated`.`dateStart` IS NULL) OR (`nodeDcoreScopeDated`.`dateStart` <= '2026-03-01 10:00:00')) AND ((`nodeDcoreScopeDated`.`dateEnd` IS NULL) OR (`nodeDcoreScopeDated`.`dateEnd` >= '2026-03-01 10:00:00')) AND ((`nodeDcoreScopeDated`.`dateStart` IS NULL) OR (`nodeDcoreScopeDated`.`dateStart` <= '2026-03-01 10:00:00')) AND ((`nodeDcoreScopeDated`.`dateEnd` IS NULL) OR (`nodeDcoreScopeDated`.`dateEnd` >= '2026-03-01 10:00:00'))",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDated` WHERE ((`nodeDcoreScopeDated`.`dateStart` IS NULL) OR (`nodeDcoreScopeDated`.`dateStart` <= '2026-03-01 10:00:00')) AND ((`nodeDcoreScopeDated`.`dateEnd` IS NULL) OR (`nodeDcoreScopeDated`.`dateEnd` >= '2026-03-01 10:00:00')) AND ((`nodeDcoreScopeDated`.`dateStart` IS NULL) OR (`nodeDcoreScopeDated`.`dateStart` <= '2026-03-01 10:00:00')) AND ((`nodeDcoreScopeDated`.`dateEnd` IS NULL) OR (`nodeDcoreScopeDated`.`dateEnd` >= '2026-03-01 10:00:00'))",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "dated where available": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDated` WHERE (`nodeDcoreScopeDated`.`name` = 'home') AND ((`nodeDcoreScopeDated`.`dateStart` IS NULL) OR (`nodeDcoreScopeDated`.`dateStart` <= '2026-03-01 10:00:00')) AND ((`nodeDcoreScopeDated`.`dateEnd` IS NULL) OR (`nodeDcoreScopeDated`.`dateEnd` >= '2026-03-01 10:00:00')) ORDER BY `name`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDated` WHERE (`nodeDcoreScopeDated`.`name` = 'home') AND ((`nodeDcoreScopeDated`.`dateStart` IS NULL) OR (`nodeDcoreScopeDated`.`dateStart` <= '2026-03-01 10:00:00')) AND ((`nodeDcoreScopeDated`.`dateEnd` IS NULL) OR (`nodeDcoreScopeDated`.`dateEnd` >= '2026-03-01 10:00:00')) ORDER BY `name`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "dated cache": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDated`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDated`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": true,
+                "cacheTtl": 3600,
+                "deferPublishable": null
+            }
+        },
+        "dated cache without ttl": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDated`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDated`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": true,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "dated publishable cache": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDated` WHERE ((`nodeDcoreScopeDated`.`dateStart` IS NULL) OR (`nodeDcoreScopeDated`.`dateStart` <= '2026-03-01 10:00:00')) AND ((`nodeDcoreScopeDated`.`dateEnd` IS NULL) OR (`nodeDcoreScopeDated`.`dateEnd` >= '2026-03-01 10:00:00'))",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDated` WHERE ((`nodeDcoreScopeDated`.`dateStart` IS NULL) OR (`nodeDcoreScopeDated`.`dateStart` <= '2026-03-01 10:00:00')) AND ((`nodeDcoreScopeDated`.`dateEnd` IS NULL) OR (`nodeDcoreScopeDated`.`dateEnd` >= '2026-03-01 10:00:00'))",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": true,
+                "cacheTtl": 3600,
+                "deferPublishable": null
+            }
+        },
+        "dated deferred": {
+            "class": "ScopableQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDated` WHERE ((`nodeDcoreScopeDated`.`dateStart` IS NULL) OR (`nodeDcoreScopeDated`.`dateStart` <= '2026-03-01 10:00:00')) AND ((`nodeDcoreScopeDated`.`dateEnd` IS NULL) OR (`nodeDcoreScopeDated`.`dateEnd` >= '2026-03-01 10:00:00'))",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDated` WHERE ((`nodeDcoreScopeDated`.`dateStart` IS NULL) OR (`nodeDcoreScopeDated`.`dateStart` <= '2026-03-01 10:00:00')) AND ((`nodeDcoreScopeDated`.`dateEnd` IS NULL) OR (`nodeDcoreScopeDated`.`dateEnd` >= '2026-03-01 10:00:00'))",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": false
+            }
+        },
+        "node active": {
+            "class": "HazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeNodes` WHERE `nodeDcoreScopeNodes`.`active` = TRUE ORDER BY `nodeDcoreScopeNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeNodes` WHERE `nodeDcoreScopeNodes`.`active` = TRUE ORDER BY `nodeDcoreScopeNodes`.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "node available": {
+            "class": "HazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeNodes` ORDER BY `nodeDcoreScopeNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeNodes` ORDER BY `nodeDcoreScopeNodes`.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "node publishable": {
+            "class": "HazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeNodes` ORDER BY `nodeDcoreScopeNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeNodes` ORDER BY `nodeDcoreScopeNodes`.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "node not publishable": {
+            "class": "HazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeNodes` ORDER BY `nodeDcoreScopeNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeNodes` ORDER BY `nodeDcoreScopeNodes`.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "node alias publishable": {
+            "class": "HazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeNodes` `n` ORDER BY n.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeNodes` `n` ORDER BY n.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "node deferred": {
+            "class": "HazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeNodes` ORDER BY `nodeDcoreScopeNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeNodes` ORDER BY `nodeDcoreScopeNodes`.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": false
+            }
+        },
+        "datedNode available": {
+            "class": "HazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDatedNodes` WHERE ((`nodeDcoreScopeDatedNodes`.`dateStart` IS NULL) OR (`nodeDcoreScopeDatedNodes`.`dateStart` <= '2026-03-01 10:00:00')) AND ((`nodeDcoreScopeDatedNodes`.`dateEnd` IS NULL) OR (`nodeDcoreScopeDatedNodes`.`dateEnd` >= '2026-03-01 10:00:00')) ORDER BY `nodeDcoreScopeDatedNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDatedNodes` WHERE ((`nodeDcoreScopeDatedNodes`.`dateStart` IS NULL) OR (`nodeDcoreScopeDatedNodes`.`dateStart` <= '2026-03-01 10:00:00')) AND ((`nodeDcoreScopeDatedNodes`.`dateEnd` IS NULL) OR (`nodeDcoreScopeDatedNodes`.`dateEnd` >= '2026-03-01 10:00:00')) ORDER BY `nodeDcoreScopeDatedNodes`.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "datedNode publishable": {
+            "class": "HazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDatedNodes` WHERE NOT EXISTS (SELECT 1 FROM `nodeDcoreScopeDatedNodes` `ancestors` WHERE (ancestors.`left` <= `nodeDcoreScopeDatedNodes`.`left` AND ancestors.`right` >= `nodeDcoreScopeDatedNodes`.`right`) AND (((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > '2026-03-01 10:00:00')) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < '2026-03-01 10:00:00')))) ORDER BY `nodeDcoreScopeDatedNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDatedNodes` WHERE NOT EXISTS (SELECT 1 FROM `nodeDcoreScopeDatedNodes` `ancestors` WHERE (ancestors.`left` <= `nodeDcoreScopeDatedNodes`.`left` AND ancestors.`right` >= `nodeDcoreScopeDatedNodes`.`right`) AND (((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > '2026-03-01 10:00:00')) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < '2026-03-01 10:00:00')))) ORDER BY `nodeDcoreScopeDatedNodes`.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "datedNode not publishable": {
+            "class": "HazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDatedNodes` WHERE EXISTS (SELECT 1 FROM `nodeDcoreScopeDatedNodes` `ancestors` WHERE (ancestors.`left` <= `nodeDcoreScopeDatedNodes`.`left` AND ancestors.`right` >= `nodeDcoreScopeDatedNodes`.`right`) AND (((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > '2026-03-01 10:00:00')) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < '2026-03-01 10:00:00')))) ORDER BY `nodeDcoreScopeDatedNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDatedNodes` WHERE EXISTS (SELECT 1 FROM `nodeDcoreScopeDatedNodes` `ancestors` WHERE (ancestors.`left` <= `nodeDcoreScopeDatedNodes`.`left` AND ancestors.`right` >= `nodeDcoreScopeDatedNodes`.`right`) AND (((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > '2026-03-01 10:00:00')) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < '2026-03-01 10:00:00')))) ORDER BY `nodeDcoreScopeDatedNodes`.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "datedNode atDate publishable": {
+            "class": "HazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDatedNodes` WHERE NOT EXISTS (SELECT 1 FROM `nodeDcoreScopeDatedNodes` `ancestors` WHERE (ancestors.`left` <= `nodeDcoreScopeDatedNodes`.`left` AND ancestors.`right` >= `nodeDcoreScopeDatedNodes`.`right`) AND (((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > '2026-03-01 10:00:00')) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < '2026-03-01 10:00:00')))) ORDER BY `nodeDcoreScopeDatedNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDatedNodes` WHERE NOT EXISTS (SELECT 1 FROM `nodeDcoreScopeDatedNodes` `ancestors` WHERE (ancestors.`left` <= `nodeDcoreScopeDatedNodes`.`left` AND ancestors.`right` >= `nodeDcoreScopeDatedNodes`.`right`) AND (((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > '2026-03-01 10:00:00')) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < '2026-03-01 10:00:00')))) ORDER BY `nodeDcoreScopeDatedNodes`.`left`",
+            "state": {
+                "referenceDate": "2026-02-01 08:00:00",
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "datedNode alias publishable": {
+            "class": "HazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDatedNodes` `c` WHERE NOT EXISTS (SELECT 1 FROM `nodeDcoreScopeDatedNodes` `ancestors` WHERE (ancestors.`left` <= c.`left` AND ancestors.`right` >= c.`right`) AND (((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > '2026-03-01 10:00:00')) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < '2026-03-01 10:00:00')))) ORDER BY c.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDatedNodes` `c` WHERE NOT EXISTS (SELECT 1 FROM `nodeDcoreScopeDatedNodes` `ancestors` WHERE (ancestors.`left` <= c.`left` AND ancestors.`right` >= c.`right`) AND (((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > '2026-03-01 10:00:00')) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < '2026-03-01 10:00:00')))) ORDER BY c.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "datedNode publishable active language": {
+            "class": "HazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDatedNodes` WHERE (NOT EXISTS (SELECT 1 FROM `nodeDcoreScopeDatedNodes` `ancestors` WHERE (ancestors.`left` <= `nodeDcoreScopeDatedNodes`.`left` AND ancestors.`right` >= `nodeDcoreScopeDatedNodes`.`right`) AND (((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > '2026-03-01 10:00:00')) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < '2026-03-01 10:00:00'))))) AND (`nodeDcoreScopeDatedNodes`.`active` = TRUE) AND (`nodeDcoreScopeDatedNodes`.`languageId` = 'fr') ORDER BY `nodeDcoreScopeDatedNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDatedNodes` WHERE (NOT EXISTS (SELECT 1 FROM `nodeDcoreScopeDatedNodes` `ancestors` WHERE (ancestors.`left` <= `nodeDcoreScopeDatedNodes`.`left` AND ancestors.`right` >= `nodeDcoreScopeDatedNodes`.`right`) AND (((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > '2026-03-01 10:00:00')) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < '2026-03-01 10:00:00'))))) AND (`nodeDcoreScopeDatedNodes`.`active` = TRUE) AND (`nodeDcoreScopeDatedNodes`.`languageId` = 'fr') ORDER BY `nodeDcoreScopeDatedNodes`.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "datedNode publishable available": {
+            "class": "HazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDatedNodes` WHERE (NOT EXISTS (SELECT 1 FROM `nodeDcoreScopeDatedNodes` `ancestors` WHERE (ancestors.`left` <= `nodeDcoreScopeDatedNodes`.`left` AND ancestors.`right` >= `nodeDcoreScopeDatedNodes`.`right`) AND (((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > '2026-03-01 10:00:00')) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < '2026-03-01 10:00:00'))))) AND ((`nodeDcoreScopeDatedNodes`.`dateStart` IS NULL) OR (`nodeDcoreScopeDatedNodes`.`dateStart` <= '2026-03-01 10:00:00')) AND ((`nodeDcoreScopeDatedNodes`.`dateEnd` IS NULL) OR (`nodeDcoreScopeDatedNodes`.`dateEnd` >= '2026-03-01 10:00:00')) ORDER BY `nodeDcoreScopeDatedNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDatedNodes` WHERE (NOT EXISTS (SELECT 1 FROM `nodeDcoreScopeDatedNodes` `ancestors` WHERE (ancestors.`left` <= `nodeDcoreScopeDatedNodes`.`left` AND ancestors.`right` >= `nodeDcoreScopeDatedNodes`.`right`) AND (((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > '2026-03-01 10:00:00')) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < '2026-03-01 10:00:00'))))) AND ((`nodeDcoreScopeDatedNodes`.`dateStart` IS NULL) OR (`nodeDcoreScopeDatedNodes`.`dateStart` <= '2026-03-01 10:00:00')) AND ((`nodeDcoreScopeDatedNodes`.`dateEnd` IS NULL) OR (`nodeDcoreScopeDatedNodes`.`dateEnd` >= '2026-03-01 10:00:00')) ORDER BY `nodeDcoreScopeDatedNodes`.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "datedNode deferred": {
+            "class": "HazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeDatedNodes` WHERE NOT EXISTS (SELECT 1 FROM `nodeDcoreScopeDatedNodes` `ancestors` WHERE (ancestors.`left` <= `nodeDcoreScopeDatedNodes`.`left` AND ancestors.`right` >= `nodeDcoreScopeDatedNodes`.`right`) AND (((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > '2026-03-01 10:00:00')) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < '2026-03-01 10:00:00')))) ORDER BY `nodeDcoreScopeDatedNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeDatedNodes` WHERE NOT EXISTS (SELECT 1 FROM `nodeDcoreScopeDatedNodes` `ancestors` WHERE (ancestors.`left` <= `nodeDcoreScopeDatedNodes`.`left` AND ancestors.`right` >= `nodeDcoreScopeDatedNodes`.`right`) AND (((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > '2026-03-01 10:00:00')) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < '2026-03-01 10:00:00')))) ORDER BY `nodeDcoreScopeDatedNodes`.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": false
+            }
+        },
+        "elastic available": {
+            "class": "ElasticQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeElastic` WHERE ((`nodeDcoreScopeElastic`.`dateStart` IS NULL) OR (`nodeDcoreScopeElastic`.`dateStart` <= '2026-03-01 10:00:00')) AND ((`nodeDcoreScopeElastic`.`dateEnd` IS NULL) OR (`nodeDcoreScopeElastic`.`dateEnd` >= '2026-03-01 10:00:00'))",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeElastic` WHERE ((`nodeDcoreScopeElastic`.`dateStart` IS NULL) OR (`nodeDcoreScopeElastic`.`dateStart` <= '2026-03-01 10:00:00')) AND ((`nodeDcoreScopeElastic`.`dateEnd` IS NULL) OR (`nodeDcoreScopeElastic`.`dateEnd` >= '2026-03-01 10:00:00'))",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "elastic publishable": {
+            "class": "ElasticQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeElastic` WHERE ((`nodeDcoreScopeElastic`.`dateStart` IS NULL) OR (`nodeDcoreScopeElastic`.`dateStart` <= '2026-03-01 10:00:00')) AND ((`nodeDcoreScopeElastic`.`dateEnd` IS NULL) OR (`nodeDcoreScopeElastic`.`dateEnd` >= '2026-03-01 10:00:00'))",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeElastic` WHERE ((`nodeDcoreScopeElastic`.`dateStart` IS NULL) OR (`nodeDcoreScopeElastic`.`dateStart` <= '2026-03-01 10:00:00')) AND ((`nodeDcoreScopeElastic`.`dateEnd` IS NULL) OR (`nodeDcoreScopeElastic`.`dateEnd` >= '2026-03-01 10:00:00'))",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "elastic property available": {
+            "class": "ElasticQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeElastic` WHERE (JSON_VALUE(`nodeDcoreScopeElastic`.`_extras`, '$.color') = 'red') AND ((`nodeDcoreScopeElastic`.`dateStart` IS NULL) OR (`nodeDcoreScopeElastic`.`dateStart` <= '2026-03-01 10:00:00')) AND ((`nodeDcoreScopeElastic`.`dateEnd` IS NULL) OR (`nodeDcoreScopeElastic`.`dateEnd` >= '2026-03-01 10:00:00'))",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeElastic` WHERE (JSON_VALUE(`nodeDcoreScopeElastic`.`_extras`, '$.color') = 'red') AND ((`nodeDcoreScopeElastic`.`dateStart` IS NULL) OR (`nodeDcoreScopeElastic`.`dateStart` <= '2026-03-01 10:00:00')) AND ((`nodeDcoreScopeElastic`.`dateEnd` IS NULL) OR (`nodeDcoreScopeElastic`.`dateEnd` >= '2026-03-01 10:00:00'))",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "elasticNode publishable": {
+            "class": "ElasticHazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeElasticNodes` WHERE NOT EXISTS (SELECT 1 FROM `nodeDcoreScopeElasticNodes` `ancestors` WHERE (ancestors.`left` <= `nodeDcoreScopeElasticNodes`.`left` AND ancestors.`right` >= `nodeDcoreScopeElasticNodes`.`right`) AND (((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > '2026-03-01 10:00:00')) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < '2026-03-01 10:00:00')))) ORDER BY `nodeDcoreScopeElasticNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeElasticNodes` WHERE NOT EXISTS (SELECT 1 FROM `nodeDcoreScopeElasticNodes` `ancestors` WHERE (ancestors.`left` <= `nodeDcoreScopeElasticNodes`.`left` AND ancestors.`right` >= `nodeDcoreScopeElasticNodes`.`right`) AND (((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > '2026-03-01 10:00:00')) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < '2026-03-01 10:00:00')))) ORDER BY `nodeDcoreScopeElasticNodes`.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "elasticNode not publishable": {
+            "class": "ElasticHazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeElasticNodes` WHERE EXISTS (SELECT 1 FROM `nodeDcoreScopeElasticNodes` `ancestors` WHERE (ancestors.`left` <= `nodeDcoreScopeElasticNodes`.`left` AND ancestors.`right` >= `nodeDcoreScopeElasticNodes`.`right`) AND (((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > '2026-03-01 10:00:00')) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < '2026-03-01 10:00:00')))) ORDER BY `nodeDcoreScopeElasticNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeElasticNodes` WHERE EXISTS (SELECT 1 FROM `nodeDcoreScopeElasticNodes` `ancestors` WHERE (ancestors.`left` <= `nodeDcoreScopeElasticNodes`.`left` AND ancestors.`right` >= `nodeDcoreScopeElasticNodes`.`right`) AND (((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > '2026-03-01 10:00:00')) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < '2026-03-01 10:00:00')))) ORDER BY `nodeDcoreScopeElasticNodes`.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "elasticNode property publishable": {
+            "class": "ElasticHazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeElasticNodes` WHERE (JSON_VALUE(`nodeDcoreScopeElasticNodes`.`_extras`, '$.color') = 'red') AND (NOT EXISTS (SELECT 1 FROM `nodeDcoreScopeElasticNodes` `ancestors` WHERE (ancestors.`left` <= `nodeDcoreScopeElasticNodes`.`left` AND ancestors.`right` >= `nodeDcoreScopeElasticNodes`.`right`) AND (((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > '2026-03-01 10:00:00')) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < '2026-03-01 10:00:00'))))) ORDER BY `nodeDcoreScopeElasticNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeElasticNodes` WHERE (JSON_VALUE(`nodeDcoreScopeElasticNodes`.`_extras`, '$.color') = 'red') AND (NOT EXISTS (SELECT 1 FROM `nodeDcoreScopeElasticNodes` `ancestors` WHERE (ancestors.`left` <= `nodeDcoreScopeElasticNodes`.`left` AND ancestors.`right` >= `nodeDcoreScopeElasticNodes`.`right`) AND (((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > '2026-03-01 10:00:00')) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < '2026-03-01 10:00:00'))))) ORDER BY `nodeDcoreScopeElasticNodes`.`left`",
+            "state": {
+                "referenceDate": null,
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        },
+        "elasticNode atDate publishable": {
+            "class": "ElasticHazeltreeQuery",
+            "sql": "SELECT * FROM `nodeDcoreScopeElasticNodes` WHERE NOT EXISTS (SELECT 1 FROM `nodeDcoreScopeElasticNodes` `ancestors` WHERE (ancestors.`left` <= `nodeDcoreScopeElasticNodes`.`left` AND ancestors.`right` >= `nodeDcoreScopeElasticNodes`.`right`) AND (((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > '2026-03-01 10:00:00')) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < '2026-03-01 10:00:00')))) ORDER BY `nodeDcoreScopeElasticNodes`.`left`",
+            "sqlAgain": "SELECT * FROM `nodeDcoreScopeElasticNodes` WHERE NOT EXISTS (SELECT 1 FROM `nodeDcoreScopeElasticNodes` `ancestors` WHERE (ancestors.`left` <= `nodeDcoreScopeElasticNodes`.`left` AND ancestors.`right` >= `nodeDcoreScopeElasticNodes`.`right`) AND (((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > '2026-03-01 10:00:00')) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < '2026-03-01 10:00:00')))) ORDER BY `nodeDcoreScopeElasticNodes`.`left`",
+            "state": {
+                "referenceDate": "2026-02-01 08:00:00",
+                "cacheEnabled": null,
+                "cacheTtl": null,
+                "deferPublishable": null
+            }
+        }
+    }
+}
