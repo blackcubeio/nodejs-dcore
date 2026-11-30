@@ -13,17 +13,13 @@ import { Dcore } from '../dcore';
 import { QueryCache } from '../helpers/query-cache';
 import type { ICacheDependency, IDependencyCache } from '../interfaces/cache.interfaces';
 import type { IScoped } from '../interfaces/query.interfaces';
+import type { IMixinArguments } from '../internal/mixin';
 import { ActiveScope } from './scopes/active-scope';
 import { AtDateScope } from './scopes/at-date-scope';
 import { AvailableScope } from './scopes/available-scope';
 import { CacheScope } from './scopes/cache-scope';
 import { LanguageScope } from './scopes/language-scope';
 import { PublishableScope } from './scopes/publishable-scope';
-
-/**
- * The arguments of the constructor of a class a mixin is applied to: TypeScript takes no other type here (TS2545).
- */
-type IMixinArguments = any[];
 
 /**
  * A class of queries the mixin is applied to.
