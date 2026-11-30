@@ -10,10 +10,15 @@ import type { Connection } from '@blackcube/query';
 import type { IPreviewContext } from './preview.interfaces';
 
 /**
- * What takes the errors dcore does not throw.
+ * What takes what dcore has to tell and does not throw: the logger of the application (`Psr\Log\LoggerInterface` in
+ * the PHP), a message and its context. `console` and the `Logger` of NestJS are such loggers.
  */
 export interface ILogger {
     error(message: string, context?: Record<string, unknown>): void;
+
+    log(message: string, context?: Record<string, unknown>): void;
+
+    warn(message: string, context?: Record<string, unknown>): void;
 }
 
 /**
