@@ -27,12 +27,19 @@ interface IKept<TValue> {
  * As in the PHP, a value of `null` is not served from the cache: it is computed again each time.
  */
 export class DependencyCache implements IDependencyCache {
+    /**
+     * @param handler where the values are kept
+     * @param prefix what goes before each key: the PHP keeps its own entries in the same server, under the same
+     * keys without it
+     */
     constructor(
         protected readonly handler: ICache,
+        protected readonly prefix = '',
     ) {
     }
 
-    async getOrSet<TValue>(key: string, callable: () => Promise<TValue>, ttl: number | null = null, dependency: ICacheDependency | null = null): Promise<TValue> {
+    async getOrSet<TValue>(name: string, callable: () => Promise<TValue>, ttl: number | null = null, dependency: ICacheDependency | null = null): Promise<TValue> {
+        const key = `${this.prefix}${name}`;
         const kept = await this.handler.get<IKept<TValue>>(key);
         let value: TValue | null = null;
 
@@ -55,8 +62,8 @@ export class DependencyCache implements IDependencyCache {
         return value as TValue;
     }
 
-    async remove(key: string): Promise<void> {
-        await this.handler.delete(key);
+    async remove(name: string): Promise<void> {
+        await this.handler.delete(`${this.prefix}${name}`);
     }
 
     /**

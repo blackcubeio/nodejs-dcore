@@ -33,6 +33,9 @@ const PREVIEW_MANAGER = 'dcore.previewManager';
  * and is gone when it ends. Outside any scope nothing is kept.
  */
 export class Dcore {
+    /** What goes before each key of the cache when the configuration gives no prefix. */
+    static readonly DEFAULT_CACHE_PREFIX = 'node.';
+
     protected static configuration: IDcoreConfiguration | null = null;
 
     protected static dependencyCache: IDependencyCache | null = null;
@@ -65,7 +68,7 @@ export class Dcore {
         const cache = configuration.cache ?? null;
 
         this.configuration = configuration;
-        this.dependencyCache = cache === null ? null : new DependencyCache(cache);
+        this.dependencyCache = cache === null ? null : new DependencyCache(cache, configuration.cachePrefix ?? this.DEFAULT_CACHE_PREFIX);
         ConnectionProvider.set(configuration.connection);
     }
 

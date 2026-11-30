@@ -32,6 +32,11 @@ export interface IDcoreConfiguration {
     fileProvider: FileProvider;
     /** Where the results of the queries are kept; without one, nothing is cached. */
     cache?: ICache | null;
+    /**
+     * What goes before each key of the cache, `'node.'` when absent. A PHP application that shares the cache server
+     * keeps its own entries under the keys without it: the two never write the same entry.
+     */
+    cachePrefix?: string;
     /** The preview data of the HTTP context; without one, the preview is off. */
     previewContext?: IPreviewContext | null;
     logger?: ILogger | null;
