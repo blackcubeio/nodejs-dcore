@@ -1,0 +1,696 @@
+{
+    "Models": {
+        "queries": {
+            "Author": {
+                "kind": "Models",
+                "class": "Author",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `authors`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "ContentTranslationGroup": {
+                "kind": "Models",
+                "class": "ContentTranslationGroup",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `contentTranslationGroups`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "ElasticSchema": {
+                "kind": "Models",
+                "class": "ElasticSchema",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `elasticSchemas`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "Host": {
+                "kind": "Models",
+                "class": "Host",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `hosts`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "Language": {
+                "kind": "Models",
+                "class": "Language",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `languages`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "Parameter": {
+                "kind": "Models",
+                "class": "Parameter",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `parameters`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "SchemaSchema": {
+                "kind": "Models",
+                "class": "SchemaSchema",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `schemas_schemas`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "Sitemap": {
+                "kind": "Models",
+                "class": "Sitemap",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `sitemaps`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "Slug": {
+                "kind": "Models",
+                "class": "Slug",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `slugs`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "TagTranslationGroup": {
+                "kind": "Models",
+                "class": "TagTranslationGroup",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `tagTranslationGroups`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "Type": {
+                "kind": "Models",
+                "class": "Type",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `types`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "TypeElasticSchema": {
+                "kind": "Models",
+                "class": "TypeElasticSchema",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `types_elasticSchemas`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "Xeo": {
+                "kind": "Models",
+                "class": "Xeo",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `xeos`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "XeoBloc": {
+                "kind": "Models",
+                "class": "XeoBloc",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `xeos_blocs`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            }
+        },
+        "relations": {
+            "Slug.host": {
+                "kind": "Models",
+                "class": "Host",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `hosts` WHERE `id`=2",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "Slug.xeo": {
+                "kind": "Models",
+                "class": "Xeo",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `xeos` WHERE `slugId`=5",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "Slug.sitemap": {
+                "kind": "Models",
+                "class": "Sitemap",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `sitemaps` WHERE `slugId`=5",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "Sitemap.slug": {
+                "kind": "Models",
+                "class": "Slug",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `slugs` WHERE `id`=5",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "Xeo.slug": {
+                "kind": "Models",
+                "class": "Slug",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `slugs` WHERE `id`=5",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "Xeo.xeoBlocs": {
+                "kind": "Models",
+                "class": "XeoBloc",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `xeos_blocs` WHERE `xeoId`=8",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "Type.typeElasticSchemas": {
+                "kind": "Models",
+                "class": "TypeElasticSchema",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `types_elasticSchemas` WHERE `typeId`=3",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "TypeElasticSchema.type": {
+                "kind": "Models",
+                "class": "Type",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `types` WHERE `id`=3",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "TypeElasticSchema.elasticSchema": {
+                "kind": "Models",
+                "class": "ElasticSchema",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `elasticSchemas` WHERE `id`=4",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "ElasticSchema.typeElasticSchemas": {
+                "kind": "Models",
+                "class": "TypeElasticSchema",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `types_elasticSchemas` WHERE `elasticSchemaId`=4",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "ElasticSchema.schemasSchemas": {
+                "kind": "Models",
+                "class": "SchemaSchema",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `schemas_schemas` WHERE `regularElasticSchemaId`=4",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "ElasticSchema.xeoSchemasSchemas": {
+                "kind": "Models",
+                "class": "SchemaSchema",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `schemas_schemas` WHERE `xeoElasticSchemaId`=4",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "SchemaSchema.regularElasticSchema": {
+                "kind": "Models",
+                "class": "ElasticSchema",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `elasticSchemas` WHERE `id`=4",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "SchemaSchema.xeoElasticSchema": {
+                "kind": "Models",
+                "class": "ElasticSchema",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `elasticSchemas` WHERE `id`=17",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "Author.contentAuthors": {
+                "kind": "Models",
+                "class": "ContentAuthor",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `contents_authors` WHERE `authorId`=9",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "Author.tagAuthors": {
+                "kind": "Models",
+                "class": "TagAuthor",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `tags_authors` WHERE `authorId`=9",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "XeoBloc.xeo": {
+                "kind": "Models",
+                "class": "Xeo",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `xeos` WHERE `id`=8",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            }
+        }
+    },
+    "Entities": {
+        "queries": {
+            "Author": {
+                "kind": "Entities",
+                "class": "Author",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `authors` WHERE `authors`.`active` = TRUE",
+                "state": {
+                    "cacheEnabled": true,
+                    "cacheTtl": 3600,
+                    "deferPublishable": null
+                }
+            },
+            "ContentTranslationGroup": {
+                "kind": "Entities",
+                "class": "ContentTranslationGroup",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `contentTranslationGroups`",
+                "state": {
+                    "cacheEnabled": true,
+                    "cacheTtl": 3600,
+                    "deferPublishable": null
+                }
+            },
+            "ElasticSchema": {
+                "kind": "Entities",
+                "class": "ElasticSchema",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `elasticSchemas` WHERE `elasticSchemas`.`active` = TRUE",
+                "state": {
+                    "cacheEnabled": true,
+                    "cacheTtl": 3600,
+                    "deferPublishable": null
+                }
+            },
+            "Host": {
+                "kind": "Entities",
+                "class": "Host",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `hosts` WHERE `hosts`.`active` = TRUE",
+                "state": {
+                    "cacheEnabled": true,
+                    "cacheTtl": 3600,
+                    "deferPublishable": null
+                }
+            },
+            "Language": {
+                "kind": "Entities",
+                "class": "Language",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `languages` WHERE `languages`.`active` = TRUE",
+                "state": {
+                    "cacheEnabled": true,
+                    "cacheTtl": 3600,
+                    "deferPublishable": null
+                }
+            },
+            "Parameter": {
+                "kind": "Entities",
+                "class": "Parameter",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `parameters`",
+                "state": {
+                    "cacheEnabled": true,
+                    "cacheTtl": 3600,
+                    "deferPublishable": null
+                }
+            },
+            "SchemaSchema": {
+                "kind": "Entities",
+                "class": "SchemaSchema",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `schemas_schemas`",
+                "state": {
+                    "cacheEnabled": true,
+                    "cacheTtl": 3600,
+                    "deferPublishable": null
+                }
+            },
+            "Sitemap": {
+                "kind": "Entities",
+                "class": "Sitemap",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `sitemaps` WHERE `sitemaps`.`active` = TRUE",
+                "state": {
+                    "cacheEnabled": true,
+                    "cacheTtl": 3600,
+                    "deferPublishable": null
+                }
+            },
+            "Slug": {
+                "kind": "Entities",
+                "class": "Slug",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `slugs` WHERE `slugs`.`active` = TRUE",
+                "state": {
+                    "cacheEnabled": true,
+                    "cacheTtl": 3600,
+                    "deferPublishable": null
+                }
+            },
+            "TagTranslationGroup": {
+                "kind": "Entities",
+                "class": "TagTranslationGroup",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `tagTranslationGroups`",
+                "state": {
+                    "cacheEnabled": true,
+                    "cacheTtl": 3600,
+                    "deferPublishable": null
+                }
+            },
+            "Type": {
+                "kind": "Entities",
+                "class": "Type",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `types`",
+                "state": {
+                    "cacheEnabled": true,
+                    "cacheTtl": 3600,
+                    "deferPublishable": null
+                }
+            },
+            "TypeElasticSchema": {
+                "kind": "Entities",
+                "class": "TypeElasticSchema",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `types_elasticSchemas`",
+                "state": {
+                    "cacheEnabled": true,
+                    "cacheTtl": 3600,
+                    "deferPublishable": null
+                }
+            },
+            "Xeo": {
+                "kind": "Entities",
+                "class": "Xeo",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `xeos` WHERE `xeos`.`active` = TRUE",
+                "state": {
+                    "cacheEnabled": true,
+                    "cacheTtl": 3600,
+                    "deferPublishable": null
+                }
+            },
+            "XeoBloc": {
+                "kind": "Entities",
+                "class": "XeoBloc",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `xeos_blocs`",
+                "state": {
+                    "cacheEnabled": true,
+                    "cacheTtl": 3600,
+                    "deferPublishable": null
+                }
+            }
+        },
+        "relations": {
+            "Slug.host": {
+                "kind": "Entities",
+                "class": "Host",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `hosts` WHERE (`hosts`.`active` = TRUE) AND (`id`=2)",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "Slug.xeo": {
+                "kind": "Entities",
+                "class": "Xeo",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `xeos` WHERE (`xeos`.`active` = TRUE) AND (`slugId`=5)",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "Slug.sitemap": {
+                "kind": "Entities",
+                "class": "Sitemap",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `sitemaps` WHERE (`sitemaps`.`active` = TRUE) AND (`slugId`=5)",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "Sitemap.slug": {
+                "kind": "Entities",
+                "class": "Slug",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `slugs` WHERE (`slugs`.`active` = TRUE) AND (`id`=5)",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "Xeo.slug": {
+                "kind": "Entities",
+                "class": "Slug",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `slugs` WHERE (`slugs`.`active` = TRUE) AND (`id`=5)",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "Xeo.xeoBlocs": {
+                "kind": "Entities",
+                "class": "XeoBloc",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `xeos_blocs` WHERE `xeoId`=8",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "Type.typeElasticSchemas": {
+                "kind": "Entities",
+                "class": "TypeElasticSchema",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `types_elasticSchemas` WHERE `typeId`=3",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "TypeElasticSchema.type": {
+                "kind": "Entities",
+                "class": "Type",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `types` WHERE `id`=3",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "TypeElasticSchema.elasticSchema": {
+                "kind": "Entities",
+                "class": "ElasticSchema",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `elasticSchemas` WHERE (`elasticSchemas`.`active` = TRUE) AND (`id`=4)",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "ElasticSchema.typeElasticSchemas": {
+                "kind": "Entities",
+                "class": "TypeElasticSchema",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `types_elasticSchemas` WHERE `elasticSchemaId`=4",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "ElasticSchema.schemasSchemas": {
+                "kind": "Entities",
+                "class": "SchemaSchema",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `schemas_schemas` WHERE `regularElasticSchemaId`=4",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "ElasticSchema.xeoSchemasSchemas": {
+                "kind": "Entities",
+                "class": "SchemaSchema",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `schemas_schemas` WHERE `xeoElasticSchemaId`=4",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "SchemaSchema.regularElasticSchema": {
+                "kind": "Entities",
+                "class": "ElasticSchema",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `elasticSchemas` WHERE (`elasticSchemas`.`active` = TRUE) AND (`id`=4)",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "SchemaSchema.xeoElasticSchema": {
+                "kind": "Entities",
+                "class": "ElasticSchema",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `elasticSchemas` WHERE (`elasticSchemas`.`active` = TRUE) AND (`id`=17)",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "Author.contentAuthors": {
+                "kind": "Entities",
+                "class": "ContentAuthor",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `contents_authors` WHERE `authorId`=9",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "Author.tagAuthors": {
+                "kind": "Entities",
+                "class": "TagAuthor",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `tags_authors` WHERE `authorId`=9",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "XeoBloc.xeo": {
+                "kind": "Entities",
+                "class": "Xeo",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `xeos` WHERE (`xeos`.`active` = TRUE) AND (`id`=8)",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            }
+        }
+    }
+}
