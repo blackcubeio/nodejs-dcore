@@ -2,9 +2,10 @@
  * The test suite of the package — a real MySQL / MariaDB database, real rows, no mock.
  *
  * The tests run as ES modules (`--experimental-vm-modules` in `npm test`, `useESM` here), as the package is one. The
- * spec files are in `tests/`.
+ * spec files are in `tests/`. They run one after the other: the suites of the models share the tables of dcore.
  */
 export default {
+    maxWorkers: 1,
     moduleFileExtensions: ['js', 'json', 'ts'],
     rootDir: '.',
     roots: ['<rootDir>/tests'],
