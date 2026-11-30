@@ -1,0 +1,247 @@
+{
+    "links": {
+        "empty": {
+            "href": "",
+            "templated": false,
+            "rels": [],
+            "attributes": {}
+        },
+        "path behind the host": {
+            "href": "/about/team",
+            "templated": true,
+            "rels": [],
+            "attributes": {}
+        },
+        "with a relation": {
+            "href": "/about/team",
+            "templated": true,
+            "rels": [
+                "canonical"
+            ],
+            "attributes": {}
+        },
+        "relation zero": {
+            "href": "/a",
+            "templated": false,
+            "rels": [],
+            "attributes": {}
+        },
+        "absolute": {
+            "href": "https://www.blackcube.io/new",
+            "templated": false,
+            "rels": [],
+            "attributes": {}
+        },
+        "host given": {
+            "href": "//www.example.com/about/team",
+            "templated": false,
+            "rels": [
+                "canonical"
+            ],
+            "attributes": {}
+        },
+        "unknown template": {
+            "href": "/about/team",
+            "templated": true,
+            "rels": [
+                "canonical"
+            ],
+            "attributes": {}
+        },
+        "other template": {
+            "href": "/fr/a",
+            "templated": true,
+            "rels": [],
+            "attributes": {}
+        },
+        "both templates": {
+            "href": "//h/fr/a",
+            "templated": false,
+            "rels": [],
+            "attributes": {}
+        },
+        "same token twice": {
+            "href": "/fr/fr",
+            "templated": false,
+            "rels": [],
+            "attributes": {}
+        },
+        "closing brace alone": {
+            "href": "/a}b",
+            "templated": true,
+            "rels": [],
+            "attributes": {}
+        },
+        "href replaced": {
+            "href": "/other",
+            "templated": false,
+            "rels": [
+                "canonical"
+            ],
+            "attributes": {}
+        },
+        "relations added": {
+            "href": "/about/team",
+            "templated": true,
+            "rels": [
+                "canonical",
+                "alternate",
+                "next"
+            ],
+            "attributes": {}
+        },
+        "relation removed": {
+            "href": "/about/team",
+            "templated": true,
+            "rels": [
+                "alternate"
+            ],
+            "attributes": {}
+        },
+        "unknown relation removed": {
+            "href": "/about/team",
+            "templated": true,
+            "rels": [
+                "canonical"
+            ],
+            "attributes": {}
+        },
+        "attributes": {
+            "href": "/about/team",
+            "templated": true,
+            "rels": [
+                "canonical"
+            ],
+            "attributes": {
+                "hreflang": "fr",
+                "title": "Team",
+                "templated": true
+            }
+        },
+        "attribute replaced": {
+            "href": "/about/team",
+            "templated": true,
+            "rels": [
+                "canonical"
+            ],
+            "attributes": {
+                "hreflang": "en"
+            }
+        },
+        "attribute removed": {
+            "href": "/about/team",
+            "templated": true,
+            "rels": [
+                "canonical"
+            ],
+            "attributes": {
+                "title": "Team"
+            }
+        },
+        "the first one, after all": {
+            "href": "/about/team",
+            "templated": true,
+            "rels": [
+                "canonical"
+            ],
+            "attributes": {}
+        }
+    },
+    "slugs": {
+        "everywhere": {
+            "row": {
+                "id": 5,
+                "hostId": 1,
+                "path": "/about/team"
+            },
+            "link": {
+                "href": "/about/team",
+                "templated": true,
+                "rels": [],
+                "attributes": {}
+            }
+        },
+        "without a leading slash": {
+            "row": {
+                "id": 5,
+                "hostId": 1,
+                "path": "contact"
+            },
+            "link": {
+                "href": "/contact",
+                "templated": true,
+                "rels": [],
+                "attributes": {}
+            }
+        },
+        "several leading slashes": {
+            "row": {
+                "id": 5,
+                "hostId": 1,
+                "path": "//a/b/"
+            },
+            "link": {
+                "href": "/a/b/",
+                "templated": true,
+                "rels": [],
+                "attributes": {}
+            }
+        },
+        "root": {
+            "row": {
+                "id": 5,
+                "hostId": 1,
+                "path": ""
+            },
+            "link": {
+                "href": "/",
+                "templated": true,
+                "rels": [],
+                "attributes": {}
+            }
+        },
+        "redirection": {
+            "row": {
+                "id": 5,
+                "hostId": 1,
+                "path": "/old",
+                "targetUrl": "https://www.blackcube.io/new",
+                "httpCode": 301
+            },
+            "link": {
+                "href": "https://www.blackcube.io/new",
+                "templated": false,
+                "rels": [],
+                "attributes": {}
+            }
+        },
+        "target without a code": {
+            "row": {
+                "id": 5,
+                "hostId": 1,
+                "path": "/old",
+                "targetUrl": "https://www.blackcube.io/new"
+            },
+            "link": {
+                "href": "/old",
+                "templated": true,
+                "rels": [],
+                "attributes": {}
+            }
+        },
+        "code without a target": {
+            "row": {
+                "id": 5,
+                "hostId": 1,
+                "path": "/old",
+                "httpCode": 301
+            },
+            "link": {
+                "href": "/old",
+                "templated": true,
+                "rels": [],
+                "attributes": {}
+            }
+        }
+    }
+}
