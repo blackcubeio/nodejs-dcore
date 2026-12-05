@@ -7,8 +7,10 @@
 import { ModelKind } from '../enums/model-kind.enums';
 import { Registry } from '../registry';
 import { Author } from './author';
+import { Bloc } from './bloc';
 import { ContentTranslationGroup } from './content-translation-group';
 import { ElasticSchema } from './elastic-schema';
+import { GlobalXeo } from './global-xeo';
 import { Host } from './host';
 import { Language } from './language';
 import { Parameter } from './parameter';
@@ -27,8 +29,10 @@ import { XeoBloc } from './xeo-bloc';
  */
 Registry.register(ModelKind.ENTITY, {
     Author,
+    Bloc,
     ContentTranslationGroup,
     ElasticSchema,
+    GlobalXeo,
     Host,
     Language,
     Parameter,
@@ -44,8 +48,10 @@ Registry.register(ModelKind.ENTITY, {
 
 export {
     Author,
+    Bloc,
     ContentTranslationGroup,
     ElasticSchema,
+    GlobalXeo,
     Host,
     Language,
     Parameter,

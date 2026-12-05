@@ -12,6 +12,17 @@
                     "deferPublishable": null
                 }
             },
+            "Bloc": {
+                "kind": "Models",
+                "class": "Bloc",
+                "query": "ElasticQuery",
+                "sql": "SELECT * FROM `blocs`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
             "ContentTranslationGroup": {
                 "kind": "Models",
                 "class": "ContentTranslationGroup",
@@ -28,6 +39,17 @@
                 "class": "ElasticSchema",
                 "query": "ScopableQuery",
                 "sql": "SELECT * FROM `elasticSchemas`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "GlobalXeo": {
+                "kind": "Models",
+                "class": "GlobalXeo",
+                "query": "ElasticQuery",
+                "sql": "SELECT * FROM `globalXeos`",
                 "state": {
                     "cacheEnabled": null,
                     "cacheTtl": null,
@@ -223,6 +245,17 @@
                     "deferPublishable": null
                 }
             },
+            "Xeo.blocs": {
+                "kind": "Models",
+                "class": "Bloc",
+                "query": "ElasticQuery",
+                "sql": "SELECT `b`.* FROM `blocs` `b` INNER JOIN `xeos_blocs` `xb` ON b.`id` = xb.`blocId` AND xb.`xeoId` = 8 WHERE 1=0 ORDER BY xb.`order`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
             "Type.typeElasticSchemas": {
                 "kind": "Models",
                 "class": "TypeElasticSchema",
@@ -343,6 +376,116 @@
                     "cacheTtl": null,
                     "deferPublishable": null
                 }
+            },
+            "XeoBloc.bloc": {
+                "kind": "Models",
+                "class": "Bloc",
+                "query": "ElasticQuery",
+                "sql": "SELECT * FROM `blocs` WHERE `id`=6",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "Bloc.elasticSchema": {
+                "kind": "Models",
+                "class": "ElasticSchema",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `elasticSchemas` WHERE `id`=4",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "Bloc.contentBlocs": {
+                "kind": "Models",
+                "class": "ContentBloc",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `contents_blocs` WHERE `blocId`=6",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "Bloc.contents": {
+                "kind": "Models",
+                "class": "Content",
+                "query": "ElasticHazeltreeQuery",
+                "sql": "SELECT * FROM `contents` WHERE 1=0 ORDER BY `contents`.`left`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "Bloc.tagBlocs": {
+                "kind": "Models",
+                "class": "TagBloc",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `tags_blocs` WHERE `blocId`=6",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "Bloc.tags": {
+                "kind": "Models",
+                "class": "Tag",
+                "query": "ElasticHazeltreeQuery",
+                "sql": "SELECT * FROM `tags` WHERE 1=0 ORDER BY `tags`.`left`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "Bloc.xeoBlocs": {
+                "kind": "Models",
+                "class": "XeoBloc",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `xeos_blocs` WHERE `blocId`=6",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "Bloc.xeos": {
+                "kind": "Models",
+                "class": "Xeo",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `xeos` WHERE 1=0",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "GlobalXeo.host": {
+                "kind": "Models",
+                "class": "Host",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `hosts` WHERE `id`=2",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "GlobalXeo.elasticSchema": {
+                "kind": "Models",
+                "class": "ElasticSchema",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `elasticSchemas` WHERE `id`=17",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
             }
         }
     },
@@ -353,6 +496,17 @@
                 "class": "Author",
                 "query": "ScopableQuery",
                 "sql": "SELECT * FROM `authors` WHERE `authors`.`active` = TRUE",
+                "state": {
+                    "cacheEnabled": true,
+                    "cacheTtl": 3600,
+                    "deferPublishable": null
+                }
+            },
+            "Bloc": {
+                "kind": "Entities",
+                "class": "Bloc",
+                "query": "ElasticQuery",
+                "sql": "SELECT * FROM `blocs` WHERE `blocs`.`active` = TRUE",
                 "state": {
                     "cacheEnabled": true,
                     "cacheTtl": 3600,
@@ -375,6 +529,17 @@
                 "class": "ElasticSchema",
                 "query": "ScopableQuery",
                 "sql": "SELECT * FROM `elasticSchemas` WHERE `elasticSchemas`.`active` = TRUE",
+                "state": {
+                    "cacheEnabled": true,
+                    "cacheTtl": 3600,
+                    "deferPublishable": null
+                }
+            },
+            "GlobalXeo": {
+                "kind": "Entities",
+                "class": "GlobalXeo",
+                "query": "ElasticQuery",
+                "sql": "SELECT * FROM `globalXeos` WHERE `globalXeos`.`active` = TRUE",
                 "state": {
                     "cacheEnabled": true,
                     "cacheTtl": 3600,
@@ -570,6 +735,17 @@
                     "deferPublishable": false
                 }
             },
+            "Xeo.blocs": {
+                "kind": "Entities",
+                "class": "Bloc",
+                "query": "ElasticQuery",
+                "sql": "SELECT `b`.* FROM `blocs` `b` INNER JOIN `xeos_blocs` `xb` ON b.`id` = xb.`blocId` AND xb.`xeoId` = 8 WHERE (b.`active` = TRUE) AND (1=0) ORDER BY xb.`order`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
             "Type.typeElasticSchemas": {
                 "kind": "Entities",
                 "class": "TypeElasticSchema",
@@ -685,6 +861,116 @@
                 "class": "Xeo",
                 "query": "ScopableQuery",
                 "sql": "SELECT * FROM `xeos` WHERE (`xeos`.`active` = TRUE) AND (`id`=8)",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "XeoBloc.bloc": {
+                "kind": "Entities",
+                "class": "Bloc",
+                "query": "ElasticQuery",
+                "sql": "SELECT * FROM `blocs` WHERE (`blocs`.`active` = TRUE) AND (`id`=6)",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "Bloc.elasticSchema": {
+                "kind": "Entities",
+                "class": "ElasticSchema",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `elasticSchemas` WHERE (`elasticSchemas`.`active` = TRUE) AND (`id`=4)",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "Bloc.contentBlocs": {
+                "kind": "Entities",
+                "class": "ContentBloc",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `contents_blocs` WHERE `blocId`=6",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "Bloc.contents": {
+                "kind": "Entities",
+                "class": "Content",
+                "query": "ElasticHazeltreeQuery",
+                "sql": "SELECT * FROM `contents` WHERE (NOT EXISTS (SELECT 1 FROM `contents` `ancestors` WHERE (ancestors.`left` <= `contents`.`left` AND ancestors.`right` >= `contents`.`right`) AND ((ancestors.`active` = 0) OR ((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > NOW())) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < NOW()))))) AND (1=0) ORDER BY `contents`.`left`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "Bloc.tagBlocs": {
+                "kind": "Entities",
+                "class": "TagBloc",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `tags_blocs` WHERE `blocId`=6",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "Bloc.tags": {
+                "kind": "Entities",
+                "class": "Tag",
+                "query": "ElasticHazeltreeQuery",
+                "sql": "SELECT * FROM `tags` WHERE (NOT EXISTS (SELECT 1 FROM `tags` `ancestors` WHERE (ancestors.`left` <= `tags`.`left` AND ancestors.`right` >= `tags`.`right`) AND (ancestors.`active` = 0))) AND (1=0) ORDER BY `tags`.`left`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "Bloc.xeoBlocs": {
+                "kind": "Entities",
+                "class": "XeoBloc",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `xeos_blocs` WHERE `blocId`=6",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "Bloc.xeos": {
+                "kind": "Entities",
+                "class": "Xeo",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `xeos` WHERE (`xeos`.`active` = TRUE) AND (1=0)",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "GlobalXeo.host": {
+                "kind": "Entities",
+                "class": "Host",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `hosts` WHERE (`hosts`.`active` = TRUE) AND (`id`=2)",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "GlobalXeo.elasticSchema": {
+                "kind": "Entities",
+                "class": "ElasticSchema",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `elasticSchemas` WHERE (`elasticSchemas`.`active` = TRUE) AND (`id`=17)",
                 "state": {
                     "cacheEnabled": null,
                     "cacheTtl": null,

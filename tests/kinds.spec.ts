@@ -52,16 +52,18 @@ const ROWS: Record<string, Record<string, unknown>> = {
     SchemaSchema: { regularElasticSchemaId: 4, xeoElasticSchemaId: 17 },
     Author: { id: 9, firstname: 'A', lastname: 'B' },
     XeoBloc: { xeoId: 8, blocId: 6 },
+    Bloc: { id: 6, elasticSchemaId: 4 },
+    GlobalXeo: { hostId: 2, kind: 'Organization', elasticSchemaId: 17 },
 };
 
 /**
- * The relations to the models of the next task: their classes are not registered yet.
+ * The relations to the models that are not ported yet: their classes are not registered.
  */
-const PENDING = ['Author.contentAuthors', 'Author.tagAuthors'];
+const PENDING = ['Author.contentAuthors', 'Author.tagAuthors', 'Bloc.contentBlocs', 'Bloc.contents', 'Bloc.tagBlocs', 'Bloc.tags'];
 
 /**
  * The Models and the Entities, on a real database. `php-kinds.json` holds what the PHP gave, each kind measured in
- * a process of its own: for the 14 reference classes, their query — an Entity is publishable and cached for an
+ * a process of its own: for the 16 classes ported so far, their query — an Entity is publishable and cached for an
  * hour —, and for the relations of a few records, the kind of the records the relation gives and its SQL — read
  * from an Entity, a relation gives Entities and is publishable.
  */
@@ -103,11 +105,16 @@ dbDescribe('the Models and the Entities of dcore', () => {
             const record = new classes[name]();
 
             record.populateRecord(ROWS[name]);
-            relations[relation] = described(record.relationQuery(relationName) as IScopedQuery);
+
+            const query = record.relationQuery(relationName) as IScopedQuery;
+
+            // A relation that goes through another reads the models in between before it is built.
+            await query.beforeExecution();
+            relations[relation] = described(query);
         }
 
-        expect(Object.keys(measured.queries)).toHaveLength(14);
-        expect(Object.keys(expectedRelations)).toHaveLength(15);
+        expect(Object.keys(measured.queries)).toHaveLength(16);
+        expect(Object.keys(expectedRelations)).toHaveLength(22);
         expect(queries).toEqual(measured.queries);
         expect(relations).toEqual(expectedRelations);
     });
