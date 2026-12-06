@@ -23,6 +23,39 @@
                     "deferPublishable": null
                 }
             },
+            "ContentAuthor": {
+                "kind": "Models",
+                "class": "ContentAuthor",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `contents_authors`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "ContentBloc": {
+                "kind": "Models",
+                "class": "ContentBloc",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `contents_blocs`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "ContentTag": {
+                "kind": "Models",
+                "class": "ContentTag",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `contents_tags`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
             "ContentTranslationGroup": {
                 "kind": "Models",
                 "class": "ContentTranslationGroup",
@@ -144,6 +177,28 @@
                     "deferPublishable": null
                 }
             },
+            "TagAuthor": {
+                "kind": "Models",
+                "class": "TagAuthor",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `tags_authors`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "TagBloc": {
+                "kind": "Models",
+                "class": "TagBloc",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `tags_blocs`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
             "TagTranslationGroup": {
                 "kind": "Models",
                 "class": "TagTranslationGroup",
@@ -201,6 +256,116 @@
             }
         },
         "relations": {
+            "ContentBloc.content": {
+                "kind": "Models",
+                "class": "Content",
+                "query": "ElasticHazeltreeQuery",
+                "sql": "SELECT * FROM `contents` WHERE `id`=12 ORDER BY `contents`.`left`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "ContentBloc.bloc": {
+                "kind": "Models",
+                "class": "Bloc",
+                "query": "ElasticQuery",
+                "sql": "SELECT * FROM `blocs` WHERE `id`=6",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "ContentTag.content": {
+                "kind": "Models",
+                "class": "Content",
+                "query": "ElasticHazeltreeQuery",
+                "sql": "SELECT * FROM `contents` WHERE `id`=12 ORDER BY `contents`.`left`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "ContentTag.tag": {
+                "kind": "Models",
+                "class": "Tag",
+                "query": "ElasticHazeltreeQuery",
+                "sql": "SELECT * FROM `tags` WHERE `id`=13 ORDER BY `tags`.`left`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "ContentAuthor.content": {
+                "kind": "Models",
+                "class": "Content",
+                "query": "ElasticHazeltreeQuery",
+                "sql": "SELECT * FROM `contents` WHERE `id`=12 ORDER BY `contents`.`left`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "ContentAuthor.author": {
+                "kind": "Models",
+                "class": "Author",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `authors` WHERE `id`=9",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "TagBloc.tag": {
+                "kind": "Models",
+                "class": "Tag",
+                "query": "ElasticHazeltreeQuery",
+                "sql": "SELECT * FROM `tags` WHERE `id`=13 ORDER BY `tags`.`left`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "TagBloc.bloc": {
+                "kind": "Models",
+                "class": "Bloc",
+                "query": "ElasticQuery",
+                "sql": "SELECT * FROM `blocs` WHERE `id`=6",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "TagAuthor.tag": {
+                "kind": "Models",
+                "class": "Tag",
+                "query": "ElasticHazeltreeQuery",
+                "sql": "SELECT * FROM `tags` WHERE `id`=13 ORDER BY `tags`.`left`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "TagAuthor.author": {
+                "kind": "Models",
+                "class": "Author",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `authors` WHERE `id`=9",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
             "Slug.host": {
                 "kind": "Models",
                 "class": "Host",
@@ -579,6 +744,39 @@
                     "deferPublishable": null
                 }
             },
+            "ContentAuthor": {
+                "kind": "Entities",
+                "class": "ContentAuthor",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `contents_authors`",
+                "state": {
+                    "cacheEnabled": true,
+                    "cacheTtl": 3600,
+                    "deferPublishable": null
+                }
+            },
+            "ContentBloc": {
+                "kind": "Entities",
+                "class": "ContentBloc",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `contents_blocs`",
+                "state": {
+                    "cacheEnabled": true,
+                    "cacheTtl": 3600,
+                    "deferPublishable": null
+                }
+            },
+            "ContentTag": {
+                "kind": "Entities",
+                "class": "ContentTag",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `contents_tags`",
+                "state": {
+                    "cacheEnabled": true,
+                    "cacheTtl": 3600,
+                    "deferPublishable": null
+                }
+            },
             "ContentTranslationGroup": {
                 "kind": "Entities",
                 "class": "ContentTranslationGroup",
@@ -700,6 +898,28 @@
                     "deferPublishable": null
                 }
             },
+            "TagAuthor": {
+                "kind": "Entities",
+                "class": "TagAuthor",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `tags_authors`",
+                "state": {
+                    "cacheEnabled": true,
+                    "cacheTtl": 3600,
+                    "deferPublishable": null
+                }
+            },
+            "TagBloc": {
+                "kind": "Entities",
+                "class": "TagBloc",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `tags_blocs`",
+                "state": {
+                    "cacheEnabled": true,
+                    "cacheTtl": 3600,
+                    "deferPublishable": null
+                }
+            },
             "TagTranslationGroup": {
                 "kind": "Entities",
                 "class": "TagTranslationGroup",
@@ -757,6 +977,116 @@
             }
         },
         "relations": {
+            "ContentBloc.content": {
+                "kind": "Entities",
+                "class": "Content",
+                "query": "ElasticHazeltreeQuery",
+                "sql": "SELECT * FROM `contents` WHERE (NOT EXISTS (SELECT 1 FROM `contents` `ancestors` WHERE (ancestors.`left` <= `contents`.`left` AND ancestors.`right` >= `contents`.`right`) AND ((ancestors.`active` = 0) OR ((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > NOW())) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < NOW()))))) AND (`id`=12) ORDER BY `contents`.`left`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "ContentBloc.bloc": {
+                "kind": "Entities",
+                "class": "Bloc",
+                "query": "ElasticQuery",
+                "sql": "SELECT * FROM `blocs` WHERE (`blocs`.`active` = TRUE) AND (`id`=6)",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "ContentTag.content": {
+                "kind": "Entities",
+                "class": "Content",
+                "query": "ElasticHazeltreeQuery",
+                "sql": "SELECT * FROM `contents` WHERE (NOT EXISTS (SELECT 1 FROM `contents` `ancestors` WHERE (ancestors.`left` <= `contents`.`left` AND ancestors.`right` >= `contents`.`right`) AND ((ancestors.`active` = 0) OR ((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > NOW())) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < NOW()))))) AND (`id`=12) ORDER BY `contents`.`left`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "ContentTag.tag": {
+                "kind": "Entities",
+                "class": "Tag",
+                "query": "ElasticHazeltreeQuery",
+                "sql": "SELECT * FROM `tags` WHERE (NOT EXISTS (SELECT 1 FROM `tags` `ancestors` WHERE (ancestors.`left` <= `tags`.`left` AND ancestors.`right` >= `tags`.`right`) AND (ancestors.`active` = 0))) AND (`id`=13) ORDER BY `tags`.`left`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "ContentAuthor.content": {
+                "kind": "Entities",
+                "class": "Content",
+                "query": "ElasticHazeltreeQuery",
+                "sql": "SELECT * FROM `contents` WHERE (NOT EXISTS (SELECT 1 FROM `contents` `ancestors` WHERE (ancestors.`left` <= `contents`.`left` AND ancestors.`right` >= `contents`.`right`) AND ((ancestors.`active` = 0) OR ((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > NOW())) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < NOW()))))) AND (`id`=12) ORDER BY `contents`.`left`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "ContentAuthor.author": {
+                "kind": "Entities",
+                "class": "Author",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `authors` WHERE (`authors`.`active` = TRUE) AND (`id`=9)",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "TagBloc.tag": {
+                "kind": "Entities",
+                "class": "Tag",
+                "query": "ElasticHazeltreeQuery",
+                "sql": "SELECT * FROM `tags` WHERE (NOT EXISTS (SELECT 1 FROM `tags` `ancestors` WHERE (ancestors.`left` <= `tags`.`left` AND ancestors.`right` >= `tags`.`right`) AND (ancestors.`active` = 0))) AND (`id`=13) ORDER BY `tags`.`left`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "TagBloc.bloc": {
+                "kind": "Entities",
+                "class": "Bloc",
+                "query": "ElasticQuery",
+                "sql": "SELECT * FROM `blocs` WHERE (`blocs`.`active` = TRUE) AND (`id`=6)",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "TagAuthor.tag": {
+                "kind": "Entities",
+                "class": "Tag",
+                "query": "ElasticHazeltreeQuery",
+                "sql": "SELECT * FROM `tags` WHERE (NOT EXISTS (SELECT 1 FROM `tags` `ancestors` WHERE (ancestors.`left` <= `tags`.`left` AND ancestors.`right` >= `tags`.`right`) AND (ancestors.`active` = 0))) AND (`id`=13) ORDER BY `tags`.`left`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "TagAuthor.author": {
+                "kind": "Entities",
+                "class": "Author",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `authors` WHERE (`authors`.`active` = TRUE) AND (`id`=9)",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
             "Slug.host": {
                 "kind": "Entities",
                 "class": "Host",

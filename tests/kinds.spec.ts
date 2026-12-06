@@ -56,25 +56,32 @@ const ROWS: Record<string, Record<string, unknown>> = {
     GlobalXeo: { hostId: 2, kind: 'Organization', elasticSchemaId: 17 },
     Menu: { id: 10, hostId: 2, languageId: 'fr' },
     LlmMenu: { id: 11, contentId: 12, tagId: 13 },
+    ContentBloc: { contentId: 12, blocId: 6 },
+    ContentTag: { contentId: 12, tagId: 13 },
+    ContentAuthor: { contentId: 12, authorId: 9 },
+    TagBloc: { tagId: 13, blocId: 6 },
+    TagAuthor: { tagId: 13, authorId: 9 },
 };
 
 /**
  * The relations to the models that are not ported yet: their classes are not registered.
  */
 const PENDING = [
-    'Author.contentAuthors',
-    'Author.tagAuthors',
-    'Bloc.contentBlocs',
     'Bloc.contents',
-    'Bloc.tagBlocs',
     'Bloc.tags',
+    'ContentAuthor.content',
+    'ContentBloc.content',
+    'ContentTag.content',
+    'ContentTag.tag',
     'LlmMenu.content',
     'LlmMenu.tag',
+    'TagAuthor.tag',
+    'TagBloc.tag',
 ];
 
 /**
  * The Models and the Entities, on a real database. `php-kinds.json` holds what the PHP gave, each kind measured in
- * a process of its own: for the 18 classes ported so far, their query — an Entity is publishable and cached for an
+ * a process of its own: for the 23 classes ported so far, their query — an Entity is publishable and cached for an
  * hour —, and for the relations of a few records, the kind of the records the relation gives and its SQL — read
  * from an Entity, a relation gives Entities and is publishable.
  */
@@ -124,8 +131,8 @@ dbDescribe('the Models and the Entities of dcore', () => {
             relations[relation] = described(query);
         }
 
-        expect(Object.keys(measured.queries)).toHaveLength(18);
-        expect(Object.keys(expectedRelations)).toHaveLength(24);
+        expect(Object.keys(measured.queries)).toHaveLength(23);
+        expect(Object.keys(expectedRelations)).toHaveLength(32);
         expect(queries).toEqual(measured.queries);
         expect(relations).toEqual(expectedRelations);
     });

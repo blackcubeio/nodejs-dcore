@@ -8,6 +8,9 @@ import { ModelKind } from '../enums/model-kind.enums';
 import { Registry } from '../registry';
 import { Author } from './author';
 import { Bloc } from './bloc';
+import { ContentAuthor } from './content-author';
+import { ContentBloc } from './content-bloc';
+import { ContentTag } from './content-tag';
 import { ContentTranslationGroup } from './content-translation-group';
 import { ElasticSchema } from './elastic-schema';
 import { GlobalXeo } from './global-xeo';
@@ -19,6 +22,8 @@ import { Parameter } from './parameter';
 import { SchemaSchema } from './schema-schema';
 import { Sitemap } from './sitemap';
 import { Slug } from './slug';
+import { TagAuthor } from './tag-author';
+import { TagBloc } from './tag-bloc';
 import { TagTranslationGroup } from './tag-translation-group';
 import { Type } from './type';
 import { TypeElasticSchema } from './type-elastic-schema';
@@ -32,6 +37,9 @@ import { XeoBloc } from './xeo-bloc';
 Registry.register(ModelKind.MODEL, {
     Author,
     Bloc,
+    ContentAuthor,
+    ContentBloc,
+    ContentTag,
     ContentTranslationGroup,
     ElasticSchema,
     GlobalXeo,
@@ -43,6 +51,8 @@ Registry.register(ModelKind.MODEL, {
     SchemaSchema,
     Sitemap,
     Slug,
+    TagAuthor,
+    TagBloc,
     TagTranslationGroup,
     Type,
     TypeElasticSchema,
@@ -53,6 +63,9 @@ Registry.register(ModelKind.MODEL, {
 export {
     Author,
     Bloc,
+    ContentAuthor,
+    ContentBloc,
+    ContentTag,
     ContentTranslationGroup,
     ElasticSchema,
     GlobalXeo,
@@ -64,6 +77,8 @@ export {
     SchemaSchema,
     Sitemap,
     Slug,
+    TagAuthor,
+    TagBloc,
     TagTranslationGroup,
     Type,
     TypeElasticSchema,
