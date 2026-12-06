@@ -6,6 +6,7 @@
 
 import type { AbstractActiveRecord } from '@blackcube/active-record';
 import type { Link } from '../models/link';
+import type { IScopedQueryStatic } from '../traits/scoped-query.mixin';
 
 /**
  * A record of dcore: an admin Model, or the front-office Entity that extends it.
@@ -25,6 +26,51 @@ export interface ILinked {
      * The link of the slug of the record, with the language of the record as `hrefLang`; `null` without a slug.
      */
     getLink(): Promise<Link | null>;
+}
+
+/**
+ * A record that has an id.
+ */
+export interface IIdentified {
+    /**
+     * The id of the record; `null` before it is saved.
+     */
+    getId(): number | null;
+}
+
+/**
+ * A row of an ordered pivot: what is attached to a record, at its place.
+ */
+export interface IOrderedPivot {
+    /**
+     * The place of the row among the ones of its record, from 1.
+     */
+    getOrder(): number;
+
+    setOrder(order: number): void;
+}
+
+/**
+ * A class of ordered pivots: built without an argument, and queried.
+ */
+export type IOrderedPivotClass = (new () => AbstractActiveRecord & IOrderedPivot) & IScopedQueryStatic;
+
+/**
+ * How a record keeps what is attached to it in order, for one type of what is attached
+ * (`OrderedManagementTrait::getOrderedConfig()`).
+ */
+export interface IOrderedConfig {
+    /** The class of the pivot. */
+    pivotClass: IOrderedPivotClass;
+
+    /** The column of the pivot that holds the id of the record. */
+    fkColumn: string;
+
+    /** The column of the pivot that holds the id of what is attached. */
+    entityIdColumn: string;
+
+    /** Whether what is attached belongs to the record: it is deleted when it is detached. */
+    owned: boolean;
 }
 
 /**
