@@ -10,6 +10,15 @@ import { Content, Language } from '../src/models/index';
 import { dbDescribe } from './support/database-helper';
 import { useDcoreTables } from './support/dcore-tables';
 import { createElasticSchema, methods, properties } from './support/elastic-helper';
+import { fixture } from './support/fixture-helper';
+
+/**
+ * What the PHP gave (`php-content.json`) for a content whose schema has a property `name`, as the model has: the
+ * column, the property read by its name and the elastic values.
+ */
+interface IMeasure {
+    nested: { name: string; property: string; values: Record<string, unknown> };
+}
 
 /**
  * `Models/ContentCest` of blackcube/dcore, case for case, on a real database.
@@ -787,5 +796,30 @@ dbDescribe('ContentCest', () => {
 
         expect(properties(reloaded).email).toBe('updated@example.com');
         expect(properties(reloaded).telephone).toBe('2222222222');
+    });
+
+    /**
+     * Not a case of `ContentCest`: the content of `testElasticNestedObject`, read again, against what the PHP gives
+     * for it (`php-content.json`) — the column, the property of the schema and the elastic values.
+     */
+    it('gives a property of the schema named as one of the model what the PHP gives', async () => {
+        const measure = await fixture<IMeasure>('php-content.json');
+        const language = await createLanguage();
+        const schema = await createAddressSchema();
+        const content = named('Nested Object', language);
+
+        properties(content).elasticSchemaId = schema.getId();
+        content.setElasticValue('name', 'John Doe');
+        properties(content).address = {
+            street: '123 Main St',
+            city: 'Paris',
+            zipcode: '75001',
+        };
+        await content.save();
+
+        const found = await one(content.getId());
+        const values = found.getElasticValues();
+
+        expect({ name: found.getName(), property: values.name, values }).toEqual(measure.nested);
     });
 });

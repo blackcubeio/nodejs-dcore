@@ -1,0 +1,33 @@
+{
+    "links": {
+        "without a slug": null,
+        "everywhere": {
+            "href": "/about/team",
+            "templated": true,
+            "rels": [],
+            "attributes": {
+                "hrefLang": "fr"
+            }
+        },
+        "on a host": {
+            "href": "//www.example.com/contact",
+            "templated": false,
+            "rels": [],
+            "attributes": {
+                "hrefLang": "fr"
+            }
+        }
+    },
+    "nested": {
+        "name": "Nested Object",
+        "property": "John Doe",
+        "values": {
+            "name": "John Doe",
+            "address": {
+                "street": "123 Main St",
+                "city": "Paris",
+                "zipcode": "75001"
+            }
+        }
+    }
+}

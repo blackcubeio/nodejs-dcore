@@ -93,9 +93,16 @@ dbDescribe('the link of a slug', () => {
 });
 
 /**
+ * What the PHP gave (`php-content.json`) for the link of three contents: without a slug, with a slug served
+ * everywhere, with a slug served on one host.
+ */
+interface IContentMeasure {
+    links: Record<string, IMeasuredLink | null>;
+}
+
+/**
  * `LinkTrait` of blackcube/dcore on real rows: the link of a content is the one of its slug, with the language of
- * the content as `hrefLang`. What is expected is made of the two the measure covers: the link of the slug and
- * `withAttribute()`.
+ * the content as `hrefLang`.
  */
 dbDescribe('the link of a content', () => {
     useDcoreTables();
@@ -136,13 +143,8 @@ dbDescribe('the link of a content', () => {
         return content;
     };
 
-    it('gives a content without a slug no link', async () => {
-        const content = await createContent('No slug', await createLanguage(), null);
-
-        expect(await content.getLink()).toBeNull();
-    });
-
-    it('gives a content the link of its slug, with its language', async () => {
+    it('gives for each content the link the PHP gives', async () => {
+        const measure = await fixture<IContentMeasure>('php-content.json');
         const language = await createLanguage();
         const host = new Host();
 
@@ -150,15 +152,18 @@ dbDescribe('the link of a content', () => {
         host.setActive(true);
         await host.save();
 
-        const everywhere = await createSlug('/about/team', 1);
-        const onHost = await createSlug('/contact', host.getId() as number);
-        const given = {
-            everywhere: await (await createContent('Everywhere', language, everywhere)).getLink() as Link,
-            onHost: await (await createContent('On a host', language, onHost)).getLink() as Link,
-        };
+        const withoutSlug = await createContent('No slug', language, null);
+        const everywhere = await createContent('Everywhere', language, await createSlug('/about/team', 1));
+        const onHost = await createContent('On a host', language, await createSlug('/contact', host.getId() as number));
+        const given: Record<string, IMeasuredLink | null> = {};
 
-        expect(described(given.everywhere)).toEqual(described((await everywhere.getLink()).withAttribute('hrefLang', 'fr')));
-        expect(described(given.onHost)).toEqual(described((await onHost.getLink()).withAttribute('hrefLang', 'fr')));
-        expect(given.onHost.getAttributes()).toEqual({ hrefLang: 'fr' });
+        for (const [name, content] of Object.entries({ 'without a slug': withoutSlug, 'everywhere': everywhere, 'on a host': onHost })) {
+            const link = await content.getLink();
+
+            given[name] = link === null ? null : described(link);
+        }
+
+        expect(Object.keys(measure.links)).toHaveLength(3);
+        expect(given).toEqual(measure.links);
     });
 });
