@@ -62,25 +62,14 @@ const ROWS: Record<string, Record<string, unknown>> = {
     TagBloc: { tagId: 13, blocId: 6 },
     TagAuthor: { tagId: 13, authorId: 9 },
     Content: { id: 12, slugId: 5, languageId: 'fr', translationGroupId: 14, typeId: 3 },
+    Tag: { id: 13, slugId: 5, languageId: 'fr', translationGroupId: 15, typeId: 3 },
 };
 
 /**
- * The relations to the models that are not ported yet: their classes are not registered.
- */
-const PENDING = [
-    'Bloc.tags',
-    'Content.tags',
-    'ContentTag.tag',
-    'LlmMenu.tag',
-    'TagAuthor.tag',
-    'TagBloc.tag',
-];
-
-/**
  * The Models and the Entities, on a real database. `php-kinds.json` holds what the PHP gave, each kind measured in
- * a process of its own: for the 24 classes ported so far, their query — an Entity is publishable and cached for an
- * hour —, and for the relations of a few records, the kind of the records the relation gives and its SQL — read
- * from an Entity, a relation gives Entities and is publishable.
+ * a process of its own: for the 25 classes, their query — an Entity is publishable and cached for an hour —, and
+ * for the relations of a few records, the kind of the records the relation gives and its SQL — read from an Entity,
+ * a relation gives Entities and is publishable.
  */
 dbDescribe('the Models and the Entities of dcore', () => {
     useDcoreTables();
@@ -108,14 +97,13 @@ dbDescribe('the Models and the Entities of dcore', () => {
         const measured = (await fixture<Record<string, IMeasuredKind>>('php-kinds.json'))[kind];
         const queries: Record<string, IMeasuredQuery> = {};
         const relations: Record<string, IMeasuredQuery> = {};
-        const expectedRelations = Object.fromEntries(Object.entries(measured.relations).filter(([name]) => PENDING.includes(name) === false));
 
         for (const name of Object.keys(measured.queries)) {
             await new classes[name]().readTableSchema();
             queries[name] = described(classes[name].query());
         }
 
-        for (const relation of Object.keys(expectedRelations)) {
+        for (const relation of Object.keys(measured.relations)) {
             const [name, relationName] = relation.split('.');
             const record = new classes[name]();
 
@@ -128,10 +116,10 @@ dbDescribe('the Models and the Entities of dcore', () => {
             relations[relation] = described(query);
         }
 
-        expect(Object.keys(measured.queries)).toHaveLength(24);
-        expect(Object.keys(expectedRelations)).toHaveLength(49);
+        expect(Object.keys(measured.queries)).toHaveLength(25);
+        expect(Object.keys(measured.relations)).toHaveLength(68);
         expect(queries).toEqual(measured.queries);
-        expect(relations).toEqual(expectedRelations);
+        expect(relations).toEqual(measured.relations);
     });
 
     it('gives a class by its kind and its name, and refuses a name it does not know', () => {

@@ -23,6 +23,7 @@ import { Parameter } from './parameter';
 import { SchemaSchema } from './schema-schema';
 import { Sitemap } from './sitemap';
 import { Slug } from './slug';
+import { Tag } from './tag';
 import { TagAuthor } from './tag-author';
 import { TagBloc } from './tag-bloc';
 import { TagTranslationGroup } from './tag-translation-group';
@@ -53,6 +54,7 @@ Registry.register(ModelKind.MODEL, {
     SchemaSchema,
     Sitemap,
     Slug,
+    Tag,
     TagAuthor,
     TagBloc,
     TagTranslationGroup,
@@ -80,6 +82,7 @@ export {
     SchemaSchema,
     Sitemap,
     Slug,
+    Tag,
     TagAuthor,
     TagBloc,
     TagTranslationGroup,

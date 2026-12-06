@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { Bloc, Content } from '../src/models/index';
+import { Bloc, Content, Tag } from '../src/models/index';
 import { dbDescribe } from './support/database-helper';
 import { useDcoreTables } from './support/dcore-tables';
 import { createElasticSchema, properties } from './support/elastic-helper';
@@ -55,6 +55,43 @@ dbDescribe('SetIdCest', () => {
         expect(savedId).not.toBeNull();
         expect(() => {
             content.setId(savedId + 1);
+        }).toThrow('Cannot change ID on existing record');
+    });
+
+    it('testTagSetIdOnNewRecord', () => {
+        const tag = new Tag();
+
+        tag.setId(456);
+
+        expect(tag.getId()).toBe(456);
+    });
+
+    it('testTagSetIdIdempotent', async () => {
+        const tag = new Tag();
+
+        tag.setName('Test Tag');
+        await tag.save();
+
+        const savedId = tag.getId() as number;
+
+        expect(savedId).not.toBeNull();
+
+        tag.setId(savedId);
+
+        expect(tag.getId()).toBe(savedId);
+    });
+
+    it('testTagSetIdThrowsOnDifferentId', async () => {
+        const tag = new Tag();
+
+        tag.setName('Test Tag');
+        await tag.save();
+
+        const savedId = tag.getId() as number;
+
+        expect(savedId).not.toBeNull();
+        expect(() => {
+            tag.setId(savedId + 1);
         }).toThrow('Cannot change ID on existing record');
     });
 
