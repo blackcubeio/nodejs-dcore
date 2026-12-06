@@ -6,7 +6,7 @@
 
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { ConnectionProvider, InvalidConfigError } from '@blackcube/active-record';
-import type { FileProvider } from '@blackcube/fileprovider';
+import type { CacheFile, FileProvider } from '@blackcube/fileprovider';
 import type { Connection } from '@blackcube/query';
 import { DependencyCache } from './cache/dependency-cache';
 import type { IDependencyCache } from './interfaces/cache.interfaces';
@@ -51,6 +51,21 @@ export class Dcore {
         this.configured();
 
         return this.dependencyCache;
+    }
+
+    /**
+     * What gives the public URL of a stored file (`Blackcube\FileProvider\CacheFile`).
+     *
+     * @throws InvalidConfigError when dcore is not configured, or was given no cache of files
+     */
+    static cacheFile(): CacheFile {
+        const cacheFile = this.configured().cacheFile ?? null;
+
+        if (cacheFile === null) {
+            throw new InvalidConfigError('Dcore was given no cacheFile. Give one to Dcore.configure() to read the URL of a stored file.');
+        }
+
+        return cacheFile;
     }
 
     /**

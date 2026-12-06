@@ -5,7 +5,7 @@
  */
 
 import type { ICache } from '@blackcube/active-record';
-import type { FileProvider } from '@blackcube/fileprovider';
+import type { CacheFile, FileProvider } from '@blackcube/fileprovider';
 import type { Connection } from '@blackcube/query';
 import type { IPreviewContext } from './preview.interfaces';
 
@@ -30,6 +30,8 @@ export interface IDcoreConfiguration {
     connection: Connection;
     /** The files of the contents. */
     fileProvider: FileProvider;
+    /** What gives the public URL of a stored file: asked by the JSON-LD and by the Markdown of a page. */
+    cacheFile?: CacheFile | null;
     /** Where the results of the queries are kept; without one, nothing is cached. */
     cache?: ICache | null;
     /**
