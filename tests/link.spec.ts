@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { Slug } from '../src/models/index';
+import { Content, Host, Language, Slug } from '../src/models/index';
 import { Link } from '../src/models/link';
 import { dbDescribe } from './support/database-helper';
 import { useDcoreTables } from './support/dcore-tables';
@@ -89,5 +89,81 @@ dbDescribe('the link of a slug', () => {
 
         expect(Object.keys(measure.slugs)).toHaveLength(7);
         expect(given).toEqual(expected);
+    });
+});
+
+/**
+ * What the PHP gave (`php-content.json`) for the link of three contents: without a slug, with a slug served
+ * everywhere, with a slug served on one host.
+ */
+interface IContentMeasure {
+    links: Record<string, IMeasuredLink | null>;
+}
+
+/**
+ * `LinkTrait` of blackcube/dcore on real rows: the link of a content is the one of its slug, with the language of
+ * the content as `hrefLang`.
+ */
+dbDescribe('the link of a content', () => {
+    useDcoreTables();
+
+    const createLanguage = async (): Promise<Language> => {
+        let language = await Language.query().andWhere({ id: 'fr' }).one() as Language | null;
+
+        if (language === null) {
+            language = new Language();
+            language.setId('fr');
+            language.setName('Français');
+            language.setActive(true);
+            language.setMain(true);
+            await language.save();
+        }
+
+        return language;
+    };
+
+    const createSlug = async (path: string, hostId: number): Promise<Slug> => {
+        const slug = new Slug();
+
+        slug.setHostId(hostId);
+        slug.setPath(path);
+        await slug.save();
+
+        return slug;
+    };
+
+    const createContent = async (name: string, language: Language, slug: Slug | null): Promise<Content> => {
+        const content = new Content();
+
+        content.setName(name);
+        content.setLanguageId(language.getId());
+        content.setSlugId(slug === null ? null : slug.getId());
+        await content.save();
+
+        return content;
+    };
+
+    it('gives for each content the link the PHP gives', async () => {
+        const measure = await fixture<IContentMeasure>('php-content.json');
+        const language = await createLanguage();
+        const host = new Host();
+
+        host.setName('www.example.com');
+        host.setActive(true);
+        await host.save();
+
+        const withoutSlug = await createContent('No slug', language, null);
+        const everywhere = await createContent('Everywhere', language, await createSlug('/about/team', 1));
+        const onHost = await createContent('On a host', language, await createSlug('/contact', host.getId() as number));
+        const given: Record<string, IMeasuredLink | null> = {};
+
+        for (const [name, content] of Object.entries({ 'without a slug': withoutSlug, 'everywhere': everywhere, 'on a host': onHost })) {
+            const link = await content.getLink();
+
+            given[name] = link === null ? null : described(link);
+        }
+
+        expect(Object.keys(measure.links)).toHaveLength(3);
+        expect(given).toEqual(measure.links);
     });
 });

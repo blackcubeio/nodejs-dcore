@@ -52,18 +52,24 @@ const ROWS: Record<string, Record<string, unknown>> = {
     SchemaSchema: { regularElasticSchemaId: 4, xeoElasticSchemaId: 17 },
     Author: { id: 9, firstname: 'A', lastname: 'B' },
     XeoBloc: { xeoId: 8, blocId: 6 },
+    Bloc: { id: 6, elasticSchemaId: 4 },
+    GlobalXeo: { hostId: 2, kind: 'Organization', elasticSchemaId: 17 },
+    Menu: { id: 10, hostId: 2, languageId: 'fr' },
+    LlmMenu: { id: 11, contentId: 12, tagId: 13 },
+    ContentBloc: { contentId: 12, blocId: 6 },
+    ContentTag: { contentId: 12, tagId: 13 },
+    ContentAuthor: { contentId: 12, authorId: 9 },
+    TagBloc: { tagId: 13, blocId: 6 },
+    TagAuthor: { tagId: 13, authorId: 9 },
+    Content: { id: 12, slugId: 5, languageId: 'fr', translationGroupId: 14, typeId: 3 },
+    Tag: { id: 13, slugId: 5, languageId: 'fr', translationGroupId: 15, typeId: 3 },
 };
 
 /**
- * The relations to the models of the next task: their classes are not registered yet.
- */
-const PENDING = ['Author.contentAuthors', 'Author.tagAuthors'];
-
-/**
  * The Models and the Entities, on a real database. `php-kinds.json` holds what the PHP gave, each kind measured in
- * a process of its own: for the 14 reference classes, their query — an Entity is publishable and cached for an
- * hour —, and for the relations of a few records, the kind of the records the relation gives and its SQL — read
- * from an Entity, a relation gives Entities and is publishable.
+ * a process of its own: for the 25 classes, their query — an Entity is publishable and cached for an hour —, and
+ * for the relations of a few records, the kind of the records the relation gives and its SQL — read from an Entity,
+ * a relation gives Entities and is publishable.
  */
 dbDescribe('the Models and the Entities of dcore', () => {
     useDcoreTables();
@@ -91,25 +97,29 @@ dbDescribe('the Models and the Entities of dcore', () => {
         const measured = (await fixture<Record<string, IMeasuredKind>>('php-kinds.json'))[kind];
         const queries: Record<string, IMeasuredQuery> = {};
         const relations: Record<string, IMeasuredQuery> = {};
-        const expectedRelations = Object.fromEntries(Object.entries(measured.relations).filter(([name]) => PENDING.includes(name) === false));
 
         for (const name of Object.keys(measured.queries)) {
             await new classes[name]().readTableSchema();
             queries[name] = described(classes[name].query());
         }
 
-        for (const relation of Object.keys(expectedRelations)) {
+        for (const relation of Object.keys(measured.relations)) {
             const [name, relationName] = relation.split('.');
             const record = new classes[name]();
 
             record.populateRecord(ROWS[name]);
-            relations[relation] = described(record.relationQuery(relationName) as IScopedQuery);
+
+            const query = record.relationQuery(relationName) as IScopedQuery;
+
+            // A relation that goes through another reads the models in between before it is built.
+            await query.beforeExecution();
+            relations[relation] = described(query);
         }
 
-        expect(Object.keys(measured.queries)).toHaveLength(14);
-        expect(Object.keys(expectedRelations)).toHaveLength(15);
+        expect(Object.keys(measured.queries)).toHaveLength(25);
+        expect(Object.keys(measured.relations)).toHaveLength(68);
         expect(queries).toEqual(measured.queries);
-        expect(relations).toEqual(expectedRelations);
+        expect(relations).toEqual(measured.relations);
     });
 
     it('gives a class by its kind and its name, and refuses a name it does not know', () => {

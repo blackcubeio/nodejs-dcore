@@ -54,29 +54,45 @@ export async function resetDcoreTables(connection: Connection): Promise<void> {
 
     for (const table of measured.tables) {
         await connection.createCommand(table.create).execute();
-
-        for (const row of table.rows) {
-            const columns = Object.keys(row);
-            const params: Record<string, Param> = {};
-
-            columns.forEach((column, position) => {
-                const value = row[column];
-                const isBit = table.create.includes(`\`${column}\` bit(1)`) === true;
-
-                params[`:v${position}`] = isBit === true && value !== null ? Number(value) : value;
-            });
-
-            await connection
-                .createCommand(
-                    `INSERT INTO \`${table.name}\` (${columns.map((column) => `\`${column}\``).join(', ')}) VALUES (${columns.map((_column, position) => `:v${position}`).join(', ')})`,
-                    params,
-                )
-                .execute();
-        }
+        await insertRows(connection, table, table.rows);
     }
 
     await connection.createCommand('SET FOREIGN_KEY_CHECKS = 1').execute();
     connection.getSchema().refresh();
+}
+
+/**
+ * Write rows into a table of the suite as the PHP read them from its own. A column of bits takes a number.
+ */
+async function insertRows(connection: Connection, table: IMeasuredTable, rows: Array<Record<string, string | number | null>>): Promise<void> {
+    for (const row of rows) {
+        const columns = Object.keys(row);
+        const params: Record<string, Param> = {};
+
+        columns.forEach((column, position) => {
+            const value = row[column];
+            const isBit = table.create.includes(`\`${column}\` bit(1)`) === true;
+
+            params[`:v${position}`] = isBit === true && value !== null ? Number(value) : value;
+        });
+
+        await connection
+            .createCommand(
+                `INSERT INTO \`${table.name}\` (${columns.map((column) => `\`${column}\``).join(', ')}) VALUES (${columns.map((_column, position) => `:v${position}`).join(', ')})`,
+                params,
+            )
+            .execute();
+    }
+}
+
+/**
+ * Write rows the PHP read from one of the tables of dcore into the same table of the suite, named without the prefix.
+ */
+export async function insertDcoreRows(connection: Connection, name: string, rows: Array<Record<string, string | number | null>>): Promise<void> {
+    const measured = await fixture<IMeasuredTables>('php-tables.json');
+    const table = measured.tables.find((candidate) => candidate.name === `${TABLE_PREFIX}${name}`) as IMeasuredTable;
+
+    await insertRows(connection, table, rows);
 }
 
 /**
