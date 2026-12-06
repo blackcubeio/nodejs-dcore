@@ -29,5 +29,116 @@
                 "zipcode": "75001"
             }
         }
+    },
+    "each": {
+        "empty pivot": {
+            "content": 16,
+            "given": [],
+            "statements": [
+                "SELECT * FROM `contents_blocs` WHERE `contentId`=16"
+            ]
+        },
+        "two blocs": {
+            "content": 17,
+            "given": [
+                4,
+                3
+            ],
+            "statements": [
+                "SELECT * FROM `contents_blocs` WHERE `contentId`=17",
+                "SELECT `b`.* FROM `blocs` `b` INNER JOIN `contents_blocs` `cb` ON b.`id` = cb.`blocId` AND cb.`contentId` = 17 WHERE `b`.`id` IN (3, 4) ORDER BY cb.`order`"
+            ],
+            "schema": 26,
+            "blocs": [
+                3,
+                4
+            ]
+        }
+    },
+    "row": {
+        "rows": {
+            "elasticSchemas": [
+                {
+                    "id": "27",
+                    "name": "row-contact",
+                    "schema": "{\"type\":\"object\",\"properties\":{\"email\":{\"type\":\"string\",\"format\":\"email\",\"title\":\"Email\"},\"telephone\":{\"type\":\"string\",\"pattern\":\"^[0-9]{10}$\",\"title\":\"Phone\"}},\"required\":[\"email\"]}",
+                    "mdMapping": null,
+                    "view": null,
+                    "kind": "common",
+                    "builtin": "0",
+                    "hidden": "0",
+                    "order": "0",
+                    "active": "1",
+                    "dateCreate": "2026-12-06 17:41:27",
+                    "dateUpdate": "2026-12-06 17:41:27"
+                }
+            ],
+            "contents": [
+                {
+                    "id": "18",
+                    "name": "Row parent",
+                    "slugId": null,
+                    "languageId": "fr",
+                    "translationGroupId": null,
+                    "typeId": null,
+                    "elasticSchemaId": null,
+                    "path": "7",
+                    "left": "7.0000000000000000000000",
+                    "right": "8.0000000000000000000000",
+                    "level": "1",
+                    "active": "1",
+                    "dateStart": null,
+                    "dateEnd": null,
+                    "_extras": null,
+                    "dateCreate": "2026-12-06 17:41:27",
+                    "dateUpdate": "2026-12-06 17:41:27"
+                },
+                {
+                    "id": "19",
+                    "name": "Row child",
+                    "slugId": null,
+                    "languageId": "fr",
+                    "translationGroupId": null,
+                    "typeId": null,
+                    "elasticSchemaId": "27",
+                    "path": "7.1",
+                    "left": "7.5000000000000000000000",
+                    "right": "7.6666666666667000000000",
+                    "level": "2",
+                    "active": "0",
+                    "dateStart": "2026-01-10 08:30:00",
+                    "dateEnd": "2026-12-31 23:59:59",
+                    "_extras": "{\"email\":\"row@example.com\",\"telephone\":\"0123456789\"}",
+                    "dateCreate": "2026-12-06 17:41:27",
+                    "dateUpdate": "2026-12-06 17:41:27"
+                }
+            ]
+        },
+        "id": 19,
+        "model": {
+            "id": 19,
+            "name": "Row child",
+            "slugId": null,
+            "languageId": "fr",
+            "translationGroupId": null,
+            "typeId": null,
+            "active": false,
+            "dateStart": "2026-01-10 08:30:00",
+            "dateEnd": "2026-12-31 23:59:59",
+            "dateCreate": "2026-12-06 17:41:27",
+            "dateUpdate": "2026-12-06 17:41:27",
+            "path": "7.1",
+            "level": 2,
+            "left": 7.5,
+            "right": 7.6666666666667,
+            "treePath": "7.1",
+            "elasticSchemaId": 27,
+            "data": {
+                "email": "row@example.com",
+                "telephone": "0123456789"
+            },
+            "email": "row@example.com",
+            "parent": "Row parent"
+        }
     }
 }
