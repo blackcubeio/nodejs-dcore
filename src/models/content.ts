@@ -11,10 +11,11 @@ import {
     type IModelSource,
     SetDateTimeOnUpdate,
 } from '@blackcube/active-record';
-import { InvalidArgumentError } from '@blackcube/query';
+import { isPhpNumeric, phpInteger } from '@blackcube/php-js-toolkit';
+import { InvalidArgumentError, LogicError } from '@blackcube/query';
 import { ResetQueryCacheOnWrite } from '../decorators/reset-query-cache-on-write';
 import { ModelKind } from '../enums/model-kind.enums';
-import type { IOrderedConfig, IOrderedPivotClass, ITagPivotClass } from '../interfaces/model.interfaces';
+import type { IIdentifiedClass, IOrderedConfig, IOrderedPivotClass, ITagPivotClass } from '../interfaces/model.interfaces';
 import type { IScopedQuery } from '../interfaces/query.interfaces';
 import { Registry } from '../registry';
 import { WithOrderedManagement } from '../traits/ordered-management.mixin';
@@ -24,6 +25,7 @@ import type { BaseAuthor } from './base-author';
 import type { BaseBloc } from './base-bloc';
 import { BaseContent } from './base-content';
 import { ElasticHazeltreeQuery } from './elastic-hazeltree-query';
+import type { Language } from './language';
 
 /**
  * Content model — a content with a tree structure and elastic properties (`Blackcube\Dcore\Models\Content`).
@@ -86,6 +88,92 @@ export class Content extends WithTagManagement(WithOrderedManagement(WithScopedQ
         return await this.hasOrdered('author', author);
     }
 
+    /**
+     * Link a content as a translation of this one: the two share a translation group, made when neither has one.
+     *
+     * @param target the content, or its id as a number or a numeric string
+     * @throws InvalidArgumentError when the target is not found
+     * @throws LogicError when the two have the same language, when both have a group, or when the language is in
+     * the group already
+     */
+    async linkTranslation(target: number | string | Content): Promise<void> {
+        const contentClass = this.constructor as typeof Content;
+        let translation: Content;
+
+        if (isPhpNumeric(target) === true) {
+            const read = await contentClass.query().andWhere({ id: Number(phpInteger(target)) }).one();
+
+            if (read === null) {
+                throw new InvalidArgumentError('Target Content not found');
+            }
+
+            translation = read;
+        } else if (target instanceof Content) {
+            translation = target;
+        } else {
+            throw new InvalidArgumentError('Invalid target type');
+        }
+
+        if (this.languageId === translation.getLanguageId()) {
+            throw new LogicError('Cannot link translations with the same language');
+        }
+
+        if (this.translationGroupId !== null && translation.getTranslationGroupId() !== null) {
+            throw new LogicError('Cannot link: both Contents already belong to a ContentTranslationGroup');
+        }
+
+        if (this.translationGroupId !== null) {
+            const existingLanguage = await contentClass
+                .query()
+                .andWhere({ translationGroupId: this.translationGroupId })
+                .andWhere({ languageId: translation.getLanguageId() })
+                .one();
+
+            if (existingLanguage !== null) {
+                throw new LogicError('Language already exists in ContentTranslationGroup');
+            }
+        }
+
+        if (translation.getTranslationGroupId() !== null) {
+            const existingLanguage = await contentClass
+                .query()
+                .andWhere({ translationGroupId: translation.getTranslationGroupId() })
+                .andWhere({ languageId: this.languageId })
+                .one();
+
+            if (existingLanguage !== null) {
+                throw new LogicError('Language already exists in ContentTranslationGroup');
+            }
+        }
+
+        const transaction = await this.db().beginTransaction();
+
+        try {
+            if (this.translationGroupId !== null) {
+                translation.setTranslationGroupId(this.translationGroupId);
+                await translation.save();
+            } else if (translation.getTranslationGroupId() !== null) {
+                this.translationGroupId = translation.getTranslationGroupId();
+                await this.save();
+            } else {
+                const group = new (Registry.get(ModelKind.MODEL, 'ContentTranslationGroup') as IIdentifiedClass)();
+
+                await group.save();
+
+                this.translationGroupId = group.getId();
+                await this.save();
+
+                translation.setTranslationGroupId(group.getId());
+                await translation.save();
+            }
+
+            await transaction.commit();
+        } catch (error: unknown) {
+            await transaction.rollBack();
+            throw error;
+        }
+    }
+
     async moveAuthor(author: BaseAuthor, position: number): Promise<void> {
         await this.moveOrdered('author', author, position);
     }
@@ -116,6 +204,93 @@ export class Content extends WithTagManagement(WithOrderedManagement(WithScopedQ
 
     async reorderBlocs(): Promise<void> {
         await this.reorderOrdered('bloc');
+    }
+
+    /**
+     * Take a content out of the translation group of this one. A group left with one content is emptied and deleted.
+     *
+     * @param target what leaves the group: this content when `null`, a content, the id of a content as a number or
+     * a numeric string, or the content of a language, by its id or by its model
+     * @throws InvalidArgumentError when this content has no group, when the target is not found or when it is not
+     * in the group
+     */
+    async unlinkTranslation(target: number | string | Language | Content | null = null): Promise<void> {
+        if (this.translationGroupId === null) {
+            throw new InvalidArgumentError('Content is not in a ContentTranslationGroup');
+        }
+
+        const contentClass = this.constructor as typeof Content;
+        let contentToRemove: Content | null;
+
+        if (target === null) {
+            contentToRemove = this;
+        } else if (target instanceof Content) {
+            contentToRemove = target;
+        } else if (target instanceof Registry.get<Language>(ModelKind.MODEL, 'Language')) {
+            contentToRemove = await contentClass
+                .query()
+                .andWhere({ translationGroupId: this.translationGroupId })
+                .andWhere({ languageId: target.getId() })
+                .one();
+        } else if (isPhpNumeric(target) === true) {
+            contentToRemove = await contentClass
+                .query()
+                .andWhere({ id: Number(phpInteger(target)) })
+                .one();
+        } else if (typeof target === 'string') {
+            contentToRemove = await contentClass
+                .query()
+                .andWhere({ translationGroupId: this.translationGroupId })
+                .andWhere({ languageId: target })
+                .one();
+        } else {
+            throw new InvalidArgumentError('Invalid target type');
+        }
+
+        if (contentToRemove === null) {
+            throw new InvalidArgumentError('Target Content not found');
+        }
+
+        if (contentToRemove.getTranslationGroupId() !== this.translationGroupId) {
+            throw new InvalidArgumentError('Target Content is not in the same ContentTranslationGroup');
+        }
+
+        const groupId = this.translationGroupId;
+        const transaction = await this.db().beginTransaction();
+
+        try {
+            contentToRemove.setTranslationGroupId(null);
+            await contentToRemove.save();
+
+            const remainingCount = Number(await contentClass.query().andWhere({ translationGroupId: groupId }).count());
+
+            if (remainingCount <= 1) {
+                const lastMember = await contentClass.query().andWhere({ translationGroupId: groupId }).one();
+
+                if (lastMember !== null) {
+                    lastMember.setTranslationGroupId(null);
+                    await lastMember.save();
+                }
+
+                const group = await (Registry.get(ModelKind.MODEL, 'ContentTranslationGroup') as IIdentifiedClass)
+                    .query()
+                    .andWhere({ id: groupId })
+                    .one();
+
+                if (group !== null) {
+                    await group.delete();
+                }
+            }
+
+            if (contentToRemove !== this) {
+                await this.refresh();
+            }
+
+            await transaction.commit();
+        } catch (error: unknown) {
+            await transaction.rollBack();
+            throw error;
+        }
     }
 
     protected override getOrderedConfig(entityType: string): IOrderedConfig {

@@ -11,10 +11,11 @@ import {
     type IModelSource,
     SetDateTimeOnUpdate,
 } from '@blackcube/active-record';
-import { InvalidArgumentError } from '@blackcube/query';
+import { isPhpNumeric, phpInteger } from '@blackcube/php-js-toolkit';
+import { InvalidArgumentError, LogicError } from '@blackcube/query';
 import { ResetQueryCacheOnWrite } from '../decorators/reset-query-cache-on-write';
 import { ModelKind } from '../enums/model-kind.enums';
-import type { IOrderedConfig, IOrderedPivotClass } from '../interfaces/model.interfaces';
+import type { IIdentifiedClass, IOrderedConfig, IOrderedPivotClass } from '../interfaces/model.interfaces';
 import type { IScopedQuery } from '../interfaces/query.interfaces';
 import { Registry } from '../registry';
 import { WithOrderedManagement } from '../traits/ordered-management.mixin';
@@ -23,6 +24,7 @@ import type { BaseAuthor } from './base-author';
 import type { BaseBloc } from './base-bloc';
 import { BaseTag } from './base-tag';
 import { ElasticHazeltreeQuery } from './elastic-hazeltree-query';
+import type { Language } from './language';
 
 /**
  * Tag model — a taxonomy with a tree structure and elastic properties (`Blackcube\Dcore\Models\Tag`).
@@ -85,6 +87,96 @@ export class Tag extends WithOrderedManagement(WithScopedQuery(BaseTag)) {
         return await this.hasOrdered('author', author);
     }
 
+    /**
+     * Link a tag as a translation of this one: the two share a translation group, made when neither has one.
+     *
+     * @param target the tag, or its id as a number or a numeric string
+     * @throws InvalidArgumentError when the target is not found
+     * @throws LogicError when the two are not at the same level of the tree, when they have the same language, when
+     * both have a group, or when the language is in the group already
+     */
+    async linkTranslation(target: number | string | Tag): Promise<void> {
+        const tagClass = this.constructor as typeof Tag;
+        let translation: Tag;
+
+        if (isPhpNumeric(target) === true) {
+            const read = await tagClass.query().andWhere({ id: Number(phpInteger(target)) }).one();
+
+            if (read === null) {
+                throw new InvalidArgumentError('Target Tag not found');
+            }
+
+            translation = read;
+        } else if (target instanceof Tag) {
+            translation = target;
+        } else {
+            throw new InvalidArgumentError('Invalid target type');
+        }
+
+        if (this.getLevel() !== translation.getLevel()) {
+            throw new LogicError('Cannot link translations with different tree levels');
+        }
+
+        if (this.languageId === translation.getLanguageId()) {
+            throw new LogicError('Cannot link translations with the same language');
+        }
+
+        if (this.translationGroupId !== null && translation.getTranslationGroupId() !== null) {
+            throw new LogicError('Cannot link: both Tags already belong to a TagTranslationGroup');
+        }
+
+        if (this.translationGroupId !== null) {
+            const existingLanguage = await tagClass
+                .query()
+                .andWhere({ translationGroupId: this.translationGroupId })
+                .andWhere({ languageId: translation.getLanguageId() })
+                .one();
+
+            if (existingLanguage !== null) {
+                throw new LogicError('Language already exists in TagTranslationGroup');
+            }
+        }
+
+        if (translation.getTranslationGroupId() !== null) {
+            const existingLanguage = await tagClass
+                .query()
+                .andWhere({ translationGroupId: translation.getTranslationGroupId() })
+                .andWhere({ languageId: this.languageId })
+                .one();
+
+            if (existingLanguage !== null) {
+                throw new LogicError('Language already exists in TagTranslationGroup');
+            }
+        }
+
+        const transaction = await this.db().beginTransaction();
+
+        try {
+            if (this.translationGroupId !== null) {
+                translation.setTranslationGroupId(this.translationGroupId);
+                await translation.save();
+            } else if (translation.getTranslationGroupId() !== null) {
+                this.translationGroupId = translation.getTranslationGroupId();
+                await this.save();
+            } else {
+                const group = new (Registry.get(ModelKind.MODEL, 'TagTranslationGroup') as IIdentifiedClass)();
+
+                await group.save();
+
+                this.translationGroupId = group.getId();
+                await this.save();
+
+                translation.setTranslationGroupId(group.getId());
+                await translation.save();
+            }
+
+            await transaction.commit();
+        } catch (error: unknown) {
+            await transaction.rollBack();
+            throw error;
+        }
+    }
+
     async moveAuthor(author: BaseAuthor, position: number): Promise<void> {
         await this.moveOrdered('author', author, position);
     }
@@ -115,6 +207,93 @@ export class Tag extends WithOrderedManagement(WithScopedQuery(BaseTag)) {
 
     async reorderBlocs(): Promise<void> {
         await this.reorderOrdered('bloc');
+    }
+
+    /**
+     * Take a tag out of the translation group of this one. A group left with one tag is emptied and deleted.
+     *
+     * @param target what leaves the group: this tag when `null`, a tag, the id of a tag as a number or a numeric
+     * string, or the tag of a language, by its id or by its model
+     * @throws InvalidArgumentError when this tag has no group, when the target is not found or when it is not in
+     * the group
+     */
+    async unlinkTranslation(target: number | string | Language | Tag | null = null): Promise<void> {
+        if (this.translationGroupId === null) {
+            throw new InvalidArgumentError('Tag is not in a TagTranslationGroup');
+        }
+
+        const tagClass = this.constructor as typeof Tag;
+        let tagToRemove: Tag | null;
+
+        if (target === null) {
+            tagToRemove = this;
+        } else if (target instanceof Tag) {
+            tagToRemove = target;
+        } else if (target instanceof Registry.get<Language>(ModelKind.MODEL, 'Language')) {
+            tagToRemove = await tagClass
+                .query()
+                .andWhere({ translationGroupId: this.translationGroupId })
+                .andWhere({ languageId: target.getId() })
+                .one();
+        } else if (isPhpNumeric(target) === true) {
+            tagToRemove = await tagClass
+                .query()
+                .andWhere({ id: Number(phpInteger(target)) })
+                .one();
+        } else if (typeof target === 'string') {
+            tagToRemove = await tagClass
+                .query()
+                .andWhere({ translationGroupId: this.translationGroupId })
+                .andWhere({ languageId: target })
+                .one();
+        } else {
+            throw new InvalidArgumentError('Invalid target type');
+        }
+
+        if (tagToRemove === null) {
+            throw new InvalidArgumentError('Target Tag not found');
+        }
+
+        if (tagToRemove.getTranslationGroupId() !== this.translationGroupId) {
+            throw new InvalidArgumentError('Target Tag is not in the same TagTranslationGroup');
+        }
+
+        const groupId = this.translationGroupId;
+        const transaction = await this.db().beginTransaction();
+
+        try {
+            tagToRemove.setTranslationGroupId(null);
+            await tagToRemove.save();
+
+            const remainingCount = Number(await tagClass.query().andWhere({ translationGroupId: groupId }).count());
+
+            if (remainingCount <= 1) {
+                const lastMember = await tagClass.query().andWhere({ translationGroupId: groupId }).one();
+
+                if (lastMember !== null) {
+                    lastMember.setTranslationGroupId(null);
+                    await lastMember.save();
+                }
+
+                const group = await (Registry.get(ModelKind.MODEL, 'TagTranslationGroup') as IIdentifiedClass)
+                    .query()
+                    .andWhere({ id: groupId })
+                    .one();
+
+                if (group !== null) {
+                    await group.delete();
+                }
+            }
+
+            if (tagToRemove !== this) {
+                await this.refresh();
+            }
+
+            await transaction.commit();
+        } catch (error: unknown) {
+            await transaction.rollBack();
+            throw error;
+        }
     }
 
     protected override getOrderedConfig(entityType: string): IOrderedConfig {

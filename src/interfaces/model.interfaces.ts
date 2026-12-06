@@ -39,6 +39,11 @@ export interface IIdentified {
 }
 
 /**
+ * A class of records that have an id: built without an argument, and queried.
+ */
+export type IIdentifiedClass = (new () => AbstractActiveRecord & IIdentified) & IScopedQueryStatic;
+
+/**
  * A row of an ordered pivot: what is attached to a record, at its place.
  */
 export interface IOrderedPivot {
