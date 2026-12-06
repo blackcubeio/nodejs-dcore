@@ -61,19 +61,16 @@ const ROWS: Record<string, Record<string, unknown>> = {
     ContentAuthor: { contentId: 12, authorId: 9 },
     TagBloc: { tagId: 13, blocId: 6 },
     TagAuthor: { tagId: 13, authorId: 9 },
+    Content: { id: 12, slugId: 5, languageId: 'fr', translationGroupId: 14, typeId: 3 },
 };
 
 /**
  * The relations to the models that are not ported yet: their classes are not registered.
  */
 const PENDING = [
-    'Bloc.contents',
     'Bloc.tags',
-    'ContentAuthor.content',
-    'ContentBloc.content',
-    'ContentTag.content',
+    'Content.tags',
     'ContentTag.tag',
-    'LlmMenu.content',
     'LlmMenu.tag',
     'TagAuthor.tag',
     'TagBloc.tag',
@@ -81,7 +78,7 @@ const PENDING = [
 
 /**
  * The Models and the Entities, on a real database. `php-kinds.json` holds what the PHP gave, each kind measured in
- * a process of its own: for the 23 classes ported so far, their query — an Entity is publishable and cached for an
+ * a process of its own: for the 24 classes ported so far, their query — an Entity is publishable and cached for an
  * hour —, and for the relations of a few records, the kind of the records the relation gives and its SQL — read
  * from an Entity, a relation gives Entities and is publishable.
  */
@@ -131,8 +128,8 @@ dbDescribe('the Models and the Entities of dcore', () => {
             relations[relation] = described(query);
         }
 
-        expect(Object.keys(measured.queries)).toHaveLength(23);
-        expect(Object.keys(expectedRelations)).toHaveLength(32);
+        expect(Object.keys(measured.queries)).toHaveLength(24);
+        expect(Object.keys(expectedRelations)).toHaveLength(49);
         expect(queries).toEqual(measured.queries);
         expect(relations).toEqual(expectedRelations);
     });

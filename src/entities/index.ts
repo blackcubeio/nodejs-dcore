@@ -8,6 +8,7 @@ import { ModelKind } from '../enums/model-kind.enums';
 import { Registry } from '../registry';
 import { Author } from './author';
 import { Bloc } from './bloc';
+import { Content } from './content';
 import { ContentAuthor } from './content-author';
 import { ContentBloc } from './content-bloc';
 import { ContentTag } from './content-tag';
@@ -37,6 +38,7 @@ import { XeoBloc } from './xeo-bloc';
 Registry.register(ModelKind.ENTITY, {
     Author,
     Bloc,
+    Content,
     ContentAuthor,
     ContentBloc,
     ContentTag,
@@ -63,6 +65,7 @@ Registry.register(ModelKind.ENTITY, {
 export {
     Author,
     Bloc,
+    Content,
     ContentAuthor,
     ContentBloc,
     ContentTag,

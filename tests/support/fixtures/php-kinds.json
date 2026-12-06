@@ -23,6 +23,17 @@
                     "deferPublishable": null
                 }
             },
+            "Content": {
+                "kind": "Models",
+                "class": "Content",
+                "query": "ElasticHazeltreeQuery",
+                "sql": "SELECT * FROM `contents` ORDER BY `contents`.`left`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
             "ContentAuthor": {
                 "kind": "Models",
                 "class": "ContentAuthor",
@@ -256,6 +267,127 @@
             }
         },
         "relations": {
+            "Content.slug": {
+                "kind": "Models",
+                "class": "Slug",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `slugs` WHERE `id`=5",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "Content.type": {
+                "kind": "Models",
+                "class": "Type",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `types` WHERE `id`=3",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "Content.language": {
+                "kind": "Models",
+                "class": "Language",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `languages` WHERE `id`='fr'",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "Content.contentBlocs": {
+                "kind": "Models",
+                "class": "ContentBloc",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `contents_blocs` WHERE `contentId`=12",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "Content.blocs": {
+                "kind": "Models",
+                "class": "Bloc",
+                "query": "ElasticQuery",
+                "sql": "SELECT `b`.* FROM `blocs` `b` INNER JOIN `contents_blocs` `cb` ON b.`id` = cb.`blocId` AND cb.`contentId` = 12 WHERE 1=0 ORDER BY cb.`order`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "Content.contentTags": {
+                "kind": "Models",
+                "class": "ContentTag",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `contents_tags` WHERE `contentId`=12",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "Content.tags": {
+                "kind": "Models",
+                "class": "Tag",
+                "query": "ElasticHazeltreeQuery",
+                "sql": "SELECT * FROM `tags` WHERE 1=0 ORDER BY `tags`.`left`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "Content.contentTranslationGroup": {
+                "kind": "Models",
+                "class": "ContentTranslationGroup",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `contentTranslationGroups` WHERE `id`=14",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "Content.translations": {
+                "kind": "Models",
+                "class": "Content",
+                "query": "ElasticHazeltreeQuery",
+                "sql": "SELECT * FROM `contents` WHERE (`contents`.`translationGroupId` = 14) AND (`contents`.`id` <> 12) ORDER BY `contents`.`left`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "Content.contentAuthors": {
+                "kind": "Models",
+                "class": "ContentAuthor",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `contents_authors` WHERE `contentId`=12",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "Content.authors": {
+                "kind": "Models",
+                "class": "Author",
+                "query": "ScopableQuery",
+                "sql": "SELECT `a`.* FROM `authors` `a` INNER JOIN `contents_authors` `ca` ON a.`id` = ca.`authorId` AND ca.`contentId` = 12 WHERE 1=0 ORDER BY ca.`order`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
             "ContentBloc.content": {
                 "kind": "Models",
                 "class": "Content",
@@ -399,6 +531,17 @@
                     "deferPublishable": null
                 }
             },
+            "Slug.content": {
+                "kind": "Models",
+                "class": "Content",
+                "query": "ElasticHazeltreeQuery",
+                "sql": "SELECT * FROM `contents` WHERE `slugId`=5 ORDER BY `contents`.`left`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
             "Sitemap.slug": {
                 "kind": "Models",
                 "class": "Slug",
@@ -536,6 +679,17 @@
                 "class": "ContentAuthor",
                 "query": "ScopableQuery",
                 "sql": "SELECT * FROM `contents_authors` WHERE `authorId`=9",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "Author.contents": {
+                "kind": "Models",
+                "class": "Content",
+                "query": "ElasticHazeltreeQuery",
+                "sql": "SELECT * FROM `contents` WHERE 1=0 ORDER BY `contents`.`left`",
                 "state": {
                     "cacheEnabled": null,
                     "cacheTtl": null,
@@ -738,6 +892,17 @@
                 "class": "Bloc",
                 "query": "ElasticQuery",
                 "sql": "SELECT * FROM `blocs` WHERE `blocs`.`active` = TRUE",
+                "state": {
+                    "cacheEnabled": true,
+                    "cacheTtl": 3600,
+                    "deferPublishable": null
+                }
+            },
+            "Content": {
+                "kind": "Entities",
+                "class": "Content",
+                "query": "ElasticHazeltreeQuery",
+                "sql": "SELECT * FROM `contents` WHERE NOT EXISTS (SELECT 1 FROM `contents` `ancestors` WHERE (ancestors.`left` <= `contents`.`left` AND ancestors.`right` >= `contents`.`right`) AND ((ancestors.`active` = 0) OR ((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > NOW())) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < NOW())))) ORDER BY `contents`.`left`",
                 "state": {
                     "cacheEnabled": true,
                     "cacheTtl": 3600,
@@ -977,6 +1142,127 @@
             }
         },
         "relations": {
+            "Content.slug": {
+                "kind": "Entities",
+                "class": "Slug",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `slugs` WHERE (`slugs`.`active` = TRUE) AND (`id`=5)",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "Content.type": {
+                "kind": "Entities",
+                "class": "Type",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `types` WHERE `id`=3",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "Content.language": {
+                "kind": "Entities",
+                "class": "Language",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `languages` WHERE (`languages`.`active` = TRUE) AND (`id`='fr')",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "Content.contentBlocs": {
+                "kind": "Entities",
+                "class": "ContentBloc",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `contents_blocs` WHERE `contentId`=12",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "Content.blocs": {
+                "kind": "Entities",
+                "class": "Bloc",
+                "query": "ElasticQuery",
+                "sql": "SELECT `b`.* FROM `blocs` `b` INNER JOIN `contents_blocs` `cb` ON b.`id` = cb.`blocId` AND cb.`contentId` = 12 WHERE (b.`active` = TRUE) AND (1=0) ORDER BY cb.`order`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "Content.contentTags": {
+                "kind": "Entities",
+                "class": "ContentTag",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `contents_tags` WHERE `contentId`=12",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "Content.tags": {
+                "kind": "Entities",
+                "class": "Tag",
+                "query": "ElasticHazeltreeQuery",
+                "sql": "SELECT * FROM `tags` WHERE (NOT EXISTS (SELECT 1 FROM `tags` `ancestors` WHERE (ancestors.`left` <= `tags`.`left` AND ancestors.`right` >= `tags`.`right`) AND (ancestors.`active` = 0))) AND (1=0) ORDER BY `tags`.`left`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "Content.contentTranslationGroup": {
+                "kind": "Entities",
+                "class": "ContentTranslationGroup",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `contentTranslationGroups` WHERE `id`=14",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "Content.translations": {
+                "kind": "Entities",
+                "class": "Content",
+                "query": "ElasticHazeltreeQuery",
+                "sql": "SELECT * FROM `contents` WHERE (NOT EXISTS (SELECT 1 FROM `contents` `ancestors` WHERE (ancestors.`left` <= `contents`.`left` AND ancestors.`right` >= `contents`.`right`) AND ((ancestors.`active` = 0) OR ((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > NOW())) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < NOW()))))) AND (`contents`.`translationGroupId` = 14) AND (`contents`.`id` <> 12) ORDER BY `contents`.`left`",
+                "state": {
+                    "cacheEnabled": true,
+                    "cacheTtl": 3600,
+                    "deferPublishable": null
+                }
+            },
+            "Content.contentAuthors": {
+                "kind": "Entities",
+                "class": "ContentAuthor",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `contents_authors` WHERE `contentId`=12",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "Content.authors": {
+                "kind": "Entities",
+                "class": "Author",
+                "query": "ScopableQuery",
+                "sql": "SELECT `a`.* FROM `authors` `a` INNER JOIN `contents_authors` `ca` ON a.`id` = ca.`authorId` AND ca.`contentId` = 12 WHERE (a.`active` = TRUE) AND (1=0) ORDER BY ca.`order`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
             "ContentBloc.content": {
                 "kind": "Entities",
                 "class": "Content",
@@ -1120,6 +1406,17 @@
                     "deferPublishable": false
                 }
             },
+            "Slug.content": {
+                "kind": "Entities",
+                "class": "Content",
+                "query": "ElasticHazeltreeQuery",
+                "sql": "SELECT * FROM `contents` WHERE (NOT EXISTS (SELECT 1 FROM `contents` `ancestors` WHERE (ancestors.`left` <= `contents`.`left` AND ancestors.`right` >= `contents`.`right`) AND ((ancestors.`active` = 0) OR ((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > NOW())) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < NOW()))))) AND (`slugId`=5) ORDER BY `contents`.`left`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
             "Sitemap.slug": {
                 "kind": "Entities",
                 "class": "Slug",
@@ -1257,6 +1554,17 @@
                 "class": "ContentAuthor",
                 "query": "ScopableQuery",
                 "sql": "SELECT * FROM `contents_authors` WHERE `authorId`=9",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "Author.contents": {
+                "kind": "Entities",
+                "class": "Content",
+                "query": "ElasticHazeltreeQuery",
+                "sql": "SELECT * FROM `contents` WHERE (NOT EXISTS (SELECT 1 FROM `contents` `ancestors` WHERE (ancestors.`left` <= `contents`.`left` AND ancestors.`right` >= `contents`.`right`) AND ((ancestors.`active` = 0) OR ((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > NOW())) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < NOW()))))) AND (1=0) ORDER BY `contents`.`left`",
                 "state": {
                     "cacheEnabled": null,
                     "cacheTtl": null,

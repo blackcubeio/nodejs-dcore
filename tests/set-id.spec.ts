@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { Bloc } from '../src/models/index';
+import { Bloc, Content } from '../src/models/index';
 import { dbDescribe } from './support/database-helper';
 import { useDcoreTables } from './support/dcore-tables';
 import { createElasticSchema, properties } from './support/elastic-helper';
@@ -18,6 +18,45 @@ import { createElasticSchema, properties } from './support/elastic-helper';
  */
 dbDescribe('SetIdCest', () => {
     useDcoreTables();
+
+    it('testContentSetIdOnNewRecord', () => {
+        const content = new Content();
+
+        content.setId(123);
+
+        expect(content.getId()).toBe(123);
+    });
+
+    it('testContentSetIdIdempotent', async () => {
+        const content = new Content();
+
+        content.setName('Test Content');
+        content.setLanguageId('fr');
+        await content.save();
+
+        const savedId = content.getId() as number;
+
+        expect(savedId).not.toBeNull();
+
+        content.setId(savedId);
+
+        expect(content.getId()).toBe(savedId);
+    });
+
+    it('testContentSetIdThrowsOnDifferentId', async () => {
+        const content = new Content();
+
+        content.setName('Test Content');
+        content.setLanguageId('fr');
+        await content.save();
+
+        const savedId = content.getId() as number;
+
+        expect(savedId).not.toBeNull();
+        expect(() => {
+            content.setId(savedId + 1);
+        }).toThrow('Cannot change ID on existing record');
+    });
 
     it('testBlocSetIdOnNewRecord', () => {
         const bloc = new Bloc();

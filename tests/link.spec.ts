@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { Slug } from '../src/models/index';
+import { Content, Host, Language, Slug } from '../src/models/index';
 import { Link } from '../src/models/link';
 import { dbDescribe } from './support/database-helper';
 import { useDcoreTables } from './support/dcore-tables';
@@ -89,5 +89,76 @@ dbDescribe('the link of a slug', () => {
 
         expect(Object.keys(measure.slugs)).toHaveLength(7);
         expect(given).toEqual(expected);
+    });
+});
+
+/**
+ * `LinkTrait` of blackcube/dcore on real rows: the link of a content is the one of its slug, with the language of
+ * the content as `hrefLang`. What is expected is made of the two the measure covers: the link of the slug and
+ * `withAttribute()`.
+ */
+dbDescribe('the link of a content', () => {
+    useDcoreTables();
+
+    const createLanguage = async (): Promise<Language> => {
+        let language = await Language.query().andWhere({ id: 'fr' }).one() as Language | null;
+
+        if (language === null) {
+            language = new Language();
+            language.setId('fr');
+            language.setName('Français');
+            language.setActive(true);
+            language.setMain(true);
+            await language.save();
+        }
+
+        return language;
+    };
+
+    const createSlug = async (path: string, hostId: number): Promise<Slug> => {
+        const slug = new Slug();
+
+        slug.setHostId(hostId);
+        slug.setPath(path);
+        await slug.save();
+
+        return slug;
+    };
+
+    const createContent = async (name: string, language: Language, slug: Slug | null): Promise<Content> => {
+        const content = new Content();
+
+        content.setName(name);
+        content.setLanguageId(language.getId());
+        content.setSlugId(slug === null ? null : slug.getId());
+        await content.save();
+
+        return content;
+    };
+
+    it('gives a content without a slug no link', async () => {
+        const content = await createContent('No slug', await createLanguage(), null);
+
+        expect(await content.getLink()).toBeNull();
+    });
+
+    it('gives a content the link of its slug, with its language', async () => {
+        const language = await createLanguage();
+        const host = new Host();
+
+        host.setName('www.example.com');
+        host.setActive(true);
+        await host.save();
+
+        const everywhere = await createSlug('/about/team', 1);
+        const onHost = await createSlug('/contact', host.getId() as number);
+        const given = {
+            everywhere: await (await createContent('Everywhere', language, everywhere)).getLink() as Link,
+            onHost: await (await createContent('On a host', language, onHost)).getLink() as Link,
+        };
+
+        expect(described(given.everywhere)).toEqual(described((await everywhere.getLink()).withAttribute('hrefLang', 'fr')));
+        expect(described(given.onHost)).toEqual(described((await onHost.getLink()).withAttribute('hrefLang', 'fr')));
+        expect(given.onHost.getAttributes()).toEqual({ hrefLang: 'fr' });
     });
 });
