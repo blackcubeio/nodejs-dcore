@@ -14,11 +14,12 @@ import {
 import { InvalidArgumentError } from '@blackcube/query';
 import { ResetQueryCacheOnWrite } from '../decorators/reset-query-cache-on-write';
 import { ModelKind } from '../enums/model-kind.enums';
-import type { IOrderedConfig, IOrderedPivotClass } from '../interfaces/model.interfaces';
+import type { IOrderedConfig, IOrderedPivotClass, ITagPivotClass } from '../interfaces/model.interfaces';
 import type { IScopedQuery } from '../interfaces/query.interfaces';
 import { Registry } from '../registry';
 import { WithOrderedManagement } from '../traits/ordered-management.mixin';
 import { WithScopedQuery } from '../traits/scoped-query.mixin';
+import { WithTagManagement } from '../traits/tag-management.mixin';
 import type { BaseAuthor } from './base-author';
 import type { BaseBloc } from './base-bloc';
 import { BaseContent } from './base-content';
@@ -31,7 +32,7 @@ import { ElasticHazeltreeQuery } from './elastic-hazeltree-query';
 @DefaultDateTimeOnInsert(null, 'dateUpdate')
 @SetDateTimeOnUpdate(null, 'dateUpdate')
 @ResetQueryCacheOnWrite()
-export class Content extends WithOrderedManagement(WithScopedQuery(BaseContent)) {
+export class Content extends WithTagManagement(WithOrderedManagement(WithScopedQuery(BaseContent))) {
     /**
      * The id of the elastic schema of the content. Answered by the elastic properties of the model, as its setter.
      */
@@ -142,5 +143,13 @@ export class Content extends WithOrderedManagement(WithScopedQuery(BaseContent))
         }
 
         return config;
+    }
+
+    protected override getTagPivotClass(): ITagPivotClass {
+        return Registry.get(ModelKind.MODEL, 'ContentTag') as ITagPivotClass;
+    }
+
+    protected override getTagPivotFkColumn(): string {
+        return 'contentId';
     }
 }

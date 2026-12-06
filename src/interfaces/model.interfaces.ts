@@ -74,6 +74,20 @@ export interface IOrderedConfig {
 }
 
 /**
+ * A row of a pivot of tags: a tag attached to a record.
+ */
+export interface ITagPivot {
+    getTagId(): number;
+
+    setTagId(tagId: number): void;
+}
+
+/**
+ * A class of pivots of tags: built without an argument, and queried.
+ */
+export type ITagPivotClass = (new () => AbstractActiveRecord & ITagPivot) & IScopedQueryStatic;
+
+/**
  * A class of records of dcore, as the registry keeps it.
  */
 export type IRecordClass<TRecord extends AbstractActiveRecord = AbstractActiveRecord> = new () => TRecord;
