@@ -13,6 +13,8 @@ import { ElasticSchema } from './elastic-schema';
 import { GlobalXeo } from './global-xeo';
 import { Host } from './host';
 import { Language } from './language';
+import { LlmMenu } from './llm-menu';
+import { Menu } from './menu';
 import { Parameter } from './parameter';
 import { SchemaSchema } from './schema-schema';
 import { Sitemap } from './sitemap';
@@ -35,6 +37,8 @@ Registry.register(ModelKind.MODEL, {
     GlobalXeo,
     Host,
     Language,
+    LlmMenu,
+    Menu,
     Parameter,
     SchemaSchema,
     Sitemap,
@@ -54,6 +58,8 @@ export {
     GlobalXeo,
     Host,
     Language,
+    LlmMenu,
+    Menu,
     Parameter,
     SchemaSchema,
     Sitemap,

@@ -14,6 +14,13 @@ export function properties(model: object): Record<string, unknown> {
 }
 
 /**
+ * The methods of a model that TypeScript does not know: the writers of the properties of a tree, called by their name.
+ */
+export function methods(model: object): Record<string, (...values: unknown[]) => unknown> {
+    return model as Record<string, (...values: unknown[]) => unknown>;
+}
+
+/**
  * Write an elastic schema, as the Cests of the PHP do with the `ElasticSchema` of blackcube/active-record, and read
  * the schemas again: in the PHP a model reads them when it needs them, here reading them is a promise.
  */

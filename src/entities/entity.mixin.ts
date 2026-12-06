@@ -34,13 +34,20 @@ export interface IEntityStatic {
  *
  *     export class Host extends AsEntity(HostModel) {
  *     }
+ *
+ *     export class LlmMenu extends AsEntity(LlmMenuModel, false) {
+ *     }
+ *
+ * @param isPublishable `false` for an Entity whose queries are cached only, as `Entities\LlmMenu`
  */
-export function AsEntity<TBase extends IModelBase>(Base: TBase): IEntityStatic & TBase {
+export function AsEntity<TBase extends IModelBase>(Base: TBase, isPublishable = true): IEntityStatic & TBase {
     abstract class EntityRecord extends Base {
         protected modelKind: ModelKind = ModelKind.ENTITY;
 
         static query(modelClass: IModelSource | null = null): IScopedQuery {
-            return super.query(modelClass ?? (this as unknown as IModelSource)).publishable().cache({ ttl: 3600 });
+            const query = super.query(modelClass ?? (this as unknown as IModelSource));
+
+            return (isPublishable === true ? query.publishable() : query).cache({ ttl: 3600 });
         }
     }
 

@@ -78,6 +78,28 @@
                     "deferPublishable": null
                 }
             },
+            "LlmMenu": {
+                "kind": "Models",
+                "class": "LlmMenu",
+                "query": "HazeltreeQuery",
+                "sql": "SELECT * FROM `llmMenus` ORDER BY `llmMenus`.`left`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "Menu": {
+                "kind": "Models",
+                "class": "Menu",
+                "query": "HazeltreeQuery",
+                "sql": "SELECT * FROM `menus` ORDER BY `menus`.`left`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
             "Parameter": {
                 "kind": "Models",
                 "class": "Parameter",
@@ -486,6 +508,50 @@
                     "cacheTtl": null,
                     "deferPublishable": null
                 }
+            },
+            "Menu.host": {
+                "kind": "Models",
+                "class": "Host",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `hosts` WHERE `id`=2",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "Menu.language": {
+                "kind": "Models",
+                "class": "Language",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `languages` WHERE `id`='fr'",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "LlmMenu.content": {
+                "kind": "Models",
+                "class": "Content",
+                "query": "ElasticHazeltreeQuery",
+                "sql": "SELECT * FROM `contents` WHERE `id`=12 ORDER BY `contents`.`left`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
+            },
+            "LlmMenu.tag": {
+                "kind": "Models",
+                "class": "Tag",
+                "query": "ElasticHazeltreeQuery",
+                "sql": "SELECT * FROM `tags` WHERE `id`=13 ORDER BY `tags`.`left`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": null
+                }
             }
         }
     },
@@ -562,6 +628,28 @@
                 "class": "Language",
                 "query": "ScopableQuery",
                 "sql": "SELECT * FROM `languages` WHERE `languages`.`active` = TRUE",
+                "state": {
+                    "cacheEnabled": true,
+                    "cacheTtl": 3600,
+                    "deferPublishable": null
+                }
+            },
+            "LlmMenu": {
+                "kind": "Entities",
+                "class": "LlmMenu",
+                "query": "HazeltreeQuery",
+                "sql": "SELECT * FROM `llmMenus` ORDER BY `llmMenus`.`left`",
+                "state": {
+                    "cacheEnabled": true,
+                    "cacheTtl": 3600,
+                    "deferPublishable": null
+                }
+            },
+            "Menu": {
+                "kind": "Entities",
+                "class": "Menu",
+                "query": "HazeltreeQuery",
+                "sql": "SELECT * FROM `menus` WHERE NOT EXISTS (SELECT 1 FROM `menus` `ancestors` WHERE (ancestors.`left` <= `menus`.`left` AND ancestors.`right` >= `menus`.`right`) AND (ancestors.`active` = 0)) ORDER BY `menus`.`left`",
                 "state": {
                     "cacheEnabled": true,
                     "cacheTtl": 3600,
@@ -971,6 +1059,50 @@
                 "class": "ElasticSchema",
                 "query": "ScopableQuery",
                 "sql": "SELECT * FROM `elasticSchemas` WHERE (`elasticSchemas`.`active` = TRUE) AND (`id`=17)",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "Menu.host": {
+                "kind": "Entities",
+                "class": "Host",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `hosts` WHERE (`hosts`.`active` = TRUE) AND (`id`=2)",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "Menu.language": {
+                "kind": "Entities",
+                "class": "Language",
+                "query": "ScopableQuery",
+                "sql": "SELECT * FROM `languages` WHERE (`languages`.`active` = TRUE) AND (`id`='fr')",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "LlmMenu.content": {
+                "kind": "Entities",
+                "class": "Content",
+                "query": "ElasticHazeltreeQuery",
+                "sql": "SELECT * FROM `contents` WHERE (NOT EXISTS (SELECT 1 FROM `contents` `ancestors` WHERE (ancestors.`left` <= `contents`.`left` AND ancestors.`right` >= `contents`.`right`) AND ((ancestors.`active` = 0) OR ((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > NOW())) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < NOW()))))) AND (`id`=12) ORDER BY `contents`.`left`",
+                "state": {
+                    "cacheEnabled": null,
+                    "cacheTtl": null,
+                    "deferPublishable": false
+                }
+            },
+            "LlmMenu.tag": {
+                "kind": "Entities",
+                "class": "Tag",
+                "query": "ElasticHazeltreeQuery",
+                "sql": "SELECT * FROM `tags` WHERE (NOT EXISTS (SELECT 1 FROM `tags` `ancestors` WHERE (ancestors.`left` <= `tags`.`left` AND ancestors.`right` >= `tags`.`right`) AND (ancestors.`active` = 0))) AND (`id`=13) ORDER BY `tags`.`left`",
                 "state": {
                     "cacheEnabled": null,
                     "cacheTtl": null,
