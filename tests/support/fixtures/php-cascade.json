@@ -1,0 +1,250 @@
+{
+    "initial": {
+        "contents": [
+            "parent",
+            "deleted",
+            "child",
+            "sibling"
+        ],
+        "contentSlugs": [
+            "deleted",
+            "child",
+            "sibling"
+        ],
+        "contentXeos": [
+            "deleted",
+            "child",
+            "sibling"
+        ],
+        "contentSitemaps": [
+            "deleted",
+            "child",
+            "sibling"
+        ],
+        "contentGroups": [
+            "shared",
+            "alone"
+        ],
+        "tags": [
+            "parent",
+            "deleted",
+            "child",
+            "sibling"
+        ],
+        "tagSlugs": [
+            "deleted",
+            "child",
+            "sibling"
+        ],
+        "tagXeos": [
+            "deleted",
+            "child",
+            "sibling"
+        ],
+        "tagSitemaps": [
+            "deleted",
+            "child",
+            "sibling"
+        ],
+        "tagGroups": [
+            "shared",
+            "alone"
+        ],
+        "blocs": [
+            "content own",
+            "content shared",
+            "content child",
+            "both trees",
+            "tag own",
+            "tag shared",
+            "tag child"
+        ],
+        "contentBlocs": 5,
+        "tagBlocs": 5,
+        "contentTags": 1
+    },
+    "content": {
+        "returned": 2,
+        "state": {
+            "contents": [
+                "parent",
+                "sibling"
+            ],
+            "contentSlugs": [
+                "child",
+                "sibling"
+            ],
+            "contentXeos": [
+                "child",
+                "sibling"
+            ],
+            "contentSitemaps": [
+                "child",
+                "sibling"
+            ],
+            "contentGroups": [
+                "shared",
+                "alone"
+            ],
+            "tags": [
+                "parent",
+                "deleted",
+                "child",
+                "sibling"
+            ],
+            "tagSlugs": [
+                "deleted",
+                "child",
+                "sibling"
+            ],
+            "tagXeos": [
+                "deleted",
+                "child",
+                "sibling"
+            ],
+            "tagSitemaps": [
+                "deleted",
+                "child",
+                "sibling"
+            ],
+            "tagGroups": [
+                "shared",
+                "alone"
+            ],
+            "blocs": [
+                "content shared",
+                "both trees",
+                "tag own",
+                "tag shared",
+                "tag child"
+            ],
+            "contentBlocs": 1,
+            "tagBlocs": 5,
+            "contentTags": 0
+        }
+    },
+    "tag": {
+        "returned": 2,
+        "state": {
+            "contents": [
+                "parent",
+                "sibling"
+            ],
+            "contentSlugs": [
+                "child",
+                "sibling"
+            ],
+            "contentXeos": [
+                "child",
+                "sibling"
+            ],
+            "contentSitemaps": [
+                "child",
+                "sibling"
+            ],
+            "contentGroups": [
+                "shared",
+                "alone"
+            ],
+            "tags": [
+                "parent",
+                "sibling"
+            ],
+            "tagSlugs": [
+                "child",
+                "sibling"
+            ],
+            "tagXeos": [
+                "child",
+                "sibling"
+            ],
+            "tagSitemaps": [
+                "child",
+                "sibling"
+            ],
+            "tagGroups": [
+                "shared",
+                "alone"
+            ],
+            "blocs": [
+                "content shared",
+                "tag shared"
+            ],
+            "contentBlocs": 1,
+            "tagBlocs": 1,
+            "contentTags": 0
+        }
+    },
+    "sibling": {
+        "returned": 0,
+        "state": {
+            "contents": [
+                "parent",
+                "sibling"
+            ],
+            "contentSlugs": [
+                "child"
+            ],
+            "contentXeos": [
+                "child"
+            ],
+            "contentSitemaps": [
+                "child"
+            ],
+            "contentGroups": [
+                "shared",
+                "alone"
+            ],
+            "tags": [
+                "parent",
+                "sibling"
+            ],
+            "tagSlugs": [
+                "child",
+                "sibling"
+            ],
+            "tagXeos": [
+                "child",
+                "sibling"
+            ],
+            "tagSitemaps": [
+                "child",
+                "sibling"
+            ],
+            "tagGroups": [
+                "shared",
+                "alone"
+            ],
+            "blocs": [
+                "content shared",
+                "tag shared"
+            ],
+            "contentBlocs": 1,
+            "tagBlocs": 1,
+            "contentTags": 0
+        }
+    },
+    "failure": {
+        "before": [
+            [
+                0,
+                1
+            ],
+            [
+                1,
+                2
+            ]
+        ],
+        "raised": "Yiisoft\\Db\\Exception\\IntegrityException",
+        "after": [
+            [
+                0,
+                1
+            ],
+            [
+                1,
+                2
+            ]
+        ]
+    }
+}

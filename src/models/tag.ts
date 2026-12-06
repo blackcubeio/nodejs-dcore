@@ -53,6 +53,81 @@ export class Tag extends WithOrderedManagement(WithScopedQuery(BaseTag)) {
         await this.attachOrdered('bloc', bloc, position);
     }
 
+    /**
+     * Delete the tag and its descendants, and what goes with it: its slug — the Xeo and the Sitemap of the slug go
+     * with it —, the blocs that no content and no tag holds any more, and its translation group when it leaves it
+     * empty. All of it in one transaction.
+     *
+     * @returns the number of rows deleted
+     */
+    override async delete(): Promise<number> {
+        const slugId = this.slugId;
+        const translationGroupId = this.translationGroupId;
+        const contentBlocClass = Registry.get(ModelKind.MODEL, 'ContentBloc') as IOrderedPivotClass;
+        const tagBlocClass = Registry.get(ModelKind.MODEL, 'TagBloc') as IOrderedPivotClass;
+        const descendantIds = await (this.constructor as typeof Tag)
+            .query()
+            .andWhere(['>', 'left', this.getLeft()])
+            .andWhere(['<', 'right', this.getRight()])
+            .select(['id'])
+            .column();
+        const allTagIds = [this.getId(), ...descendantIds];
+        const blocIds = await tagBlocClass
+            .query()
+            .andWhere({ tagId: allTagIds })
+            .select(['blocId'])
+            .column();
+        const transaction = await this.db().beginTransaction();
+        let deletedCount: number;
+
+        try {
+            deletedCount = await super.delete();
+
+            if (slugId !== null) {
+                const slug = await (Registry.get(ModelKind.MODEL, 'Slug') as IIdentifiedClass).query().andWhere({ id: slugId }).one();
+
+                if (slug !== null) {
+                    await slug.delete();
+                }
+            }
+
+            for (const blocId of blocIds) {
+                const contentCount = Number(await contentBlocClass.query().andWhere({ blocId }).count());
+                const tagCount = Number(await tagBlocClass.query().andWhere({ blocId }).count());
+
+                if (contentCount === 0 && tagCount === 0) {
+                    const bloc = await (Registry.get(ModelKind.MODEL, 'Bloc') as IIdentifiedClass).query().andWhere({ id: blocId }).one();
+
+                    if (bloc !== null) {
+                        await bloc.delete();
+                    }
+                }
+            }
+
+            if (translationGroupId !== null) {
+                const remainingTags = Number(await Tag.query().andWhere({ translationGroupId }).count());
+
+                if (remainingTags === 0) {
+                    const translationGroup = await (Registry.get(ModelKind.MODEL, 'TagTranslationGroup') as IIdentifiedClass)
+                        .query()
+                        .andWhere({ id: translationGroupId })
+                        .one();
+
+                    if (translationGroup !== null) {
+                        await translationGroup.delete();
+                    }
+                }
+            }
+
+            await transaction.commit();
+        } catch (error: unknown) {
+            await transaction.rollBack();
+            throw error;
+        }
+
+        return deletedCount;
+    }
+
     async detachAuthor(author: BaseAuthor): Promise<void> {
         await this.detachOrdered('author', author);
     }
