@@ -1,0 +1,631 @@
+{
+    "default": {
+        "currentPage": 1,
+        "pageSize": 10,
+        "offset": 0,
+        "totalItems": 25,
+        "totalPages": 3,
+        "currentPageSize": 10,
+        "isOnFirstPage": true,
+        "isOnLastPage": false,
+        "isPaginationRequired": true,
+        "token": null,
+        "nextToken": {
+            "value": "2",
+            "isPrevious": false
+        },
+        "previousToken": null,
+        "read": [
+            "param_001",
+            "param_002",
+            "param_003",
+            "param_004",
+            "param_005",
+            "param_006",
+            "param_007",
+            "param_008",
+            "param_009",
+            "param_010"
+        ],
+        "readOne": "param_001"
+    },
+    "page 1 of 10": {
+        "currentPage": 1,
+        "pageSize": 10,
+        "offset": 0,
+        "totalItems": 25,
+        "totalPages": 3,
+        "currentPageSize": 10,
+        "isOnFirstPage": true,
+        "isOnLastPage": false,
+        "isPaginationRequired": true,
+        "token": null,
+        "nextToken": {
+            "value": "2",
+            "isPrevious": false
+        },
+        "previousToken": null,
+        "read": [
+            "param_001",
+            "param_002",
+            "param_003",
+            "param_004",
+            "param_005",
+            "param_006",
+            "param_007",
+            "param_008",
+            "param_009",
+            "param_010"
+        ],
+        "readOne": "param_001"
+    },
+    "page 2 by nextPage": {
+        "currentPage": 2,
+        "pageSize": 10,
+        "offset": 10,
+        "totalItems": 25,
+        "totalPages": 3,
+        "currentPageSize": 10,
+        "isOnFirstPage": false,
+        "isOnLastPage": false,
+        "isPaginationRequired": true,
+        "token": {
+            "value": "2",
+            "isPrevious": false
+        },
+        "nextToken": {
+            "value": "3",
+            "isPrevious": false
+        },
+        "previousToken": {
+            "value": "1",
+            "isPrevious": true
+        },
+        "read": [
+            "param_011",
+            "param_012",
+            "param_013",
+            "param_014",
+            "param_015",
+            "param_016",
+            "param_017",
+            "param_018",
+            "param_019",
+            "param_020"
+        ],
+        "readOne": "param_011"
+    },
+    "page 3 by nextPage": {
+        "currentPage": 3,
+        "pageSize": 10,
+        "offset": 20,
+        "totalItems": 25,
+        "totalPages": 3,
+        "currentPageSize": 5,
+        "isOnFirstPage": false,
+        "isOnLastPage": true,
+        "isPaginationRequired": true,
+        "token": {
+            "value": "3",
+            "isPrevious": false
+        },
+        "nextToken": null,
+        "previousToken": {
+            "value": "2",
+            "isPrevious": true
+        },
+        "read": [
+            "param_021",
+            "param_022",
+            "param_023",
+            "param_024",
+            "param_025"
+        ],
+        "readOne": "param_021"
+    },
+    "page 4 by nextPage": null,
+    "page 2 by previousPage": {
+        "currentPage": 2,
+        "pageSize": 10,
+        "offset": 10,
+        "totalItems": 25,
+        "totalPages": 3,
+        "currentPageSize": 10,
+        "isOnFirstPage": false,
+        "isOnLastPage": false,
+        "isPaginationRequired": true,
+        "token": {
+            "value": "2",
+            "isPrevious": true
+        },
+        "nextToken": {
+            "value": "3",
+            "isPrevious": false
+        },
+        "previousToken": {
+            "value": "1",
+            "isPrevious": true
+        },
+        "read": [
+            "param_011",
+            "param_012",
+            "param_013",
+            "param_014",
+            "param_015",
+            "param_016",
+            "param_017",
+            "param_018",
+            "param_019",
+            "param_020"
+        ],
+        "readOne": "param_011"
+    },
+    "page 0 by previousPage": null,
+    "page 3 by withCurrentPage": {
+        "currentPage": 3,
+        "pageSize": 10,
+        "offset": 20,
+        "totalItems": 25,
+        "totalPages": 3,
+        "currentPageSize": 5,
+        "isOnFirstPage": false,
+        "isOnLastPage": true,
+        "isPaginationRequired": true,
+        "token": {
+            "value": "3",
+            "isPrevious": false
+        },
+        "nextToken": null,
+        "previousToken": {
+            "value": "2",
+            "isPrevious": true
+        },
+        "read": [
+            "param_021",
+            "param_022",
+            "param_023",
+            "param_024",
+            "param_025"
+        ],
+        "readOne": "param_021"
+    },
+    "page 10 by withCurrentPage": {
+        "currentPage": 10,
+        "pageSize": 10,
+        "offset": 90,
+        "totalItems": 25,
+        "totalPages": 3,
+        "currentPageSize": 0,
+        "isOnFirstPage": false,
+        "isOnLastPage": true,
+        "isPaginationRequired": true,
+        "token": {
+            "value": "10",
+            "isPrevious": false
+        },
+        "nextToken": null,
+        "previousToken": {
+            "value": "9",
+            "isPrevious": true
+        },
+        "read": [],
+        "readOne": null
+    },
+    "page 2 by a next token": {
+        "currentPage": 2,
+        "pageSize": 10,
+        "offset": 10,
+        "totalItems": 25,
+        "totalPages": 3,
+        "currentPageSize": 10,
+        "isOnFirstPage": false,
+        "isOnLastPage": false,
+        "isPaginationRequired": true,
+        "token": {
+            "value": "2",
+            "isPrevious": false
+        },
+        "nextToken": {
+            "value": "3",
+            "isPrevious": false
+        },
+        "previousToken": {
+            "value": "1",
+            "isPrevious": true
+        },
+        "read": [
+            "param_011",
+            "param_012",
+            "param_013",
+            "param_014",
+            "param_015",
+            "param_016",
+            "param_017",
+            "param_018",
+            "param_019",
+            "param_020"
+        ],
+        "readOne": "param_011"
+    },
+    "page 2 by a previous token": {
+        "currentPage": 2,
+        "pageSize": 10,
+        "offset": 10,
+        "totalItems": 25,
+        "totalPages": 3,
+        "currentPageSize": 10,
+        "isOnFirstPage": false,
+        "isOnLastPage": false,
+        "isPaginationRequired": true,
+        "token": {
+            "value": "2",
+            "isPrevious": true
+        },
+        "nextToken": {
+            "value": "3",
+            "isPrevious": false
+        },
+        "previousToken": {
+            "value": "1",
+            "isPrevious": true
+        },
+        "read": [
+            "param_011",
+            "param_012",
+            "param_013",
+            "param_014",
+            "param_015",
+            "param_016",
+            "param_017",
+            "param_018",
+            "param_019",
+            "param_020"
+        ],
+        "readOne": "param_011"
+    },
+    "no token after page 2": {
+        "currentPage": 2,
+        "pageSize": 10,
+        "offset": 10,
+        "totalItems": 25,
+        "totalPages": 3,
+        "currentPageSize": 10,
+        "isOnFirstPage": false,
+        "isOnLastPage": false,
+        "isPaginationRequired": true,
+        "token": null,
+        "nextToken": {
+            "value": "3",
+            "isPrevious": false
+        },
+        "previousToken": {
+            "value": "1",
+            "isPrevious": true
+        },
+        "read": [
+            "param_011",
+            "param_012",
+            "param_013",
+            "param_014",
+            "param_015",
+            "param_016",
+            "param_017",
+            "param_018",
+            "param_019",
+            "param_020"
+        ],
+        "readOne": "param_011"
+    },
+    "token that is not a number": {
+        "currentPage": 0,
+        "pageSize": 10,
+        "offset": -10,
+        "totalItems": 25,
+        "totalPages": 3,
+        "currentPageSize": 10,
+        "isOnFirstPage": false,
+        "isOnLastPage": false,
+        "isPaginationRequired": true,
+        "token": {
+            "value": "abc",
+            "isPrevious": false
+        },
+        "nextToken": {
+            "value": "1",
+            "isPrevious": false
+        },
+        "previousToken": {
+            "value": "-1",
+            "isPrevious": true
+        },
+        "read": [
+            "param_001",
+            "param_002",
+            "param_003",
+            "param_004",
+            "param_005",
+            "param_006",
+            "param_007",
+            "param_008",
+            "param_009",
+            "param_010"
+        ],
+        "readOne": "param_001"
+    },
+    "token with a number then letters": {
+        "currentPage": 2,
+        "pageSize": 10,
+        "offset": 10,
+        "totalItems": 25,
+        "totalPages": 3,
+        "currentPageSize": 10,
+        "isOnFirstPage": false,
+        "isOnLastPage": false,
+        "isPaginationRequired": true,
+        "token": {
+            "value": "2abc",
+            "isPrevious": false
+        },
+        "nextToken": {
+            "value": "3",
+            "isPrevious": false
+        },
+        "previousToken": {
+            "value": "1",
+            "isPrevious": true
+        },
+        "read": [
+            "param_011",
+            "param_012",
+            "param_013",
+            "param_014",
+            "param_015",
+            "param_016",
+            "param_017",
+            "param_018",
+            "param_019",
+            "param_020"
+        ],
+        "readOne": "param_011"
+    },
+    "token of a float": {
+        "currentPage": 2,
+        "pageSize": 10,
+        "offset": 10,
+        "totalItems": 25,
+        "totalPages": 3,
+        "currentPageSize": 10,
+        "isOnFirstPage": false,
+        "isOnLastPage": false,
+        "isPaginationRequired": true,
+        "token": {
+            "value": "2.9",
+            "isPrevious": false
+        },
+        "nextToken": {
+            "value": "3",
+            "isPrevious": false
+        },
+        "previousToken": {
+            "value": "1",
+            "isPrevious": true
+        },
+        "read": [
+            "param_011",
+            "param_012",
+            "param_013",
+            "param_014",
+            "param_015",
+            "param_016",
+            "param_017",
+            "param_018",
+            "param_019",
+            "param_020"
+        ],
+        "readOne": "param_011"
+    },
+    "size 5": {
+        "currentPage": 1,
+        "pageSize": 5,
+        "offset": 0,
+        "totalItems": 25,
+        "totalPages": 5,
+        "currentPageSize": 5,
+        "isOnFirstPage": true,
+        "isOnLastPage": false,
+        "isPaginationRequired": true,
+        "token": null,
+        "nextToken": {
+            "value": "2",
+            "isPrevious": false
+        },
+        "previousToken": null,
+        "read": [
+            "param_001",
+            "param_002",
+            "param_003",
+            "param_004",
+            "param_005"
+        ],
+        "readOne": "param_001"
+    },
+    "size 25": {
+        "currentPage": 1,
+        "pageSize": 25,
+        "offset": 0,
+        "totalItems": 25,
+        "totalPages": 1,
+        "currentPageSize": 25,
+        "isOnFirstPage": true,
+        "isOnLastPage": true,
+        "isPaginationRequired": false,
+        "token": null,
+        "nextToken": null,
+        "previousToken": null,
+        "read": [
+            "param_001",
+            "param_002",
+            "param_003",
+            "param_004",
+            "param_005",
+            "param_006",
+            "param_007",
+            "param_008",
+            "param_009",
+            "param_010",
+            "param_011",
+            "param_012",
+            "param_013",
+            "param_014",
+            "param_015",
+            "param_016",
+            "param_017",
+            "param_018",
+            "param_019",
+            "param_020",
+            "param_021",
+            "param_022",
+            "param_023",
+            "param_024",
+            "param_025"
+        ],
+        "readOne": "param_001"
+    },
+    "size 100 on page 2": {
+        "currentPage": 2,
+        "pageSize": 100,
+        "offset": 100,
+        "totalItems": 25,
+        "totalPages": 1,
+        "currentPageSize": 0,
+        "isOnFirstPage": false,
+        "isOnLastPage": true,
+        "isPaginationRequired": false,
+        "token": {
+            "value": "2",
+            "isPrevious": false
+        },
+        "nextToken": null,
+        "previousToken": {
+            "value": "1",
+            "isPrevious": true
+        },
+        "read": [],
+        "readOne": null
+    },
+    "empty": {
+        "currentPage": 1,
+        "pageSize": 10,
+        "offset": 0,
+        "totalItems": 0,
+        "totalPages": 1,
+        "currentPageSize": 0,
+        "isOnFirstPage": true,
+        "isOnLastPage": true,
+        "isPaginationRequired": false,
+        "token": null,
+        "nextToken": null,
+        "previousToken": null,
+        "read": [],
+        "readOne": null
+    },
+    "empty on page 2": {
+        "currentPage": 2,
+        "pageSize": 10,
+        "offset": 10,
+        "totalItems": 0,
+        "totalPages": 1,
+        "currentPageSize": 0,
+        "isOnFirstPage": false,
+        "isOnLastPage": true,
+        "isPaginationRequired": false,
+        "token": {
+            "value": "2",
+            "isPrevious": false
+        },
+        "nextToken": null,
+        "previousToken": {
+            "value": "1",
+            "isPrevious": true
+        },
+        "read": [],
+        "readOne": null
+    },
+    "shared query": {
+        "first read": [
+            "param_021",
+            "param_022",
+            "param_023",
+            "param_024",
+            "param_025"
+        ],
+        "second": {
+            "currentPage": 1,
+            "pageSize": 10,
+            "offset": 0,
+            "totalItems": 25,
+            "totalPages": 3,
+            "currentPageSize": 10,
+            "isOnFirstPage": true,
+            "isOnLastPage": false,
+            "isPaginationRequired": true,
+            "token": null,
+            "nextToken": {
+                "value": "2",
+                "isPrevious": false
+            },
+            "previousToken": null,
+            "read": [
+                "param_001",
+                "param_002",
+                "param_003",
+                "param_004",
+                "param_005",
+                "param_006",
+                "param_007",
+                "param_008",
+                "param_009",
+                "param_010"
+            ],
+            "readOne": "param_001"
+        },
+        "all after": 1
+    },
+    "count kept": {
+        "before": 25,
+        "after": 25,
+        "copy": 25,
+        "new": 26
+    },
+    "errors": {
+        "withPageSize(0)": {
+            "class": "InvalidArgumentException",
+            "message": "Page size should be at least 1."
+        },
+        "withPageSize(-1)": {
+            "class": "InvalidArgumentException",
+            "message": "Page size should be at least 1."
+        },
+        "withCurrentPage(0)": {
+            "class": "InvalidArgumentException",
+            "message": "Current page should be at least 1."
+        },
+        "withCurrentPage(-1)": {
+            "class": "InvalidArgumentException",
+            "message": "Current page should be at least 1."
+        },
+        "withSort(null)": {
+            "class": "LogicException",
+            "message": "Sorting is not supported."
+        },
+        "getFilter()": {
+            "class": "LogicException",
+            "message": "Filtering is not supported."
+        }
+    },
+    "flags": {
+        "isSortable": false,
+        "isFilterable": false,
+        "sort": null
+    }
+}
