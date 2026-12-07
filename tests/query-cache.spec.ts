@@ -13,7 +13,7 @@ import { FileProvider, FilesystemType } from '@blackcube/fileprovider';
 import type { Connection } from '@blackcube/query';
 import { Dcore } from '../src/dcore';
 import { XeoBloc as EntityXeoBloc } from '../src/entities/index';
-import { Bloc, ElasticSchema, Slug, Xeo, XeoBloc } from '../src/models/index';
+import { Bloc, ElasticSchema, Slug, Xeo } from '../src/models/index';
 import { dbDescribe } from './support/database-helper';
 import { dcoreConnection, dropDcoreTables, resetDcoreTables } from './support/dcore-tables';
 
@@ -21,9 +21,6 @@ import { dcoreConnection, dropDcoreTables, resetDcoreTables } from './support/dc
  * `Models/QueryCacheCest` of blackcube/dcore, on a real database: an Entity query kept in the cache and read again
  * after a write of the same request sees the written row. The request of the PHP is a scope here, and the cache the
  * Cest binds is the one given to `Dcore.configure()`.
- *
- * The Cest writes the pivot by `$xeo->attachBloc($bloc, 0)`. On a xeo without a bloc that method saves one `XeoBloc`
- * of order 1 (`OrderedManagementTrait::attachOrdered()`): the case saves that pivot itself.
  */
 dbDescribe('QueryCacheCest', () => {
     let connection: Connection;
@@ -85,12 +82,7 @@ dbDescribe('QueryCacheCest', () => {
 
             expect(primed).toHaveLength(0);
 
-            const pivot = new XeoBloc();
-
-            pivot.setXeoId(xeoId);
-            pivot.setBlocId(bloc.getId() as number);
-            pivot.setOrder(1);
-            await pivot.save();
+            await xeo.attachBloc(bloc, 0);
 
             const reRead = await EntityXeoBloc.query().andWhere({ xeoId }).all();
 

@@ -1,0 +1,1535 @@
+{
+    "initial": {
+        "blocs": [],
+        "authors": [],
+        "blocCount": 0,
+        "authorCount": 0,
+        "hasAuthor": [
+            false,
+            false,
+            false
+        ],
+        "livingBlocs": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+        ],
+        "livingAuthors": [
+            0,
+            1,
+            2
+        ]
+    },
+    "gestures": [
+        {
+            "method": "attachBloc",
+            "target": 0,
+            "state": {
+                "blocs": [
+                    [
+                        0,
+                        1
+                    ]
+                ],
+                "authors": [],
+                "blocCount": 1,
+                "authorCount": 0,
+                "hasAuthor": [
+                    false,
+                    false,
+                    false
+                ],
+                "livingBlocs": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "livingAuthors": [
+                    0,
+                    1,
+                    2
+                ]
+            }
+        },
+        {
+            "method": "attachBloc",
+            "target": 1,
+            "state": {
+                "blocs": [
+                    [
+                        0,
+                        1
+                    ],
+                    [
+                        1,
+                        2
+                    ]
+                ],
+                "authors": [],
+                "blocCount": 2,
+                "authorCount": 0,
+                "hasAuthor": [
+                    false,
+                    false,
+                    false
+                ],
+                "livingBlocs": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "livingAuthors": [
+                    0,
+                    1,
+                    2
+                ]
+            }
+        },
+        {
+            "method": "attachBloc",
+            "target": 2,
+            "state": {
+                "blocs": [
+                    [
+                        0,
+                        1
+                    ],
+                    [
+                        1,
+                        2
+                    ],
+                    [
+                        2,
+                        3
+                    ]
+                ],
+                "authors": [],
+                "blocCount": 3,
+                "authorCount": 0,
+                "hasAuthor": [
+                    false,
+                    false,
+                    false
+                ],
+                "livingBlocs": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "livingAuthors": [
+                    0,
+                    1,
+                    2
+                ]
+            }
+        },
+        {
+            "method": "attachBloc",
+            "target": 3,
+            "position": 2,
+            "state": {
+                "blocs": [
+                    [
+                        0,
+                        1
+                    ],
+                    [
+                        3,
+                        2
+                    ],
+                    [
+                        1,
+                        3
+                    ],
+                    [
+                        2,
+                        4
+                    ]
+                ],
+                "authors": [],
+                "blocCount": 4,
+                "authorCount": 0,
+                "hasAuthor": [
+                    false,
+                    false,
+                    false
+                ],
+                "livingBlocs": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "livingAuthors": [
+                    0,
+                    1,
+                    2
+                ]
+            }
+        },
+        {
+            "method": "attachBloc",
+            "target": 4,
+            "position": 99,
+            "state": {
+                "blocs": [
+                    [
+                        0,
+                        1
+                    ],
+                    [
+                        3,
+                        2
+                    ],
+                    [
+                        1,
+                        3
+                    ],
+                    [
+                        2,
+                        4
+                    ],
+                    [
+                        4,
+                        5
+                    ]
+                ],
+                "authors": [],
+                "blocCount": 5,
+                "authorCount": 0,
+                "hasAuthor": [
+                    false,
+                    false,
+                    false
+                ],
+                "livingBlocs": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "livingAuthors": [
+                    0,
+                    1,
+                    2
+                ]
+            }
+        },
+        {
+            "method": "attachBloc",
+            "target": 0,
+            "position": 3,
+            "state": {
+                "blocs": [
+                    [
+                        0,
+                        1
+                    ],
+                    [
+                        3,
+                        2
+                    ],
+                    [
+                        1,
+                        3
+                    ],
+                    [
+                        2,
+                        4
+                    ],
+                    [
+                        4,
+                        5
+                    ]
+                ],
+                "authors": [],
+                "blocCount": 5,
+                "authorCount": 0,
+                "hasAuthor": [
+                    false,
+                    false,
+                    false
+                ],
+                "livingBlocs": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "livingAuthors": [
+                    0,
+                    1,
+                    2
+                ]
+            }
+        },
+        {
+            "method": "attachBloc",
+            "target": 5,
+            "position": -1,
+            "state": {
+                "blocs": [
+                    [
+                        0,
+                        1
+                    ],
+                    [
+                        3,
+                        2
+                    ],
+                    [
+                        1,
+                        3
+                    ],
+                    [
+                        2,
+                        4
+                    ],
+                    [
+                        4,
+                        5
+                    ],
+                    [
+                        5,
+                        6
+                    ]
+                ],
+                "authors": [],
+                "blocCount": 6,
+                "authorCount": 0,
+                "hasAuthor": [
+                    false,
+                    false,
+                    false
+                ],
+                "livingBlocs": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "livingAuthors": [
+                    0,
+                    1,
+                    2
+                ]
+            }
+        },
+        {
+            "method": "moveBloc",
+            "target": 0,
+            "position": 4,
+            "state": {
+                "blocs": [
+                    [
+                        3,
+                        1
+                    ],
+                    [
+                        1,
+                        2
+                    ],
+                    [
+                        2,
+                        3
+                    ],
+                    [
+                        0,
+                        4
+                    ],
+                    [
+                        4,
+                        5
+                    ],
+                    [
+                        5,
+                        6
+                    ]
+                ],
+                "authors": [],
+                "blocCount": 6,
+                "authorCount": 0,
+                "hasAuthor": [
+                    false,
+                    false,
+                    false
+                ],
+                "livingBlocs": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "livingAuthors": [
+                    0,
+                    1,
+                    2
+                ]
+            }
+        },
+        {
+            "method": "moveBloc",
+            "target": 4,
+            "position": 0,
+            "state": {
+                "blocs": [
+                    [
+                        4,
+                        1
+                    ],
+                    [
+                        3,
+                        2
+                    ],
+                    [
+                        1,
+                        3
+                    ],
+                    [
+                        2,
+                        4
+                    ],
+                    [
+                        0,
+                        5
+                    ],
+                    [
+                        5,
+                        6
+                    ]
+                ],
+                "authors": [],
+                "blocCount": 6,
+                "authorCount": 0,
+                "hasAuthor": [
+                    false,
+                    false,
+                    false
+                ],
+                "livingBlocs": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "livingAuthors": [
+                    0,
+                    1,
+                    2
+                ]
+            }
+        },
+        {
+            "method": "moveBloc",
+            "target": 2,
+            "position": 99,
+            "state": {
+                "blocs": [
+                    [
+                        4,
+                        1
+                    ],
+                    [
+                        3,
+                        2
+                    ],
+                    [
+                        1,
+                        3
+                    ],
+                    [
+                        0,
+                        4
+                    ],
+                    [
+                        5,
+                        5
+                    ],
+                    [
+                        2,
+                        6
+                    ]
+                ],
+                "authors": [],
+                "blocCount": 6,
+                "authorCount": 0,
+                "hasAuthor": [
+                    false,
+                    false,
+                    false
+                ],
+                "livingBlocs": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "livingAuthors": [
+                    0,
+                    1,
+                    2
+                ]
+            }
+        },
+        {
+            "method": "moveBloc",
+            "target": 1,
+            "position": 2,
+            "state": {
+                "blocs": [
+                    [
+                        4,
+                        1
+                    ],
+                    [
+                        1,
+                        2
+                    ],
+                    [
+                        3,
+                        3
+                    ],
+                    [
+                        0,
+                        4
+                    ],
+                    [
+                        5,
+                        5
+                    ],
+                    [
+                        2,
+                        6
+                    ]
+                ],
+                "authors": [],
+                "blocCount": 6,
+                "authorCount": 0,
+                "hasAuthor": [
+                    false,
+                    false,
+                    false
+                ],
+                "livingBlocs": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "livingAuthors": [
+                    0,
+                    1,
+                    2
+                ]
+            }
+        },
+        {
+            "method": "moveBlocUp",
+            "target": 2,
+            "state": {
+                "blocs": [
+                    [
+                        4,
+                        1
+                    ],
+                    [
+                        1,
+                        2
+                    ],
+                    [
+                        3,
+                        3
+                    ],
+                    [
+                        0,
+                        4
+                    ],
+                    [
+                        2,
+                        5
+                    ],
+                    [
+                        5,
+                        6
+                    ]
+                ],
+                "authors": [],
+                "blocCount": 6,
+                "authorCount": 0,
+                "hasAuthor": [
+                    false,
+                    false,
+                    false
+                ],
+                "livingBlocs": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "livingAuthors": [
+                    0,
+                    1,
+                    2
+                ]
+            }
+        },
+        {
+            "method": "moveBlocUp",
+            "target": 4,
+            "state": {
+                "blocs": [
+                    [
+                        4,
+                        1
+                    ],
+                    [
+                        1,
+                        2
+                    ],
+                    [
+                        3,
+                        3
+                    ],
+                    [
+                        0,
+                        4
+                    ],
+                    [
+                        2,
+                        5
+                    ],
+                    [
+                        5,
+                        6
+                    ]
+                ],
+                "authors": [],
+                "blocCount": 6,
+                "authorCount": 0,
+                "hasAuthor": [
+                    false,
+                    false,
+                    false
+                ],
+                "livingBlocs": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "livingAuthors": [
+                    0,
+                    1,
+                    2
+                ]
+            }
+        },
+        {
+            "method": "moveBlocDown",
+            "target": 4,
+            "state": {
+                "blocs": [
+                    [
+                        1,
+                        1
+                    ],
+                    [
+                        4,
+                        2
+                    ],
+                    [
+                        3,
+                        3
+                    ],
+                    [
+                        0,
+                        4
+                    ],
+                    [
+                        2,
+                        5
+                    ],
+                    [
+                        5,
+                        6
+                    ]
+                ],
+                "authors": [],
+                "blocCount": 6,
+                "authorCount": 0,
+                "hasAuthor": [
+                    false,
+                    false,
+                    false
+                ],
+                "livingBlocs": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "livingAuthors": [
+                    0,
+                    1,
+                    2
+                ]
+            }
+        },
+        {
+            "method": "moveBlocDown",
+            "target": 2,
+            "state": {
+                "blocs": [
+                    [
+                        1,
+                        1
+                    ],
+                    [
+                        4,
+                        2
+                    ],
+                    [
+                        3,
+                        3
+                    ],
+                    [
+                        0,
+                        4
+                    ],
+                    [
+                        5,
+                        5
+                    ],
+                    [
+                        2,
+                        6
+                    ]
+                ],
+                "authors": [],
+                "blocCount": 6,
+                "authorCount": 0,
+                "hasAuthor": [
+                    false,
+                    false,
+                    false
+                ],
+                "livingBlocs": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "livingAuthors": [
+                    0,
+                    1,
+                    2
+                ]
+            }
+        },
+        {
+            "method": "moveBlocDown",
+            "target": 2,
+            "state": {
+                "blocs": [
+                    [
+                        1,
+                        1
+                    ],
+                    [
+                        4,
+                        2
+                    ],
+                    [
+                        3,
+                        3
+                    ],
+                    [
+                        0,
+                        4
+                    ],
+                    [
+                        5,
+                        5
+                    ],
+                    [
+                        2,
+                        6
+                    ]
+                ],
+                "authors": [],
+                "blocCount": 6,
+                "authorCount": 0,
+                "hasAuthor": [
+                    false,
+                    false,
+                    false
+                ],
+                "livingBlocs": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "livingAuthors": [
+                    0,
+                    1,
+                    2
+                ]
+            }
+        },
+        {
+            "method": "detachBloc",
+            "target": 3,
+            "state": {
+                "blocs": [
+                    [
+                        1,
+                        1
+                    ],
+                    [
+                        4,
+                        2
+                    ],
+                    [
+                        0,
+                        3
+                    ],
+                    [
+                        5,
+                        4
+                    ],
+                    [
+                        2,
+                        5
+                    ]
+                ],
+                "authors": [],
+                "blocCount": 5,
+                "authorCount": 0,
+                "hasAuthor": [
+                    false,
+                    false,
+                    false
+                ],
+                "livingBlocs": [
+                    0,
+                    1,
+                    2,
+                    4,
+                    5
+                ],
+                "livingAuthors": [
+                    0,
+                    1,
+                    2
+                ]
+            }
+        },
+        {
+            "method": "detachBloc",
+            "target": 3,
+            "state": {
+                "blocs": [
+                    [
+                        1,
+                        1
+                    ],
+                    [
+                        4,
+                        2
+                    ],
+                    [
+                        0,
+                        3
+                    ],
+                    [
+                        5,
+                        4
+                    ],
+                    [
+                        2,
+                        5
+                    ]
+                ],
+                "authors": [],
+                "blocCount": 5,
+                "authorCount": 0,
+                "hasAuthor": [
+                    false,
+                    false,
+                    false
+                ],
+                "livingBlocs": [
+                    0,
+                    1,
+                    2,
+                    4,
+                    5
+                ],
+                "livingAuthors": [
+                    0,
+                    1,
+                    2
+                ]
+            }
+        },
+        {
+            "method": "scatterBlocs",
+            "state": {
+                "blocs": [
+                    [
+                        1,
+                        10
+                    ],
+                    [
+                        4,
+                        20
+                    ],
+                    [
+                        0,
+                        30
+                    ],
+                    [
+                        5,
+                        40
+                    ],
+                    [
+                        2,
+                        50
+                    ]
+                ],
+                "authors": [],
+                "blocCount": 5,
+                "authorCount": 0,
+                "hasAuthor": [
+                    false,
+                    false,
+                    false
+                ],
+                "livingBlocs": [
+                    0,
+                    1,
+                    2,
+                    4,
+                    5
+                ],
+                "livingAuthors": [
+                    0,
+                    1,
+                    2
+                ]
+            }
+        },
+        {
+            "method": "reorderBlocs",
+            "state": {
+                "blocs": [
+                    [
+                        1,
+                        1
+                    ],
+                    [
+                        4,
+                        2
+                    ],
+                    [
+                        0,
+                        3
+                    ],
+                    [
+                        5,
+                        4
+                    ],
+                    [
+                        2,
+                        5
+                    ]
+                ],
+                "authors": [],
+                "blocCount": 5,
+                "authorCount": 0,
+                "hasAuthor": [
+                    false,
+                    false,
+                    false
+                ],
+                "livingBlocs": [
+                    0,
+                    1,
+                    2,
+                    4,
+                    5
+                ],
+                "livingAuthors": [
+                    0,
+                    1,
+                    2
+                ]
+            }
+        },
+        {
+            "method": "attachAuthor",
+            "target": 0,
+            "state": {
+                "blocs": [
+                    [
+                        1,
+                        1
+                    ],
+                    [
+                        4,
+                        2
+                    ],
+                    [
+                        0,
+                        3
+                    ],
+                    [
+                        5,
+                        4
+                    ],
+                    [
+                        2,
+                        5
+                    ]
+                ],
+                "authors": [
+                    [
+                        0,
+                        1
+                    ]
+                ],
+                "blocCount": 5,
+                "authorCount": 1,
+                "hasAuthor": [
+                    true,
+                    false,
+                    false
+                ],
+                "livingBlocs": [
+                    0,
+                    1,
+                    2,
+                    4,
+                    5
+                ],
+                "livingAuthors": [
+                    0,
+                    1,
+                    2
+                ]
+            }
+        },
+        {
+            "method": "attachAuthor",
+            "target": 1,
+            "state": {
+                "blocs": [
+                    [
+                        1,
+                        1
+                    ],
+                    [
+                        4,
+                        2
+                    ],
+                    [
+                        0,
+                        3
+                    ],
+                    [
+                        5,
+                        4
+                    ],
+                    [
+                        2,
+                        5
+                    ]
+                ],
+                "authors": [
+                    [
+                        0,
+                        1
+                    ],
+                    [
+                        1,
+                        2
+                    ]
+                ],
+                "blocCount": 5,
+                "authorCount": 2,
+                "hasAuthor": [
+                    true,
+                    true,
+                    false
+                ],
+                "livingBlocs": [
+                    0,
+                    1,
+                    2,
+                    4,
+                    5
+                ],
+                "livingAuthors": [
+                    0,
+                    1,
+                    2
+                ]
+            }
+        },
+        {
+            "method": "attachAuthor",
+            "target": 2,
+            "position": 1,
+            "state": {
+                "blocs": [
+                    [
+                        1,
+                        1
+                    ],
+                    [
+                        4,
+                        2
+                    ],
+                    [
+                        0,
+                        3
+                    ],
+                    [
+                        5,
+                        4
+                    ],
+                    [
+                        2,
+                        5
+                    ]
+                ],
+                "authors": [
+                    [
+                        2,
+                        1
+                    ],
+                    [
+                        0,
+                        2
+                    ],
+                    [
+                        1,
+                        3
+                    ]
+                ],
+                "blocCount": 5,
+                "authorCount": 3,
+                "hasAuthor": [
+                    true,
+                    true,
+                    true
+                ],
+                "livingBlocs": [
+                    0,
+                    1,
+                    2,
+                    4,
+                    5
+                ],
+                "livingAuthors": [
+                    0,
+                    1,
+                    2
+                ]
+            }
+        },
+        {
+            "method": "moveAuthor",
+            "target": 0,
+            "position": 1,
+            "state": {
+                "blocs": [
+                    [
+                        1,
+                        1
+                    ],
+                    [
+                        4,
+                        2
+                    ],
+                    [
+                        0,
+                        3
+                    ],
+                    [
+                        5,
+                        4
+                    ],
+                    [
+                        2,
+                        5
+                    ]
+                ],
+                "authors": [
+                    [
+                        0,
+                        1
+                    ],
+                    [
+                        2,
+                        2
+                    ],
+                    [
+                        1,
+                        3
+                    ]
+                ],
+                "blocCount": 5,
+                "authorCount": 3,
+                "hasAuthor": [
+                    true,
+                    true,
+                    true
+                ],
+                "livingBlocs": [
+                    0,
+                    1,
+                    2,
+                    4,
+                    5
+                ],
+                "livingAuthors": [
+                    0,
+                    1,
+                    2
+                ]
+            }
+        },
+        {
+            "method": "moveAuthorDown",
+            "target": 0,
+            "state": {
+                "blocs": [
+                    [
+                        1,
+                        1
+                    ],
+                    [
+                        4,
+                        2
+                    ],
+                    [
+                        0,
+                        3
+                    ],
+                    [
+                        5,
+                        4
+                    ],
+                    [
+                        2,
+                        5
+                    ]
+                ],
+                "authors": [
+                    [
+                        2,
+                        1
+                    ],
+                    [
+                        0,
+                        2
+                    ],
+                    [
+                        1,
+                        3
+                    ]
+                ],
+                "blocCount": 5,
+                "authorCount": 3,
+                "hasAuthor": [
+                    true,
+                    true,
+                    true
+                ],
+                "livingBlocs": [
+                    0,
+                    1,
+                    2,
+                    4,
+                    5
+                ],
+                "livingAuthors": [
+                    0,
+                    1,
+                    2
+                ]
+            }
+        },
+        {
+            "method": "moveAuthorUp",
+            "target": 1,
+            "state": {
+                "blocs": [
+                    [
+                        1,
+                        1
+                    ],
+                    [
+                        4,
+                        2
+                    ],
+                    [
+                        0,
+                        3
+                    ],
+                    [
+                        5,
+                        4
+                    ],
+                    [
+                        2,
+                        5
+                    ]
+                ],
+                "authors": [
+                    [
+                        2,
+                        1
+                    ],
+                    [
+                        1,
+                        2
+                    ],
+                    [
+                        0,
+                        3
+                    ]
+                ],
+                "blocCount": 5,
+                "authorCount": 3,
+                "hasAuthor": [
+                    true,
+                    true,
+                    true
+                ],
+                "livingBlocs": [
+                    0,
+                    1,
+                    2,
+                    4,
+                    5
+                ],
+                "livingAuthors": [
+                    0,
+                    1,
+                    2
+                ]
+            }
+        },
+        {
+            "method": "detachAuthor",
+            "target": 2,
+            "state": {
+                "blocs": [
+                    [
+                        1,
+                        1
+                    ],
+                    [
+                        4,
+                        2
+                    ],
+                    [
+                        0,
+                        3
+                    ],
+                    [
+                        5,
+                        4
+                    ],
+                    [
+                        2,
+                        5
+                    ]
+                ],
+                "authors": [
+                    [
+                        1,
+                        1
+                    ],
+                    [
+                        0,
+                        2
+                    ]
+                ],
+                "blocCount": 5,
+                "authorCount": 2,
+                "hasAuthor": [
+                    true,
+                    true,
+                    false
+                ],
+                "livingBlocs": [
+                    0,
+                    1,
+                    2,
+                    4,
+                    5
+                ],
+                "livingAuthors": [
+                    0,
+                    1,
+                    2
+                ]
+            }
+        },
+        {
+            "method": "scatterAuthors",
+            "state": {
+                "blocs": [
+                    [
+                        1,
+                        1
+                    ],
+                    [
+                        4,
+                        2
+                    ],
+                    [
+                        0,
+                        3
+                    ],
+                    [
+                        5,
+                        4
+                    ],
+                    [
+                        2,
+                        5
+                    ]
+                ],
+                "authors": [
+                    [
+                        1,
+                        10
+                    ],
+                    [
+                        0,
+                        20
+                    ]
+                ],
+                "blocCount": 5,
+                "authorCount": 2,
+                "hasAuthor": [
+                    true,
+                    true,
+                    false
+                ],
+                "livingBlocs": [
+                    0,
+                    1,
+                    2,
+                    4,
+                    5
+                ],
+                "livingAuthors": [
+                    0,
+                    1,
+                    2
+                ]
+            }
+        },
+        {
+            "method": "reorderAuthors",
+            "state": {
+                "blocs": [
+                    [
+                        1,
+                        1
+                    ],
+                    [
+                        4,
+                        2
+                    ],
+                    [
+                        0,
+                        3
+                    ],
+                    [
+                        5,
+                        4
+                    ],
+                    [
+                        2,
+                        5
+                    ]
+                ],
+                "authors": [
+                    [
+                        1,
+                        1
+                    ],
+                    [
+                        0,
+                        2
+                    ]
+                ],
+                "blocCount": 5,
+                "authorCount": 2,
+                "hasAuthor": [
+                    true,
+                    true,
+                    false
+                ],
+                "livingBlocs": [
+                    0,
+                    1,
+                    2,
+                    4,
+                    5
+                ],
+                "livingAuthors": [
+                    0,
+                    1,
+                    2
+                ]
+            }
+        }
+    ]
+}
