@@ -1,0 +1,322 @@
+{
+    "steps": [
+        {
+            "label": "write, fileExists, read, mimeType",
+            "given": [
+                true,
+                false,
+                "hello",
+                "text/plain"
+            ],
+            "files": [
+                "@bltmp/note.txt = hello"
+            ]
+        },
+        {
+            "label": "isTempPath, canHandle, aliases",
+            "given": [
+                true,
+                false,
+                false,
+                true,
+                true,
+                false,
+                false,
+                false,
+                "@blfs",
+                "@bltmp"
+            ],
+            "files": [
+                "@bltmp/note.txt = hello"
+            ]
+        },
+        {
+            "label": "delete",
+            "given": false,
+            "files": []
+        },
+        {
+            "label": "write in a directory",
+            "given": null,
+            "files": [
+                "@blfs/dir/a.txt = a",
+                "@blfs/dir/sub/b.txt = b"
+            ]
+        },
+        {
+            "label": "deleteDirectory",
+            "given": null,
+            "files": []
+        },
+        {
+            "label": "fileFields",
+            "given": {
+                "bloc": [
+                    "image",
+                    "gallery"
+                ],
+                "page": [
+                    "cover"
+                ],
+                "plain": [],
+                "bare": [],
+                "unknown": []
+            },
+            "files": []
+        },
+        {
+            "label": "fileFields, read once",
+            "given": [],
+            "files": []
+        },
+        {
+            "label": "buildEntityPath",
+            "given": {
+                "content": "contents/<content>",
+                "tag": "tags/<tag>",
+                "bloc": "blocs/<bloc>",
+                "slug": "slugs/<slug>",
+                "schema": "elasticschemas/<schema>",
+                "globalXeo": "globalxeos/hosts/1/kinds/Organization",
+                "pivot": "contents_blocs/contents/<content>/blocs/<bloc>"
+            },
+            "files": []
+        },
+        {
+            "label": "processEntityFiles",
+            "given": [
+                "@blfs/contents/<content>/cover.jpg",
+                "@blfs/contents/<content>/cover.jpg"
+            ],
+            "files": [
+                "@blfs/contents/<content>/cover.jpg = cover"
+            ]
+        },
+        {
+            "label": "processEntityFiles, again",
+            "given": [
+                "@blfs/contents/<content>/cover.jpg",
+                "@blfs/contents/<content>/cover.jpg"
+            ],
+            "files": [
+                "@blfs/contents/<content>/cover.jpg = cover"
+            ]
+        },
+        {
+            "label": "processEntityFiles, the file is missing",
+            "given": [
+                "@bltmp/missing.jpg",
+                "@bltmp/missing.jpg"
+            ],
+            "files": [
+                "@blfs/contents/<content>/cover.jpg = cover"
+            ]
+        },
+        {
+            "label": "processEntityFiles, no value",
+            "given": [
+                ""
+            ],
+            "files": [
+                "@blfs/contents/<content>/cover.jpg = cover"
+            ]
+        },
+        {
+            "label": "processEntityFiles, no schema",
+            "given": null,
+            "files": [
+                "@blfs/contents/<content>/cover.jpg = cover"
+            ]
+        },
+        {
+            "label": "extractFileValues, before",
+            "given": {
+                "image": "@bltmp/a.png",
+                "gallery": "@bltmp/g1.jpg , @bltmp/missing.jpg,@blfs/already/there.jpg, ,http://x/y.png"
+            },
+            "files": [
+                "@blfs/already/there.jpg = there",
+                "@blfs/contents/<content>/cover.jpg = cover",
+                "@bltmp/a.png = a",
+                "@bltmp/g1.jpg = g1"
+            ]
+        },
+        {
+            "label": "processBlocFiles",
+            "given": [
+                [
+                    "@blfs/contents/<content>/blocs/<bloc>/a.png",
+                    "@blfs/contents/<content>/blocs/<bloc>/g1.jpg, @bltmp/missing.jpg, @blfs/already/there.jpg, http://x/y.png",
+                    "A bloc"
+                ],
+                [
+                    "@blfs/contents/<content>/blocs/<bloc>/a.png",
+                    "@blfs/contents/<content>/blocs/<bloc>/g1.jpg, @bltmp/missing.jpg, @blfs/already/there.jpg, http://x/y.png"
+                ]
+            ],
+            "files": [
+                "@blfs/already/there.jpg = there",
+                "@blfs/contents/<content>/blocs/<bloc>/a.png = a",
+                "@blfs/contents/<content>/blocs/<bloc>/g1.jpg = g1",
+                "@blfs/contents/<content>/cover.jpg = cover"
+            ]
+        },
+        {
+            "label": "processBlocFiles, again",
+            "given": [
+                "@blfs/contents/<content>/blocs/<bloc>/a.png",
+                "@blfs/contents/<content>/blocs/<bloc>/g1.jpg, @bltmp/missing.jpg, @blfs/already/there.jpg, http://x/y.png"
+            ],
+            "files": [
+                "@blfs/already/there.jpg = there",
+                "@blfs/contents/<content>/blocs/<bloc>/a.png = a",
+                "@blfs/contents/<content>/blocs/<bloc>/g1.jpg = g1",
+                "@blfs/contents/<content>/cover.jpg = cover"
+            ]
+        },
+        {
+            "label": "processBlocFiles, no file field",
+            "given": [],
+            "files": [
+                "@blfs/already/there.jpg = there",
+                "@blfs/contents/<content>/blocs/<bloc>/a.png = a",
+                "@blfs/contents/<content>/blocs/<bloc>/g1.jpg = g1",
+                "@blfs/contents/<content>/cover.jpg = cover"
+            ]
+        },
+        {
+            "label": "extractFileValues",
+            "given": {
+                "image": "@blfs/contents/<content>/blocs/<bloc>/a.png",
+                "gallery": "@blfs/contents/<content>/blocs/<bloc>/g1.jpg, @bltmp/missing.jpg, @blfs/already/there.jpg, http://x/y.png"
+            },
+            "files": [
+                "@blfs/already/there.jpg = there",
+                "@blfs/contents/<content>/blocs/<bloc>/a.png = a",
+                "@blfs/contents/<content>/blocs/<bloc>/g1.jpg = g1",
+                "@blfs/contents/<content>/cover.jpg = cover"
+            ]
+        },
+        {
+            "label": "duplicateBlocFiles",
+            "given": [
+                [
+                    "@blfs/contents/99/blocs/77/a.png",
+                    "@blfs/contents/99/blocs/77/g1.jpg, @bltmp/missing.jpg, @blfs/contents/99/blocs/77/there.jpg, http://x/y.png"
+                ],
+                [
+                    "@blfs/contents/99/blocs/77/a.png",
+                    "@blfs/contents/99/blocs/77/g1.jpg, @bltmp/missing.jpg, @blfs/contents/99/blocs/77/there.jpg, http://x/y.png"
+                ]
+            ],
+            "files": [
+                "@blfs/already/there.jpg = there",
+                "@blfs/contents/<content>/blocs/<bloc>/a.png = a",
+                "@blfs/contents/<content>/blocs/<bloc>/g1.jpg = g1",
+                "@blfs/contents/<content>/cover.jpg = cover",
+                "@blfs/contents/99/blocs/77/a.png = a",
+                "@blfs/contents/99/blocs/77/g1.jpg = g1",
+                "@blfs/contents/99/blocs/77/there.jpg = there"
+            ]
+        },
+        {
+            "label": "duplicateBlocFiles, no file field",
+            "given": null,
+            "files": [
+                "@blfs/already/there.jpg = there",
+                "@blfs/contents/<content>/blocs/<bloc>/a.png = a",
+                "@blfs/contents/<content>/blocs/<bloc>/g1.jpg = g1",
+                "@blfs/contents/<content>/cover.jpg = cover",
+                "@blfs/contents/99/blocs/77/a.png = a",
+                "@blfs/contents/99/blocs/77/g1.jpg = g1",
+                "@blfs/contents/99/blocs/77/there.jpg = there"
+            ]
+        },
+        {
+            "label": "deleteRemovedFiles",
+            "given": null,
+            "files": [
+                "@blfs/already/there.jpg = there",
+                "@blfs/contents/<content>/cover.jpg = cover",
+                "@blfs/contents/99/blocs/77/a.png = a",
+                "@blfs/contents/99/blocs/77/g1.jpg = g1",
+                "@blfs/contents/99/blocs/77/there.jpg = there"
+            ]
+        },
+        {
+            "label": "deleteRemovedFiles, nothing stored",
+            "given": null,
+            "files": [
+                "@blfs/already/there.jpg = there",
+                "@blfs/contents/<content>/cover.jpg = cover",
+                "@blfs/contents/99/blocs/77/a.png = a",
+                "@blfs/contents/99/blocs/77/g1.jpg = g1",
+                "@blfs/contents/99/blocs/77/there.jpg = there"
+            ]
+        },
+        {
+            "label": "a file under the bloc",
+            "given": null,
+            "files": [
+                "@blfs/already/there.jpg = there",
+                "@blfs/contents/<content>/blocs/<bloc>/left.txt = left",
+                "@blfs/contents/<content>/cover.jpg = cover",
+                "@blfs/contents/99/blocs/77/a.png = a",
+                "@blfs/contents/99/blocs/77/g1.jpg = g1",
+                "@blfs/contents/99/blocs/77/there.jpg = there"
+            ]
+        },
+        {
+            "label": "deleteBlocFiles",
+            "given": null,
+            "files": [
+                "@blfs/already/there.jpg = there",
+                "@blfs/contents/<content>/cover.jpg = cover",
+                "@blfs/contents/99/blocs/77/a.png = a",
+                "@blfs/contents/99/blocs/77/g1.jpg = g1",
+                "@blfs/contents/99/blocs/77/there.jpg = there"
+            ]
+        },
+        {
+            "label": "deleteBlocFiles, again",
+            "given": null,
+            "files": [
+                "@blfs/already/there.jpg = there",
+                "@blfs/contents/<content>/cover.jpg = cover",
+                "@blfs/contents/99/blocs/77/a.png = a",
+                "@blfs/contents/99/blocs/77/g1.jpg = g1",
+                "@blfs/contents/99/blocs/77/there.jpg = there"
+            ]
+        },
+        {
+            "label": "processRegularFiles",
+            "given": [
+                "@blfs/tags/3/xeo/5/x.png",
+                "A title, kept",
+                null
+            ],
+            "files": [
+                "@blfs/already/there.jpg = there",
+                "@blfs/contents/<content>/cover.jpg = cover",
+                "@blfs/contents/99/blocs/77/a.png = a",
+                "@blfs/contents/99/blocs/77/g1.jpg = g1",
+                "@blfs/contents/99/blocs/77/there.jpg = there",
+                "@blfs/tags/3/xeo/5/x.png = x"
+            ]
+        },
+        {
+            "label": "processRegularFiles, again",
+            "given": [
+                "@blfs/tags/3/xeo/5/x.png"
+            ],
+            "files": [
+                "@blfs/already/there.jpg = there",
+                "@blfs/contents/<content>/cover.jpg = cover",
+                "@blfs/contents/99/blocs/77/a.png = a",
+                "@blfs/contents/99/blocs/77/g1.jpg = g1",
+                "@blfs/contents/99/blocs/77/there.jpg = there",
+                "@blfs/tags/3/xeo/5/x.png = x"
+            ]
+        }
+    ]
+}

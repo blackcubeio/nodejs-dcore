@@ -6,6 +6,7 @@
 
 import { ConnectionProvider } from '@blackcube/active-record';
 import { Connection, type Param } from '@blackcube/query';
+import { QueryExpressions } from '../../src/helpers/query-expressions';
 import { fixture } from './fixture-helper';
 
 /**
@@ -36,7 +37,11 @@ export const TABLE_PREFIX = 'nodeDcore_';
  * A connection to the test database whose tables carry the prefix of the suite.
  */
 export function dcoreConnection(): Connection {
-    return new Connection({ url: process.env.DB_URL as string, tablePrefix: TABLE_PREFIX });
+    const connection = new Connection({ url: process.env.DB_URL as string, tablePrefix: TABLE_PREFIX });
+
+    QueryExpressions.register(connection);
+
+    return connection;
 }
 
 /**
