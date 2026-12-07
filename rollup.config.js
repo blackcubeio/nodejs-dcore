@@ -18,5 +18,5 @@ export default {
             inlineDynamicImports: true
         }
     ],
-    external: [/^@blackcube\//, /^node:/]
+    external: [/^@blackcube\//, /^@xmldom\//, /^node:/]
 };
