@@ -5,7 +5,7 @@
  */
 
 import type { AbstractActiveRecord, ActiveQuery } from '@blackcube/active-record';
-import { phpInteger } from '@blackcube/php-js-toolkit';
+import { phpInteger } from '@blackcube/php-compat';
 import { InvalidArgumentError, LogicError } from '@blackcube/query';
 import { PageToken } from './page-token';
 

@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { isPlainObject, phpJsonMembers } from '@blackcube/php-js-toolkit';
+import { isPlainObject, phpJsonMembers } from '@blackcube/php-compat';
 import { Expression, type IParams } from '@blackcube/query';
 import { Dcore } from '../dcore';
 import { Content as ContentEntity, Tag as TagEntity } from '../entities/index';

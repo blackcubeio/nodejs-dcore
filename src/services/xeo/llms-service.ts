@@ -5,7 +5,7 @@
  */
 
 import type { IHazeltreeQuery } from '@blackcube/active-record';
-import { PHP_ASCII_SPACE, phpTrim } from '@blackcube/php-js-toolkit';
+import { PHP_ASCII_SPACE, phpTrim } from '@blackcube/php-compat';
 import { LlmMenu } from '../../entities/index';
 import { ParameterHelper } from '../../helpers/parameter-helper';
 import type { IScopedQuery } from '../../interfaces/query.interfaces';

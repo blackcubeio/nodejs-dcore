@@ -4,13 +4,13 @@
  * @link https://www.blackcube.io
  */
 
-import { PHP_ASCII_SPACE, PHP_SPACE, phpHtmlEntityDecode, phpStripTags, phpTrim } from '@blackcube/php-js-toolkit';
+import { PHP_ASCII_SPACE, PHP_SPACE, phpHtmlEntityDecode, phpStripTags, phpTrim } from '@blackcube/php-compat';
 
 /**
  * Text conversions between HTML and markdown, title and heading cleanup (`Blackcube\Dcore\Helpers\ContentHelper`).
  *
  * The patterns are the ones of the PHP, written for JavaScript: the dot of a PHP pattern takes every character but
- * the line feed, its `\s` is the one of `@blackcube/php-js-toolkit`, its `$` also stands before a last line feed.
+ * the line feed, its `\s` is the one of `@blackcube/php-compat`, its `$` also stands before a last line feed.
  */
 export class ContentHelper {
     /**

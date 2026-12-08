@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { isPhpTruthy, phpFloat, phpTrim } from '@blackcube/php-js-toolkit';
+import { isPhpTruthy, phpFloat, phpTrim } from '@blackcube/php-compat';
 import { DOMParser } from '@xmldom/xmldom';
 import type { Element as XmlElement, Node as XmlNode } from '@xmldom/xmldom';
 import { Content, GlobalXeo, Tag } from '../../entities/index';

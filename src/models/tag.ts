@@ -11,7 +11,7 @@ import {
     type IModelSource,
     SetDateTimeOnUpdate,
 } from '@blackcube/active-record';
-import { isPhpNumeric, phpInteger } from '@blackcube/php-js-toolkit';
+import { isPhpNumeric, phpInteger } from '@blackcube/php-compat';
 import { InvalidArgumentError, LogicError } from '@blackcube/query';
 import { ResetQueryCacheOnWrite } from '../decorators/reset-query-cache-on-write';
 import { ModelKind } from '../enums/model-kind.enums';

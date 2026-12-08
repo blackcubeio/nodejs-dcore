@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { isPhpTruthy, phpTrim } from '@blackcube/php-js-toolkit';
+import { isPhpTruthy, phpTrim } from '@blackcube/php-compat';
 import { SortDirection } from '@blackcube/query';
 import { Dcore } from '../dcore';
 import { Content, GlobalXeo, Host, Slug } from '../entities/index';

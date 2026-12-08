@@ -5,7 +5,7 @@
  */
 
 import { ActiveQuery } from '@blackcube/active-record';
-import { phpInteger } from '@blackcube/php-js-toolkit';
+import { phpInteger } from '@blackcube/php-compat';
 import { Dcore } from '../dcore';
 import { Content as ContentEntity, Tag as TagEntity } from '../entities/index';
 import { ModelKind } from '../enums/model-kind.enums';
