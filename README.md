@@ -86,7 +86,8 @@ const page = await Entities.Content.query().andWhere({ slugId: 12 }).one();
 ```
 
 - A Model reads and writes everything. `dateCreate` and `dateUpdate` are set when it is inserted and updated.
-- An Entity extends the Model of the same name; its `query()` is `publishable().cache({ ttl: 3600 })`.
+- An Entity extends the Model of the same name; its `query()` is `publishable().cache({ ttl: 3600 })` — `cache({ ttl: 3600 })`
+  alone for `LlmMenu`.
 - A relation gives records of the kind of the record it is read from: Entities from an Entity, Models from a Model.
   A relation read from an Entity is publishable too.
 
@@ -122,12 +123,13 @@ A query of dcore carries six scopes, each called with an object:
 
 ```typescript
 const news = await Models.Content.query()
+    .atDate({ date: '2026-12-24 00:00:00' })
     .publishable()
     .language({ languageId: 'fr' })
-    .atDate({ date: '2026-12-24 00:00:00' })
     .all();
 ```
 
+A scope is applied when it is called: `atDate` goes before `available` or `publishable`, which read the date it set.
 The SQL of each scope is the SQL of the PHP, condition for condition.
 
 ## Cache
