@@ -1,5 +1,5 @@
 /**
- * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @copyright 2010-2027 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
  * @link https://www.blackcube.io
  */
@@ -9,13 +9,14 @@ import { SortDirection } from '@blackcube/query';
 import { Registry } from '../registry';
 import { WithLink } from '../traits/link.mixin';
 import { WithModelKind } from '../traits/model-kind.mixin';
+import { WithSelectedColumns } from '../traits/selected-columns.mixin';
 
 /**
  * BaseContent — a content of the tree of the site: properties and relations only
  * (`Blackcube\Dcore\Models\BaseContent`). The tree and the elastic properties, which the PHP gives `Content` by
  * `HazeltreeElasticTrait`, come from the class it extends.
  */
-export abstract class BaseContent extends WithLink(WithModelKind(AbstractHazeltreeElasticActiveRecord)) {
+export abstract class BaseContent extends WithLink(WithSelectedColumns(WithModelKind(AbstractHazeltreeElasticActiveRecord))) {
     protected id?: number;
 
     protected name: string | null = null;

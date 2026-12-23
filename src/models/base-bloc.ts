@@ -1,5 +1,5 @@
 /**
- * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @copyright 2010-2027 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
  * @link https://www.blackcube.io
  */
@@ -7,12 +7,13 @@
 import { type AbstractActiveRecord, AbstractElasticActiveRecord, type ActiveQuery } from '@blackcube/active-record';
 import { Registry } from '../registry';
 import { WithModelKind } from '../traits/model-kind.mixin';
+import { WithSelectedColumns } from '../traits/selected-columns.mixin';
 
 /**
  * BaseBloc — a bloc of elastic properties: properties and relations only (`Blackcube\Dcore\Models\BaseBloc`). The
  * elastic properties, which the PHP gives `Bloc` by `ElasticTrait`, come from the class it extends.
  */
-export abstract class BaseBloc extends WithModelKind(AbstractElasticActiveRecord) {
+export abstract class BaseBloc extends WithSelectedColumns(WithModelKind(AbstractElasticActiveRecord)) {
     protected id?: number;
 
     protected active = false;

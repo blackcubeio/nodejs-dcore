@@ -1,5 +1,5 @@
 /**
- * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @copyright 2010-2027 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
  * @link https://www.blackcube.io
  */
@@ -7,13 +7,14 @@
 import { type AbstractActiveRecord, AbstractElasticActiveRecord, type ActiveQuery } from '@blackcube/active-record';
 import { Registry } from '../registry';
 import { WithModelKind } from '../traits/model-kind.mixin';
+import { WithSelectedColumns } from '../traits/selected-columns.mixin';
 
 /**
  * BaseGlobalXeo — the site-wide SEO/GEO configuration of a host: properties and relations only
  * (`Blackcube\Dcore\Models\BaseGlobalXeo`). The elastic properties, which the PHP gives `GlobalXeo` by
  * `ElasticTrait`, come from the class it extends.
  */
-export abstract class BaseGlobalXeo extends WithModelKind(AbstractElasticActiveRecord) {
+export abstract class BaseGlobalXeo extends WithSelectedColumns(WithModelKind(AbstractElasticActiveRecord)) {
     protected hostId?: number;
 
     protected name = '';
