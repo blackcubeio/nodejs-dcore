@@ -4,7 +4,7 @@
 
 | Layer | Content | Example |
 |---|---|---|
-| `models/base-x.ts` — `BaseX` (abstract) | extends `WithModelKind(MagicActiveRecord)`, or `AbstractElasticActiveRecord` / `AbstractHazeltreeActiveRecord` / `AbstractHazeltreeElasticActiveRecord` of `@blackcube/active-record` (+ `WithLink` on Content and Tag); `protected` columns with `getX()` / `setX()` / `isX()`; relations `getXxxQuery()` | `src/models/base-content.ts:18`, `:44-160` |
+| `models/base-x.ts` — `BaseX` (abstract) | extends `WithModelKind(MagicActiveRecord)`, or `AbstractElasticActiveRecord` / `AbstractHazeltreeActiveRecord` / `AbstractHazeltreeElasticActiveRecord` of `@blackcube/active-record` (+ `WithLink` on Content and Tag); `protected` columns with `getX()` / `setX()` / `isX()`; relations `getXxxQuery()` | `src/models/base-content.ts:19`, `:45-163` |
 | `models/x.ts` — `Models.X` | `@DefaultDateTimeOnInsert(null, 'dateCreate')`, `@DefaultDateTimeOnInsert(null, 'dateUpdate')`, `@SetDateTimeOnUpdate(null, 'dateUpdate')`, `@ResetQueryCacheOnWrite()`; `WithScopedQuery` (+ `WithOrderedManagement`, `WithTagManagement`); `static query()`; business methods | `src/models/content.ts:33-47` |
 | `entities/x.ts` — `Entities.X` | `class X extends AsEntity(Models.X)`: kind `ModelKind.ENTITY`, `query()` = the Model's `query().publishable().cache({ ttl: 3600 })` — cached only for `LlmMenu` (`AsEntity(LlmMenuModel, false)`) | `src/entities/entity.mixin.ts:43-55` |
 
@@ -39,7 +39,7 @@ Support: `Slug`, `Host` (`id = 1` is the generic host), `Type`, `Language` (stri
 
 Accessors by column: `getId()`, `getName()` / `setName()`, `getSlugId()` / `setSlugId()`, `getLanguageId()` / `setLanguageId()`, `getTypeId()` / `setTypeId()`, `isActive()` / `setActive()`, `getDateStart()` / `getDateEnd()`, `getDateCreate()`, `getDateUpdate()`; tree and elastic members from `@blackcube/active-record`.
 
-Relations (`src/models/base-content.ts:44-160`): `getSlugQuery()`, `getTypeQuery()`, `getLanguageQuery()`, `getContentBlocsQuery()`, `getBlocsQuery()` (in the order of the pivot), `getContentTagsQuery()`, `getTagsQuery()`, `getContentTranslationGroupQuery()`, `getTranslationsQuery()` (the other members of the group; an empty query without a group), `getContentAuthorsQuery()`, `getAuthorsQuery()` (ordered). Read one by `await content.relation('blocs')`, or query it: `content.getBlocsQuery().andWhere(…)`.
+Relations (`src/models/base-content.ts:45-163`): `getSlugQuery()`, `getTypeQuery()`, `getLanguageQuery()`, `getContentBlocsQuery()`, `getBlocsQuery()` (in the order of the pivot), `getContentTagsQuery()`, `getTagsQuery()`, `getContentTranslationGroupQuery()`, `getTranslationsQuery()` (the other members of the group; an empty query without a group), `getContentAuthorsQuery()`, `getAuthorsQuery()` (ordered). Read one by `await content.relation('blocs')`, or query it: `content.getBlocsQuery().andWhere(…)`.
 
 `Models.Content` (`src/models/content.ts`): `getTreePath()`, `getElasticSchemaId()` / `setElasticSchemaId()`, `getData()` (the elastic values), `await getLink()` (the link of its slug, `links.md`), the methods below. `Models.Tag` has the same surface without tags, on `TagBloc`, `TagAuthor`, `TagTranslationGroup`.
 
