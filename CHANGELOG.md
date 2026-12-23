@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-23
+
 Initial release, the port of `blackcube/dcore` 2.0.0.
 
 - The 25 models of the CMS, each one as a Model and as an Entity, on `@blackcube/active-record`: trees, elastic
