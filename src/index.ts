@@ -1,5 +1,5 @@
 /**
- * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @copyright 2010-2027 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
  * @link https://www.blackcube.io
  */
@@ -63,3 +63,4 @@ export { RobotsService } from './services/xeo/robots-service';
 export { SitemapService } from './services/xeo/sitemap-service';
 export { WithModelKind } from './traits/model-kind.mixin';
 export { type IScopedQueryStatic, WithScopedQuery } from './traits/scoped-query.mixin';
+export { WithSelectedColumns } from './traits/selected-columns.mixin';

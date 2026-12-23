@@ -1,5 +1,5 @@
 /**
- * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @copyright 2010-2027 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
  * @link https://www.blackcube.io
  */
@@ -153,6 +153,16 @@ dbDescribe('SearchHelperCest', () => {
 
         expect(results).toHaveLength(1);
         expect(results[0].getId()).toBe(content.getId());
+    });
+
+    it('gives the relevance on the record, and does not take it for a property', async () => {
+        const content = await createContent('Zebulon Unicorn');
+        const [found] = await contents('Zebulon');
+
+        expect(found.getId()).toBe(content.getId());
+        expect(Number((found as unknown as { relevance: unknown }).relevance)).toBe(1);
+        expect(Object.keys(found.oldValues())).toContain('relevance');
+        expect(Object.keys(found.propertyValues())).not.toContain('relevance');
     });
 
     it('testContentQueryFindsByElasticTextField', async () => {

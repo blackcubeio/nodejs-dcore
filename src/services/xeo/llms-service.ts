@@ -1,5 +1,5 @@
 /**
- * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @copyright 2010-2027 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
  * @link https://www.blackcube.io
  */
@@ -24,6 +24,9 @@ import type { ElasticMdService } from '../elastic-md-service';
  *
  * - Every node whose linked content/tag has an active slug:
  *     - [<node.name>](<slug.md>): <description>
+ *
+ * A node linked to a content/tag that its query does not return (not published) or that has no active slug is left
+ * out, with its descendants. A node linked to nothing is a heading.
  *
  * Full mode appends the inlined markdown of the linked content/tag after the node's lines.
  *
@@ -214,11 +217,19 @@ export class LlmsService {
         return line;
     }
 
-    protected async renderNode(node: LlmMenuModel, scheme: string, hostname: string, full: boolean): Promise<string[]> {
+    /**
+     * @param linkUrl the link of the entity, `null` when the node is linked to nothing
+     */
+    protected async renderNode(
+        node: LlmMenuModel,
+        entity: Content | Tag | null,
+        linkUrl: string | null,
+        scheme: string,
+        hostname: string,
+        full: boolean,
+    ): Promise<string[]> {
         const lines: string[] = [];
 
-        const entity = await this.linkedEntity(node);
-        const linkUrl = entity !== null ? await this.buildSlugUrl(entity, scheme, hostname) : null;
         const level = node.getLevel();
 
         if (level === 2) {
@@ -256,15 +267,26 @@ export class LlmsService {
             .includeSelf()
             .natural();
 
-        for await (const node of treeQuery.each()) {
-            const nodeLines = await this.renderNode(node, scheme, hostname, full);
+        let hiddenPath: string | null = null;
 
-            if (nodeLines.length > 0) {
-                if (lines.length > 0 && (full === true || nodeLines[0].startsWith('#') === true)) {
-                    lines.push('');
-                }
-                for (const line of nodeLines) {
-                    lines.push(line);
+        for await (const node of treeQuery.each()) {
+            const nodePath = node.getPath() ?? '';
+
+            if (hiddenPath === null || nodePath.startsWith(`${hiddenPath}.`) === false) {
+                const entity = await this.linkedEntity(node);
+                const linkUrl = entity !== null ? await this.buildSlugUrl(entity, scheme, hostname) : null;
+                const linked = node.getContentId() !== null || node.getTagId() !== null;
+
+                hiddenPath = linked === true && linkUrl === null ? nodePath : null;
+                if (hiddenPath === null) {
+                    const nodeLines = await this.renderNode(node, entity, linkUrl, scheme, hostname, full);
+
+                    if (nodeLines.length > 0) {
+                        if (lines.length > 0 && (full === true || nodeLines[0].startsWith('#') === true)) {
+                            lines.push('');
+                        }
+                        lines.push(...nodeLines);
+                    }
                 }
             }
         }
