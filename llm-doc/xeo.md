@@ -60,9 +60,10 @@ A bloc whose schema has no `mdMapping` is left out. Then: a stored image `![alt]
 
 ## `LlmsService` (`src/services/xeo/llms-service.ts`)
 
-- Root: the `LlmMenu` of level 1 whose linked content or tag has the language asked, else the first root in natural order (`:93-114`). No root → `null`.
-- Opens with `# <PROJECT / NAME>`, then `> <PROJECT / SUMMARY>` when set; both read by `ParameterHelper.get()` in the language of the element linked to the root (`NAME.FR`), else in their plain form. No `PROJECT` / `NAME` → `null` (`:116-143`).
-- Then the root and its descendants, in natural order (`:217-275`):
+- Root: the `LlmMenu` of level 1 whose linked content or tag has the language asked, else the first root in natural order. No root → `null`.
+- Opens with `# <PROJECT / NAME>`, then `> <PROJECT / SUMMARY>` when set; both read by `ParameterHelper.get()` in the language of the element linked to the root (`NAME.FR`), else in their plain form. No `PROJECT` / `NAME` → `null`.
+- A node linked to a content or a tag that is not published, or without an active slug, is left out with its descendants; a node linked to nothing is kept (`renderTree()`).
+- Then the root and its descendants, in natural order:
   - a node of level 2 → `## <name>`, the name of the node, else the title of the Xeo of the linked element, else its name;
-  - a node whose linked element has an active slug → `- [<name>](<scheme>://<hostname>/<path>.md): <description>`; the description is the one of the node, else the title of the linked element; it is left out when empty or equal to the name (`:196-215`);
-  - `generateFull()` adds, after the lines of the node, the markdown of the linked element with its headings two levels down; a section that falls beyond the sixth level goes with its text (`:176-187`, `:280-298`).
+  - a node whose linked element has an active slug → `- [<name>](<scheme>://<hostname>/<path>.md): <description>`; the description is the one of the node, else the title of the linked element; it is left out when empty or equal to the name;
+  - `generateFull()` adds, after the lines of the node, the markdown of the linked element with its headings two levels down; a section that falls beyond the sixth level goes with its text.

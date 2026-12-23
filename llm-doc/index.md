@@ -7,16 +7,16 @@
 | | |
 |---|---|
 | Package | `@blackcube/dcore` |
-| Entry | the package root only; ES module and CommonJS; 50 runtime exports, of which the namespaces `Models` (25 classes) and `Entities` (25 classes) (`src/index.ts`) |
+| Entry | the package root only; ES module and CommonJS; 51 runtime exports, of which the namespaces `Models` (25 classes) and `Entities` (25 classes) (`src/index.ts`) |
 | Configuration | `Dcore` (`configure`, `scope`, `connection`, `fileProvider`, `cacheFile`, `cache`, `logger`, `previewManager`, `memory`, `isConfigured`, `clear`) |
-| Records | `Models.*`, `Entities.*`, `Registry`, `ModelKind`, mixins `WithScopedQuery`, `WithModelKind`, `AsEntity` |
+| Records | `Models.*`, `Entities.*`, `Registry`, `ModelKind`, mixins `WithScopedQuery`, `WithModelKind`, `WithSelectedColumns`, `AsEntity` |
 | Queries | `ScopableQuery`, `ElasticQuery`, `HazeltreeQuery`, `ElasticHazeltreeQuery`, `Scoped`, `ActiveScope`, `LanguageScope`, `AtDateScope`, `AvailableScope`, `PublishableScope`, `CacheScope`, `QueryExpressions`, `ActiveQueryPaginator`, `PageToken`, `EmptyDataReader`, `PreparedDataReader`, `SearchHelper` |
 | Cache | `DependencyCache`, `QueryCache`, `ReusableDependency`, `ResetQueryCacheOnWrite` |
 | Links | `Link`, `Element`, `HostHelper`, `HandlerDescriptorFactory`, `HandlerDescriptor`, `ISsrRouteProvider` |
 | SEO | `Xeo`, `XeoOg`, `XeoTwitter`, `JsonLdBuilder`, `RobotsService`, `SitemapService`, `MdService`, `ElasticMdService`, `LlmsService`, `JsonLdKind` |
 | Other | `FileService`, `ParameterHelper`, `ContentHelper`, `PreviewManager`, `ElasticSchemaKind` |
 | Errors | none of its own: `InvalidConfigError` (`@blackcube/active-record`), `InvalidArgumentError`, `LogicError` (`@blackcube/query`), `Error` |
-| Requires | `@blackcube/active-record` ^1.0.0-beta01, `@blackcube/query` ^1.0.0-beta01, `@blackcube/fileprovider` ^1.0.0-beta01, `@blackcube/php-compat` ^1.0.0-beta11, `@xmldom/xmldom` ^0.9.12 (`package.json:21-27`) |
+| Requires | `@blackcube/active-record` ^1.0.0, `@blackcube/query` ^1.0.0, `@blackcube/fileprovider` ^1.0.0, `@blackcube/php-compat` ^1.0.0, `@xmldom/xmldom` ^0.9.12 (`package.json`) |
 | PHP counterpart | `blackcube/dcore` |
 | License | BSD-3-Clause |
 
