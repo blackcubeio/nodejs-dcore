@@ -1,0 +1,520 @@
+{
+    "schemas": [
+        [
+            "measured-page",
+            "page",
+            true,
+            "{\"type\":\"object\",\"properties\":{\"title\":{\"type\":\"string\",\"title\":\"Title\"},\"description\":{\"type\":\"string\",\"format\":\"wysiwyg\",\"title\":\"Description\"}}}"
+        ],
+        [
+            "measured-bloc",
+            "bloc",
+            true,
+            "{\"type\":\"object\",\"properties\":{\"blocTitle\":{\"type\":\"string\",\"title\":\"Bloc Title\"},\"blocBody\":{\"type\":\"string\",\"format\":\"textarea\",\"title\":\"Bloc Body\"}}}"
+        ],
+        [
+            "measured-file",
+            "page",
+            true,
+            "{\"type\":\"object\",\"properties\":{\"image\":{\"type\":\"string\",\"format\":\"file\",\"title\":\"Image\",\"fileType\":\"png,jpg\"},\"caption\":{\"type\":\"string\",\"title\":\"Caption\"}}}"
+        ],
+        [
+            "measured-common",
+            "common",
+            true,
+            "{\"type\":\"object\",\"properties\":{\"note\":{\"type\":\"string\",\"title\":\"Note\"},\"count\":{\"type\":\"integer\",\"title\":\"Count\"},\"when\":{\"type\":\"string\",\"format\":\"date\",\"title\":\"When\"}}}"
+        ],
+        [
+            "measured-off",
+            "page",
+            false,
+            "{\"type\":\"object\",\"properties\":{\"hidden\":{\"type\":\"string\",\"title\":\"Hidden\"}}}"
+        ]
+    ],
+    "sql": {
+        "content, Entity": "SELECT `contents`.*, ((CHAR_LENGTH(LOWER(COALESCE(JSON_VALUE(`contents`.`_extras`, '$.title'), ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE(JSON_VALUE(`contents`.`_extras`, '$.title'), '')), LOWER('Lumen'), ''))) / CHAR_LENGTH(:search) + (CHAR_LENGTH(LOWER(COALESCE(JSON_VALUE(`contents`.`_extras`, '$.description'), ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE(JSON_VALUE(`contents`.`_extras`, '$.description'), '')), LOWER(:search), ''))) / CHAR_LENGTH(:search) + (CHAR_LENGTH(LOWER(COALESCE(JSON_VALUE(`contents`.`_extras`, '$.caption'), ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE(JSON_VALUE(`contents`.`_extras`, '$.caption'), '')), LOWER(:search), ''))) / CHAR_LENGTH(:search) + (CHAR_LENGTH(LOWER(COALESCE(JSON_VALUE(`contents`.`_extras`, '$.note'), ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE(JSON_VALUE(`contents`.`_extras`, '$.note'), '')), LOWER(:search), ''))) / CHAR_LENGTH(:search) + (CHAR_LENGTH(LOWER(COALESCE(`contents`.`name`, ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE(`contents`.`name`, '')), LOWER(:search), ''))) / CHAR_LENGTH(:search)) + (SELECT COALESCE(SUM((CHAR_LENGTH(LOWER(COALESCE(JSON_VALUE(b.`_extras`, '$.blocTitle'), ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE(JSON_VALUE(b.`_extras`, '$.blocTitle'), '')), LOWER('Lumen'), ''))) / CHAR_LENGTH(:search) + (CHAR_LENGTH(LOWER(COALESCE(JSON_VALUE(b.`_extras`, '$.blocBody'), ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE(JSON_VALUE(b.`_extras`, '$.blocBody'), '')), LOWER(:search), ''))) / CHAR_LENGTH(:search) + (CHAR_LENGTH(LOWER(COALESCE(JSON_VALUE(b.`_extras`, '$.note'), ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE(JSON_VALUE(b.`_extras`, '$.note'), '')), LOWER(:search), ''))) / CHAR_LENGTH(:search)), 0) FROM `blocs` `b` WHERE `b`.`id` IN (SELECT `cb`.`blocId` FROM `contents_blocs` `cb` WHERE `cb`.`contentId` = `contents`.`id`)) AS `relevance` FROM `contents` WHERE NOT EXISTS (SELECT 1 FROM `contents` `ancestors` WHERE (ancestors.`left` <= `contents`.`left` AND ancestors.`right` >= `contents`.`right`) AND ((ancestors.`active` = 0) OR ((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > NOW())) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < NOW())))) HAVING `relevance` > 0 ORDER BY relevance DESC",
+        "content, Model": "SELECT `contents`.*, ((CHAR_LENGTH(LOWER(COALESCE(JSON_VALUE(`contents`.`_extras`, '$.title'), ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE(JSON_VALUE(`contents`.`_extras`, '$.title'), '')), LOWER('Lumen'), ''))) / CHAR_LENGTH(:search) + (CHAR_LENGTH(LOWER(COALESCE(JSON_VALUE(`contents`.`_extras`, '$.description'), ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE(JSON_VALUE(`contents`.`_extras`, '$.description'), '')), LOWER(:search), ''))) / CHAR_LENGTH(:search) + (CHAR_LENGTH(LOWER(COALESCE(JSON_VALUE(`contents`.`_extras`, '$.caption'), ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE(JSON_VALUE(`contents`.`_extras`, '$.caption'), '')), LOWER(:search), ''))) / CHAR_LENGTH(:search) + (CHAR_LENGTH(LOWER(COALESCE(JSON_VALUE(`contents`.`_extras`, '$.note'), ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE(JSON_VALUE(`contents`.`_extras`, '$.note'), '')), LOWER(:search), ''))) / CHAR_LENGTH(:search) + (CHAR_LENGTH(LOWER(COALESCE(`contents`.`name`, ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE(`contents`.`name`, '')), LOWER(:search), ''))) / CHAR_LENGTH(:search)) + (SELECT COALESCE(SUM((CHAR_LENGTH(LOWER(COALESCE(JSON_VALUE(b.`_extras`, '$.blocTitle'), ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE(JSON_VALUE(b.`_extras`, '$.blocTitle'), '')), LOWER('Lumen'), ''))) / CHAR_LENGTH(:search) + (CHAR_LENGTH(LOWER(COALESCE(JSON_VALUE(b.`_extras`, '$.blocBody'), ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE(JSON_VALUE(b.`_extras`, '$.blocBody'), '')), LOWER(:search), ''))) / CHAR_LENGTH(:search) + (CHAR_LENGTH(LOWER(COALESCE(JSON_VALUE(b.`_extras`, '$.note'), ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE(JSON_VALUE(b.`_extras`, '$.note'), '')), LOWER(:search), ''))) / CHAR_LENGTH(:search)), 0) FROM `blocs` `b` WHERE `b`.`id` IN (SELECT `cb`.`blocId` FROM `contents_blocs` `cb` WHERE `cb`.`contentId` = `contents`.`id`)) AS `relevance` FROM `contents` HAVING `relevance` > 0 ORDER BY relevance DESC",
+        "tag, Entity": "SELECT `tags`.*, ((CHAR_LENGTH(LOWER(COALESCE(JSON_VALUE(`tags`.`_extras`, '$.title'), ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE(JSON_VALUE(`tags`.`_extras`, '$.title'), '')), LOWER('Lumen'), ''))) / CHAR_LENGTH(:search) + (CHAR_LENGTH(LOWER(COALESCE(JSON_VALUE(`tags`.`_extras`, '$.description'), ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE(JSON_VALUE(`tags`.`_extras`, '$.description'), '')), LOWER(:search), ''))) / CHAR_LENGTH(:search) + (CHAR_LENGTH(LOWER(COALESCE(JSON_VALUE(`tags`.`_extras`, '$.caption'), ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE(JSON_VALUE(`tags`.`_extras`, '$.caption'), '')), LOWER(:search), ''))) / CHAR_LENGTH(:search) + (CHAR_LENGTH(LOWER(COALESCE(JSON_VALUE(`tags`.`_extras`, '$.note'), ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE(JSON_VALUE(`tags`.`_extras`, '$.note'), '')), LOWER(:search), ''))) / CHAR_LENGTH(:search) + (CHAR_LENGTH(LOWER(COALESCE(`tags`.`name`, ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE(`tags`.`name`, '')), LOWER(:search), ''))) / CHAR_LENGTH(:search)) + (SELECT COALESCE(SUM((CHAR_LENGTH(LOWER(COALESCE(JSON_VALUE(b.`_extras`, '$.blocTitle'), ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE(JSON_VALUE(b.`_extras`, '$.blocTitle'), '')), LOWER('Lumen'), ''))) / CHAR_LENGTH(:search) + (CHAR_LENGTH(LOWER(COALESCE(JSON_VALUE(b.`_extras`, '$.blocBody'), ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE(JSON_VALUE(b.`_extras`, '$.blocBody'), '')), LOWER(:search), ''))) / CHAR_LENGTH(:search) + (CHAR_LENGTH(LOWER(COALESCE(JSON_VALUE(b.`_extras`, '$.note'), ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE(JSON_VALUE(b.`_extras`, '$.note'), '')), LOWER(:search), ''))) / CHAR_LENGTH(:search)), 0) FROM `blocs` `b` WHERE `b`.`id` IN (SELECT `tb`.`blocId` FROM `tags_blocs` `tb` WHERE `tb`.`tagId` = `tags`.`id`)) AS `relevance` FROM `tags` WHERE NOT EXISTS (SELECT 1 FROM `tags` `ancestors` WHERE (ancestors.`left` <= `tags`.`left` AND ancestors.`right` >= `tags`.`right`) AND (ancestors.`active` = 0)) HAVING `relevance` > 0 ORDER BY relevance DESC",
+        "tag, Model": "SELECT `tags`.*, ((CHAR_LENGTH(LOWER(COALESCE(JSON_VALUE(`tags`.`_extras`, '$.title'), ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE(JSON_VALUE(`tags`.`_extras`, '$.title'), '')), LOWER('Lumen'), ''))) / CHAR_LENGTH(:search) + (CHAR_LENGTH(LOWER(COALESCE(JSON_VALUE(`tags`.`_extras`, '$.description'), ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE(JSON_VALUE(`tags`.`_extras`, '$.description'), '')), LOWER(:search), ''))) / CHAR_LENGTH(:search) + (CHAR_LENGTH(LOWER(COALESCE(JSON_VALUE(`tags`.`_extras`, '$.caption'), ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE(JSON_VALUE(`tags`.`_extras`, '$.caption'), '')), LOWER(:search), ''))) / CHAR_LENGTH(:search) + (CHAR_LENGTH(LOWER(COALESCE(JSON_VALUE(`tags`.`_extras`, '$.note'), ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE(JSON_VALUE(`tags`.`_extras`, '$.note'), '')), LOWER(:search), ''))) / CHAR_LENGTH(:search) + (CHAR_LENGTH(LOWER(COALESCE(`tags`.`name`, ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE(`tags`.`name`, '')), LOWER(:search), ''))) / CHAR_LENGTH(:search)) + (SELECT COALESCE(SUM((CHAR_LENGTH(LOWER(COALESCE(JSON_VALUE(b.`_extras`, '$.blocTitle'), ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE(JSON_VALUE(b.`_extras`, '$.blocTitle'), '')), LOWER('Lumen'), ''))) / CHAR_LENGTH(:search) + (CHAR_LENGTH(LOWER(COALESCE(JSON_VALUE(b.`_extras`, '$.blocBody'), ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE(JSON_VALUE(b.`_extras`, '$.blocBody'), '')), LOWER(:search), ''))) / CHAR_LENGTH(:search) + (CHAR_LENGTH(LOWER(COALESCE(JSON_VALUE(b.`_extras`, '$.note'), ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE(JSON_VALUE(b.`_extras`, '$.note'), '')), LOWER(:search), ''))) / CHAR_LENGTH(:search)), 0) FROM `blocs` `b` WHERE `b`.`id` IN (SELECT `tb`.`blocId` FROM `tags_blocs` `tb` WHERE `tb`.`tagId` = `tags`.`id`)) AS `relevance` FROM `tags` HAVING `relevance` > 0 ORDER BY relevance DESC"
+    },
+    "searches": [
+        {
+            "search": "Lumen",
+            "content, Entity": [
+                [
+                    "Plain bloc holder",
+                    "5.0000"
+                ],
+                [
+                    "Plain title holder",
+                    "4.0000"
+                ],
+                [
+                    "Lumen and lumen again",
+                    "2.0000"
+                ],
+                [
+                    "Lumen once",
+                    "1.0000"
+                ],
+                [
+                    "Plain common holder",
+                    "1.0000"
+                ]
+            ],
+            "content, Model": [
+                [
+                    "Plain bloc holder",
+                    "5.0000"
+                ],
+                [
+                    "Plain title holder",
+                    "4.0000"
+                ],
+                [
+                    "Lumen and lumen again",
+                    "2.0000"
+                ],
+                [
+                    "Lumen once",
+                    "1.0000"
+                ],
+                [
+                    "Plain common holder",
+                    "1.0000"
+                ],
+                [
+                    "Lumen hidden",
+                    "1.0000"
+                ]
+            ],
+            "tag, Entity": [
+                [
+                    "Plain bloc holder",
+                    "5.0000"
+                ],
+                [
+                    "Plain title holder",
+                    "4.0000"
+                ],
+                [
+                    "Lumen and lumen again",
+                    "2.0000"
+                ],
+                [
+                    "Lumen once",
+                    "1.0000"
+                ],
+                [
+                    "Plain common holder",
+                    "1.0000"
+                ]
+            ],
+            "tag, Model": [
+                [
+                    "Plain bloc holder",
+                    "5.0000"
+                ],
+                [
+                    "Plain title holder",
+                    "4.0000"
+                ],
+                [
+                    "Lumen and lumen again",
+                    "2.0000"
+                ],
+                [
+                    "Lumen once",
+                    "1.0000"
+                ],
+                [
+                    "Plain common holder",
+                    "1.0000"
+                ],
+                [
+                    "Lumen hidden",
+                    "1.0000"
+                ]
+            ],
+            "contents": [
+                "Plain bloc holder",
+                "Plain title holder",
+                "Lumen and lumen again",
+                "Lumen once",
+                "Plain common holder"
+            ],
+            "tags": [
+                "Plain bloc holder",
+                "Plain title holder",
+                "Lumen and lumen again",
+                "Lumen once",
+                "Plain common holder"
+            ]
+        },
+        {
+            "search": "lumen",
+            "content, Entity": [
+                [
+                    "Plain bloc holder",
+                    "5.0000"
+                ],
+                [
+                    "Plain title holder",
+                    "4.0000"
+                ],
+                [
+                    "Lumen and lumen again",
+                    "2.0000"
+                ],
+                [
+                    "Lumen once",
+                    "1.0000"
+                ],
+                [
+                    "Plain common holder",
+                    "1.0000"
+                ]
+            ],
+            "content, Model": [
+                [
+                    "Plain bloc holder",
+                    "5.0000"
+                ],
+                [
+                    "Plain title holder",
+                    "4.0000"
+                ],
+                [
+                    "Lumen and lumen again",
+                    "2.0000"
+                ],
+                [
+                    "Lumen once",
+                    "1.0000"
+                ],
+                [
+                    "Plain common holder",
+                    "1.0000"
+                ],
+                [
+                    "Lumen hidden",
+                    "1.0000"
+                ]
+            ],
+            "tag, Entity": [
+                [
+                    "Plain bloc holder",
+                    "5.0000"
+                ],
+                [
+                    "Plain title holder",
+                    "4.0000"
+                ],
+                [
+                    "Lumen and lumen again",
+                    "2.0000"
+                ],
+                [
+                    "Lumen once",
+                    "1.0000"
+                ],
+                [
+                    "Plain common holder",
+                    "1.0000"
+                ]
+            ],
+            "tag, Model": [
+                [
+                    "Plain bloc holder",
+                    "5.0000"
+                ],
+                [
+                    "Plain title holder",
+                    "4.0000"
+                ],
+                [
+                    "Lumen and lumen again",
+                    "2.0000"
+                ],
+                [
+                    "Lumen once",
+                    "1.0000"
+                ],
+                [
+                    "Plain common holder",
+                    "1.0000"
+                ],
+                [
+                    "Lumen hidden",
+                    "1.0000"
+                ]
+            ],
+            "contents": [
+                "Plain bloc holder",
+                "Plain title holder",
+                "Lumen and lumen again",
+                "Lumen once",
+                "Plain common holder"
+            ],
+            "tags": [
+                "Plain bloc holder",
+                "Plain title holder",
+                "Lumen and lumen again",
+                "Lumen once",
+                "Plain common holder"
+            ]
+        },
+        {
+            "search": "LUMEN and",
+            "content, Entity": [
+                [
+                    "Lumen and lumen again",
+                    "1.0000"
+                ],
+                [
+                    "Plain title holder",
+                    "1.0000"
+                ]
+            ],
+            "content, Model": [
+                [
+                    "Lumen and lumen again",
+                    "1.0000"
+                ],
+                [
+                    "Plain title holder",
+                    "1.0000"
+                ]
+            ],
+            "tag, Entity": [
+                [
+                    "Lumen and lumen again",
+                    "1.0000"
+                ],
+                [
+                    "Plain title holder",
+                    "1.0000"
+                ]
+            ],
+            "tag, Model": [
+                [
+                    "Lumen and lumen again",
+                    "1.0000"
+                ],
+                [
+                    "Plain title holder",
+                    "1.0000"
+                ]
+            ],
+            "contents": [
+                "Lumen and lumen again",
+                "Plain title holder"
+            ],
+            "tags": [
+                "Lumen and lumen again",
+                "Plain title holder"
+            ]
+        },
+        {
+            "search": "lumen.jpg",
+            "content, Entity": [],
+            "content, Model": [],
+            "tag, Entity": [],
+            "tag, Model": [],
+            "contents": [],
+            "tags": []
+        },
+        {
+            "search": "common",
+            "content, Entity": [
+                [
+                    "Plain common holder",
+                    "2.0000"
+                ]
+            ],
+            "content, Model": [
+                [
+                    "Plain common holder",
+                    "2.0000"
+                ]
+            ],
+            "tag, Entity": [
+                [
+                    "Plain common holder",
+                    "2.0000"
+                ]
+            ],
+            "tag, Model": [
+                [
+                    "Plain common holder",
+                    "2.0000"
+                ]
+            ],
+            "contents": [
+                "Plain common holder"
+            ],
+            "tags": [
+                "Plain common holder"
+            ]
+        },
+        {
+            "search": "%",
+            "content, Entity": [
+                [
+                    "100% of_it's \\here",
+                    "1.0000"
+                ]
+            ],
+            "content, Model": [
+                [
+                    "100% of_it's \\here",
+                    "1.0000"
+                ]
+            ],
+            "tag, Entity": [
+                [
+                    "100% of_it's \\here",
+                    "1.0000"
+                ]
+            ],
+            "tag, Model": [
+                [
+                    "100% of_it's \\here",
+                    "1.0000"
+                ]
+            ],
+            "contents": [
+                "100% of_it's \\here"
+            ],
+            "tags": [
+                "100% of_it's \\here"
+            ]
+        },
+        {
+            "search": "_",
+            "content, Entity": [
+                [
+                    "100% of_it's \\here",
+                    "1.0000"
+                ]
+            ],
+            "content, Model": [
+                [
+                    "100% of_it's \\here",
+                    "1.0000"
+                ]
+            ],
+            "tag, Entity": [
+                [
+                    "100% of_it's \\here",
+                    "1.0000"
+                ]
+            ],
+            "tag, Model": [
+                [
+                    "100% of_it's \\here",
+                    "1.0000"
+                ]
+            ],
+            "contents": [
+                "100% of_it's \\here"
+            ],
+            "tags": [
+                "100% of_it's \\here"
+            ]
+        },
+        {
+            "search": "it's",
+            "content, Entity": [
+                [
+                    "100% of_it's \\here",
+                    "1.0000"
+                ]
+            ],
+            "content, Model": [
+                [
+                    "100% of_it's \\here",
+                    "1.0000"
+                ]
+            ],
+            "tag, Entity": [
+                [
+                    "100% of_it's \\here",
+                    "1.0000"
+                ]
+            ],
+            "tag, Model": [
+                [
+                    "100% of_it's \\here",
+                    "1.0000"
+                ]
+            ],
+            "contents": [
+                "100% of_it's \\here"
+            ],
+            "tags": [
+                "100% of_it's \\here"
+            ]
+        },
+        {
+            "search": "\\here",
+            "content, Entity": [
+                [
+                    "100% of_it's \\here",
+                    "1.0000"
+                ]
+            ],
+            "content, Model": [
+                [
+                    "100% of_it's \\here",
+                    "1.0000"
+                ]
+            ],
+            "tag, Entity": [
+                [
+                    "100% of_it's \\here",
+                    "1.0000"
+                ]
+            ],
+            "tag, Model": [
+                [
+                    "100% of_it's \\here",
+                    "1.0000"
+                ]
+            ],
+            "contents": [
+                "100% of_it's \\here"
+            ],
+            "tags": [
+                "100% of_it's \\here"
+            ]
+        },
+        {
+            "search": "nowhere",
+            "content, Entity": [],
+            "content, Model": [],
+            "tag, Entity": [],
+            "tag, Model": [],
+            "contents": [],
+            "tags": []
+        },
+        {
+            "search": "3",
+            "content, Entity": [],
+            "content, Model": [],
+            "tag, Entity": [],
+            "tag, Model": [],
+            "contents": [],
+            "tags": []
+        },
+        {
+            "search": "2026",
+            "content, Entity": [],
+            "content, Model": [],
+            "tag, Entity": [],
+            "tag, Model": [],
+            "contents": [],
+            "tags": []
+        }
+    ]
+}

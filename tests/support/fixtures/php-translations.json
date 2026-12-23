@@ -1,0 +1,1596 @@
+{
+    "contents": {
+        "initial": {
+            "stored": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+            ],
+            "held": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+            ],
+            "translations": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+            ],
+            "groups": []
+        },
+        "gestures": [
+            {
+                "method": "unlinkTranslation",
+                "on": 0,
+                "target": {
+                    "kind": "none"
+                },
+                "error": {
+                    "class": "InvalidArgumentException",
+                    "message": "Content is not in a ContentTranslationGroup"
+                },
+                "state": {
+                    "stored": [
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "held": [
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "translations": [
+                        [],
+                        [],
+                        [],
+                        [],
+                        [],
+                        []
+                    ],
+                    "groups": []
+                }
+            },
+            {
+                "method": "linkTranslation",
+                "on": 2,
+                "target": {
+                    "kind": "missingId"
+                },
+                "error": {
+                    "class": "InvalidArgumentException",
+                    "message": "Target Content not found"
+                },
+                "state": {
+                    "stored": [
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "held": [
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "translations": [
+                        [],
+                        [],
+                        [],
+                        [],
+                        [],
+                        []
+                    ],
+                    "groups": []
+                }
+            },
+            {
+                "method": "linkTranslation",
+                "on": 0,
+                "target": {
+                    "kind": "model",
+                    "value": 1
+                },
+                "error": {
+                    "class": "LogicException",
+                    "message": "Cannot link translations with the same language"
+                },
+                "state": {
+                    "stored": [
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "held": [
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "translations": [
+                        [],
+                        [],
+                        [],
+                        [],
+                        [],
+                        []
+                    ],
+                    "groups": []
+                }
+            },
+            {
+                "method": "linkTranslation",
+                "on": 2,
+                "target": {
+                    "kind": "model",
+                    "value": 3
+                },
+                "error": null,
+                "state": {
+                    "stored": [
+                        null,
+                        null,
+                        0,
+                        0,
+                        null,
+                        null
+                    ],
+                    "held": [
+                        null,
+                        null,
+                        0,
+                        0,
+                        null,
+                        null
+                    ],
+                    "translations": [
+                        [],
+                        [],
+                        [
+                            "es"
+                        ],
+                        [
+                            "en"
+                        ],
+                        [],
+                        []
+                    ],
+                    "groups": [
+                        0
+                    ]
+                }
+            },
+            {
+                "method": "linkTranslation",
+                "on": 0,
+                "target": {
+                    "kind": "model",
+                    "value": 2
+                },
+                "error": null,
+                "state": {
+                    "stored": [
+                        0,
+                        null,
+                        0,
+                        0,
+                        null,
+                        null
+                    ],
+                    "held": [
+                        0,
+                        null,
+                        0,
+                        0,
+                        null,
+                        null
+                    ],
+                    "translations": [
+                        [
+                            "en",
+                            "es"
+                        ],
+                        [],
+                        [
+                            "es",
+                            "fr"
+                        ],
+                        [
+                            "en",
+                            "fr"
+                        ],
+                        [],
+                        []
+                    ],
+                    "groups": [
+                        0
+                    ]
+                }
+            },
+            {
+                "method": "linkTranslation",
+                "on": 1,
+                "target": {
+                    "kind": "model",
+                    "value": 2
+                },
+                "error": {
+                    "class": "LogicException",
+                    "message": "Language already exists in ContentTranslationGroup"
+                },
+                "state": {
+                    "stored": [
+                        0,
+                        null,
+                        0,
+                        0,
+                        null,
+                        null
+                    ],
+                    "held": [
+                        0,
+                        null,
+                        0,
+                        0,
+                        null,
+                        null
+                    ],
+                    "translations": [
+                        [
+                            "en",
+                            "es"
+                        ],
+                        [],
+                        [
+                            "es",
+                            "fr"
+                        ],
+                        [
+                            "en",
+                            "fr"
+                        ],
+                        [],
+                        []
+                    ],
+                    "groups": [
+                        0
+                    ]
+                }
+            },
+            {
+                "method": "linkTranslation",
+                "on": 2,
+                "target": {
+                    "kind": "model",
+                    "value": 1
+                },
+                "error": {
+                    "class": "LogicException",
+                    "message": "Language already exists in ContentTranslationGroup"
+                },
+                "state": {
+                    "stored": [
+                        0,
+                        null,
+                        0,
+                        0,
+                        null,
+                        null
+                    ],
+                    "held": [
+                        0,
+                        null,
+                        0,
+                        0,
+                        null,
+                        null
+                    ],
+                    "translations": [
+                        [
+                            "en",
+                            "es"
+                        ],
+                        [],
+                        [
+                            "es",
+                            "fr"
+                        ],
+                        [
+                            "en",
+                            "fr"
+                        ],
+                        [],
+                        []
+                    ],
+                    "groups": [
+                        0
+                    ]
+                }
+            },
+            {
+                "method": "linkTranslation",
+                "on": 4,
+                "target": {
+                    "kind": "idString",
+                    "value": 5
+                },
+                "error": null,
+                "state": {
+                    "stored": [
+                        0,
+                        null,
+                        0,
+                        0,
+                        1,
+                        1
+                    ],
+                    "held": [
+                        0,
+                        null,
+                        0,
+                        0,
+                        1,
+                        null
+                    ],
+                    "translations": [
+                        [
+                            "en",
+                            "es"
+                        ],
+                        [],
+                        [
+                            "es",
+                            "fr"
+                        ],
+                        [
+                            "en",
+                            "fr"
+                        ],
+                        [
+                            "it"
+                        ],
+                        [
+                            "de"
+                        ]
+                    ],
+                    "groups": [
+                        0,
+                        1
+                    ]
+                }
+            },
+            {
+                "method": "linkTranslation",
+                "on": 4,
+                "target": {
+                    "kind": "model",
+                    "value": 3
+                },
+                "error": {
+                    "class": "LogicException",
+                    "message": "Cannot link: both Contents already belong to a ContentTranslationGroup"
+                },
+                "state": {
+                    "stored": [
+                        0,
+                        null,
+                        0,
+                        0,
+                        1,
+                        1
+                    ],
+                    "held": [
+                        0,
+                        null,
+                        0,
+                        0,
+                        1,
+                        null
+                    ],
+                    "translations": [
+                        [
+                            "en",
+                            "es"
+                        ],
+                        [],
+                        [
+                            "es",
+                            "fr"
+                        ],
+                        [
+                            "en",
+                            "fr"
+                        ],
+                        [
+                            "it"
+                        ],
+                        [
+                            "de"
+                        ]
+                    ],
+                    "groups": [
+                        0,
+                        1
+                    ]
+                }
+            },
+            {
+                "method": "unlinkTranslation",
+                "on": 0,
+                "target": {
+                    "kind": "id",
+                    "value": 3
+                },
+                "error": null,
+                "state": {
+                    "stored": [
+                        0,
+                        null,
+                        0,
+                        null,
+                        1,
+                        1
+                    ],
+                    "held": [
+                        0,
+                        null,
+                        0,
+                        0,
+                        1,
+                        null
+                    ],
+                    "translations": [
+                        [
+                            "en"
+                        ],
+                        [],
+                        [
+                            "fr"
+                        ],
+                        [],
+                        [
+                            "it"
+                        ],
+                        [
+                            "de"
+                        ]
+                    ],
+                    "groups": [
+                        0,
+                        1
+                    ]
+                }
+            },
+            {
+                "method": "unlinkTranslation",
+                "on": 0,
+                "target": {
+                    "kind": "id",
+                    "value": 3
+                },
+                "error": {
+                    "class": "InvalidArgumentException",
+                    "message": "Target Content is not in the same ContentTranslationGroup"
+                },
+                "state": {
+                    "stored": [
+                        0,
+                        null,
+                        0,
+                        null,
+                        1,
+                        1
+                    ],
+                    "held": [
+                        0,
+                        null,
+                        0,
+                        0,
+                        1,
+                        null
+                    ],
+                    "translations": [
+                        [
+                            "en"
+                        ],
+                        [],
+                        [
+                            "fr"
+                        ],
+                        [],
+                        [
+                            "it"
+                        ],
+                        [
+                            "de"
+                        ]
+                    ],
+                    "groups": [
+                        0,
+                        1
+                    ]
+                }
+            },
+            {
+                "method": "unlinkTranslation",
+                "on": 0,
+                "target": {
+                    "kind": "missingId"
+                },
+                "error": {
+                    "class": "InvalidArgumentException",
+                    "message": "Target Content not found"
+                },
+                "state": {
+                    "stored": [
+                        0,
+                        null,
+                        0,
+                        null,
+                        1,
+                        1
+                    ],
+                    "held": [
+                        0,
+                        null,
+                        0,
+                        0,
+                        1,
+                        null
+                    ],
+                    "translations": [
+                        [
+                            "en"
+                        ],
+                        [],
+                        [
+                            "fr"
+                        ],
+                        [],
+                        [
+                            "it"
+                        ],
+                        [
+                            "de"
+                        ]
+                    ],
+                    "groups": [
+                        0,
+                        1
+                    ]
+                }
+            },
+            {
+                "method": "unlinkTranslation",
+                "on": 0,
+                "target": {
+                    "kind": "language",
+                    "value": "pt"
+                },
+                "error": {
+                    "class": "InvalidArgumentException",
+                    "message": "Target Content not found"
+                },
+                "state": {
+                    "stored": [
+                        0,
+                        null,
+                        0,
+                        null,
+                        1,
+                        1
+                    ],
+                    "held": [
+                        0,
+                        null,
+                        0,
+                        0,
+                        1,
+                        null
+                    ],
+                    "translations": [
+                        [
+                            "en"
+                        ],
+                        [],
+                        [
+                            "fr"
+                        ],
+                        [],
+                        [
+                            "it"
+                        ],
+                        [
+                            "de"
+                        ]
+                    ],
+                    "groups": [
+                        0,
+                        1
+                    ]
+                }
+            },
+            {
+                "method": "unlinkTranslation",
+                "on": 0,
+                "target": {
+                    "kind": "model",
+                    "value": 4
+                },
+                "error": {
+                    "class": "InvalidArgumentException",
+                    "message": "Target Content is not in the same ContentTranslationGroup"
+                },
+                "state": {
+                    "stored": [
+                        0,
+                        null,
+                        0,
+                        null,
+                        1,
+                        1
+                    ],
+                    "held": [
+                        0,
+                        null,
+                        0,
+                        0,
+                        1,
+                        null
+                    ],
+                    "translations": [
+                        [
+                            "en"
+                        ],
+                        [],
+                        [
+                            "fr"
+                        ],
+                        [],
+                        [
+                            "it"
+                        ],
+                        [
+                            "de"
+                        ]
+                    ],
+                    "groups": [
+                        0,
+                        1
+                    ]
+                }
+            },
+            {
+                "method": "linkTranslation",
+                "on": 3,
+                "target": {
+                    "kind": "id",
+                    "value": 0
+                },
+                "error": {
+                    "class": "LogicException",
+                    "message": "Cannot link: both Contents already belong to a ContentTranslationGroup"
+                },
+                "state": {
+                    "stored": [
+                        0,
+                        null,
+                        0,
+                        null,
+                        1,
+                        1
+                    ],
+                    "held": [
+                        0,
+                        null,
+                        0,
+                        0,
+                        1,
+                        null
+                    ],
+                    "translations": [
+                        [
+                            "en"
+                        ],
+                        [],
+                        [
+                            "fr"
+                        ],
+                        [],
+                        [
+                            "it"
+                        ],
+                        [
+                            "de"
+                        ]
+                    ],
+                    "groups": [
+                        0,
+                        1
+                    ]
+                }
+            },
+            {
+                "method": "unlinkTranslation",
+                "on": 2,
+                "target": {
+                    "kind": "languageObject",
+                    "value": "es"
+                },
+                "error": {
+                    "class": "InvalidArgumentException",
+                    "message": "Target Content not found"
+                },
+                "state": {
+                    "stored": [
+                        0,
+                        null,
+                        0,
+                        null,
+                        1,
+                        1
+                    ],
+                    "held": [
+                        0,
+                        null,
+                        0,
+                        0,
+                        1,
+                        null
+                    ],
+                    "translations": [
+                        [
+                            "en"
+                        ],
+                        [],
+                        [
+                            "fr"
+                        ],
+                        [],
+                        [
+                            "it"
+                        ],
+                        [
+                            "de"
+                        ]
+                    ],
+                    "groups": [
+                        0,
+                        1
+                    ]
+                }
+            },
+            {
+                "method": "unlinkTranslation",
+                "on": 2,
+                "target": {
+                    "kind": "none"
+                },
+                "error": null,
+                "state": {
+                    "stored": [
+                        null,
+                        null,
+                        null,
+                        null,
+                        1,
+                        1
+                    ],
+                    "held": [
+                        0,
+                        null,
+                        null,
+                        0,
+                        1,
+                        null
+                    ],
+                    "translations": [
+                        [],
+                        [],
+                        [],
+                        [],
+                        [
+                            "it"
+                        ],
+                        [
+                            "de"
+                        ]
+                    ],
+                    "groups": [
+                        1
+                    ]
+                }
+            },
+            {
+                "method": "unlinkTranslation",
+                "on": 4,
+                "target": {
+                    "kind": "language",
+                    "value": "it"
+                },
+                "error": null,
+                "state": {
+                    "stored": [
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "held": [
+                        0,
+                        null,
+                        null,
+                        0,
+                        null,
+                        null
+                    ],
+                    "translations": [
+                        [],
+                        [],
+                        [],
+                        [],
+                        [],
+                        []
+                    ],
+                    "groups": []
+                }
+            },
+            {
+                "method": "linkTranslation",
+                "on": 0,
+                "target": {
+                    "kind": "model",
+                    "value": 2
+                },
+                "error": {
+                    "class": "Yiisoft\\Db\\Exception\\IntegrityException",
+                    "message": null
+                },
+                "state": {
+                    "stored": [
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "held": [
+                        0,
+                        null,
+                        0,
+                        0,
+                        null,
+                        null
+                    ],
+                    "translations": [
+                        [],
+                        [],
+                        [],
+                        [],
+                        [],
+                        []
+                    ],
+                    "groups": []
+                }
+            },
+            {
+                "method": "unlinkTranslation",
+                "on": 0,
+                "target": {
+                    "kind": "model",
+                    "value": 2
+                },
+                "error": null,
+                "state": {
+                    "stored": [
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "held": [
+                        null,
+                        null,
+                        null,
+                        0,
+                        null,
+                        null
+                    ],
+                    "translations": [
+                        [],
+                        [],
+                        [],
+                        [],
+                        [],
+                        []
+                    ],
+                    "groups": []
+                }
+            }
+        ]
+    },
+    "tags": {
+        "initial": {
+            "stored": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+            ],
+            "held": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+            ],
+            "translations": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+            ],
+            "groups": []
+        },
+        "gestures": [
+            {
+                "method": "unlinkTranslation",
+                "on": 0,
+                "target": {
+                    "kind": "none"
+                },
+                "error": {
+                    "class": "InvalidArgumentException",
+                    "message": "Tag is not in a TagTranslationGroup"
+                },
+                "state": {
+                    "stored": [
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "held": [
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "translations": [
+                        [],
+                        [],
+                        [],
+                        [],
+                        [],
+                        []
+                    ],
+                    "groups": []
+                }
+            },
+            {
+                "method": "linkTranslation",
+                "on": 2,
+                "target": {
+                    "kind": "missingId"
+                },
+                "error": {
+                    "class": "InvalidArgumentException",
+                    "message": "Target Tag not found"
+                },
+                "state": {
+                    "stored": [
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "held": [
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "translations": [
+                        [],
+                        [],
+                        [],
+                        [],
+                        [],
+                        []
+                    ],
+                    "groups": []
+                }
+            },
+            {
+                "method": "linkTranslation",
+                "on": 0,
+                "target": {
+                    "kind": "model",
+                    "value": 4
+                },
+                "error": {
+                    "class": "LogicException",
+                    "message": "Cannot link translations with different tree levels"
+                },
+                "state": {
+                    "stored": [
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "held": [
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "translations": [
+                        [],
+                        [],
+                        [],
+                        [],
+                        [],
+                        []
+                    ],
+                    "groups": []
+                }
+            },
+            {
+                "method": "linkTranslation",
+                "on": 0,
+                "target": {
+                    "kind": "model",
+                    "value": 1
+                },
+                "error": {
+                    "class": "LogicException",
+                    "message": "Cannot link translations with the same language"
+                },
+                "state": {
+                    "stored": [
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "held": [
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "translations": [
+                        [],
+                        [],
+                        [],
+                        [],
+                        [],
+                        []
+                    ],
+                    "groups": []
+                }
+            },
+            {
+                "method": "linkTranslation",
+                "on": 2,
+                "target": {
+                    "kind": "model",
+                    "value": 3
+                },
+                "error": null,
+                "state": {
+                    "stored": [
+                        null,
+                        null,
+                        0,
+                        0,
+                        null,
+                        null
+                    ],
+                    "held": [
+                        null,
+                        null,
+                        0,
+                        0,
+                        null,
+                        null
+                    ],
+                    "translations": [
+                        [],
+                        [],
+                        [
+                            "es"
+                        ],
+                        [
+                            "en"
+                        ],
+                        [],
+                        []
+                    ],
+                    "groups": [
+                        0
+                    ]
+                }
+            },
+            {
+                "method": "linkTranslation",
+                "on": 0,
+                "target": {
+                    "kind": "id",
+                    "value": 2
+                },
+                "error": null,
+                "state": {
+                    "stored": [
+                        0,
+                        null,
+                        0,
+                        0,
+                        null,
+                        null
+                    ],
+                    "held": [
+                        0,
+                        null,
+                        0,
+                        0,
+                        null,
+                        null
+                    ],
+                    "translations": [
+                        [
+                            "en",
+                            "es"
+                        ],
+                        [],
+                        [
+                            "es",
+                            "fr"
+                        ],
+                        [
+                            "en",
+                            "fr"
+                        ],
+                        [],
+                        []
+                    ],
+                    "groups": [
+                        0
+                    ]
+                }
+            },
+            {
+                "method": "linkTranslation",
+                "on": 1,
+                "target": {
+                    "kind": "model",
+                    "value": 2
+                },
+                "error": {
+                    "class": "LogicException",
+                    "message": "Language already exists in TagTranslationGroup"
+                },
+                "state": {
+                    "stored": [
+                        0,
+                        null,
+                        0,
+                        0,
+                        null,
+                        null
+                    ],
+                    "held": [
+                        0,
+                        null,
+                        0,
+                        0,
+                        null,
+                        null
+                    ],
+                    "translations": [
+                        [
+                            "en",
+                            "es"
+                        ],
+                        [],
+                        [
+                            "es",
+                            "fr"
+                        ],
+                        [
+                            "en",
+                            "fr"
+                        ],
+                        [],
+                        []
+                    ],
+                    "groups": [
+                        0
+                    ]
+                }
+            },
+            {
+                "method": "linkTranslation",
+                "on": 5,
+                "target": {
+                    "kind": "idString",
+                    "value": 3
+                },
+                "error": null,
+                "state": {
+                    "stored": [
+                        0,
+                        null,
+                        0,
+                        0,
+                        null,
+                        0
+                    ],
+                    "held": [
+                        0,
+                        null,
+                        0,
+                        0,
+                        null,
+                        0
+                    ],
+                    "translations": [
+                        [
+                            "en",
+                            "es",
+                            "it"
+                        ],
+                        [],
+                        [
+                            "es",
+                            "fr",
+                            "it"
+                        ],
+                        [
+                            "en",
+                            "fr",
+                            "it"
+                        ],
+                        [],
+                        [
+                            "en",
+                            "es",
+                            "fr"
+                        ]
+                    ],
+                    "groups": [
+                        0
+                    ]
+                }
+            },
+            {
+                "method": "unlinkTranslation",
+                "on": 0,
+                "target": {
+                    "kind": "missingId"
+                },
+                "error": {
+                    "class": "InvalidArgumentException",
+                    "message": "Target Tag not found"
+                },
+                "state": {
+                    "stored": [
+                        0,
+                        null,
+                        0,
+                        0,
+                        null,
+                        0
+                    ],
+                    "held": [
+                        0,
+                        null,
+                        0,
+                        0,
+                        null,
+                        0
+                    ],
+                    "translations": [
+                        [
+                            "en",
+                            "es",
+                            "it"
+                        ],
+                        [],
+                        [
+                            "es",
+                            "fr",
+                            "it"
+                        ],
+                        [
+                            "en",
+                            "fr",
+                            "it"
+                        ],
+                        [],
+                        [
+                            "en",
+                            "es",
+                            "fr"
+                        ]
+                    ],
+                    "groups": [
+                        0
+                    ]
+                }
+            },
+            {
+                "method": "unlinkTranslation",
+                "on": 0,
+                "target": {
+                    "kind": "model",
+                    "value": 1
+                },
+                "error": {
+                    "class": "InvalidArgumentException",
+                    "message": "Target Tag is not in the same TagTranslationGroup"
+                },
+                "state": {
+                    "stored": [
+                        0,
+                        null,
+                        0,
+                        0,
+                        null,
+                        0
+                    ],
+                    "held": [
+                        0,
+                        null,
+                        0,
+                        0,
+                        null,
+                        0
+                    ],
+                    "translations": [
+                        [
+                            "en",
+                            "es",
+                            "it"
+                        ],
+                        [],
+                        [
+                            "es",
+                            "fr",
+                            "it"
+                        ],
+                        [
+                            "en",
+                            "fr",
+                            "it"
+                        ],
+                        [],
+                        [
+                            "en",
+                            "es",
+                            "fr"
+                        ]
+                    ],
+                    "groups": [
+                        0
+                    ]
+                }
+            },
+            {
+                "method": "unlinkTranslation",
+                "on": 0,
+                "target": {
+                    "kind": "languageObject",
+                    "value": "es"
+                },
+                "error": null,
+                "state": {
+                    "stored": [
+                        0,
+                        null,
+                        0,
+                        null,
+                        null,
+                        0
+                    ],
+                    "held": [
+                        0,
+                        null,
+                        0,
+                        0,
+                        null,
+                        0
+                    ],
+                    "translations": [
+                        [
+                            "en",
+                            "it"
+                        ],
+                        [],
+                        [
+                            "fr",
+                            "it"
+                        ],
+                        [],
+                        [],
+                        [
+                            "en",
+                            "fr"
+                        ]
+                    ],
+                    "groups": [
+                        0
+                    ]
+                }
+            },
+            {
+                "method": "unlinkTranslation",
+                "on": 0,
+                "target": {
+                    "kind": "language",
+                    "value": "it"
+                },
+                "error": null,
+                "state": {
+                    "stored": [
+                        0,
+                        null,
+                        0,
+                        null,
+                        null,
+                        null
+                    ],
+                    "held": [
+                        0,
+                        null,
+                        0,
+                        0,
+                        null,
+                        0
+                    ],
+                    "translations": [
+                        [
+                            "en"
+                        ],
+                        [],
+                        [
+                            "fr"
+                        ],
+                        [],
+                        [],
+                        []
+                    ],
+                    "groups": [
+                        0
+                    ]
+                }
+            },
+            {
+                "method": "unlinkTranslation",
+                "on": 2,
+                "target": {
+                    "kind": "id",
+                    "value": 0
+                },
+                "error": null,
+                "state": {
+                    "stored": [
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "held": [
+                        0,
+                        null,
+                        null,
+                        0,
+                        null,
+                        0
+                    ],
+                    "translations": [
+                        [],
+                        [],
+                        [],
+                        [],
+                        [],
+                        []
+                    ],
+                    "groups": []
+                }
+            },
+            {
+                "method": "unlinkTranslation",
+                "on": 2,
+                "target": {
+                    "kind": "none"
+                },
+                "error": {
+                    "class": "InvalidArgumentException",
+                    "message": "Tag is not in a TagTranslationGroup"
+                },
+                "state": {
+                    "stored": [
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "held": [
+                        0,
+                        null,
+                        null,
+                        0,
+                        null,
+                        0
+                    ],
+                    "translations": [
+                        [],
+                        [],
+                        [],
+                        [],
+                        [],
+                        []
+                    ],
+                    "groups": []
+                }
+            }
+        ]
+    }
+}

@@ -1,0 +1,851 @@
+{
+    "cache": [
+        {
+            "name": "kept",
+            "steps": [
+                [
+                    "getOrSet",
+                    "k",
+                    "a",
+                    null,
+                    null
+                ],
+                [
+                    "getOrSet",
+                    "k",
+                    "b",
+                    null,
+                    null
+                ]
+            ],
+            "results": [
+                {
+                    "value": "a",
+                    "called": true
+                },
+                {
+                    "value": "a",
+                    "called": false
+                }
+            ]
+        },
+        {
+            "name": "keptForATime",
+            "steps": [
+                [
+                    "getOrSet",
+                    "k",
+                    "a",
+                    3600,
+                    null
+                ],
+                [
+                    "getOrSet",
+                    "k",
+                    "b",
+                    3600,
+                    null
+                ]
+            ],
+            "results": [
+                {
+                    "value": "a",
+                    "called": true
+                },
+                {
+                    "value": "a",
+                    "called": false
+                }
+            ]
+        },
+        {
+            "name": "nullValue",
+            "steps": [
+                [
+                    "getOrSet",
+                    "k",
+                    null,
+                    null,
+                    null
+                ],
+                [
+                    "getOrSet",
+                    "k",
+                    "b",
+                    null,
+                    null
+                ],
+                [
+                    "getOrSet",
+                    "k",
+                    "c",
+                    null,
+                    null
+                ]
+            ],
+            "results": [
+                {
+                    "value": null,
+                    "called": true
+                },
+                {
+                    "value": "b",
+                    "called": true
+                },
+                {
+                    "value": "b",
+                    "called": false
+                }
+            ]
+        },
+        {
+            "name": "falseValue",
+            "steps": [
+                [
+                    "getOrSet",
+                    "k",
+                    false,
+                    null,
+                    null
+                ],
+                [
+                    "getOrSet",
+                    "k",
+                    "b",
+                    null,
+                    null
+                ]
+            ],
+            "results": [
+                {
+                    "value": false,
+                    "called": true
+                },
+                {
+                    "value": false,
+                    "called": false
+                }
+            ]
+        },
+        {
+            "name": "zeroValue",
+            "steps": [
+                [
+                    "getOrSet",
+                    "k",
+                    0,
+                    null,
+                    null
+                ],
+                [
+                    "getOrSet",
+                    "k",
+                    "b",
+                    null,
+                    null
+                ]
+            ],
+            "results": [
+                {
+                    "value": 0,
+                    "called": true
+                },
+                {
+                    "value": 0,
+                    "called": false
+                }
+            ]
+        },
+        {
+            "name": "emptyText",
+            "steps": [
+                [
+                    "getOrSet",
+                    "k",
+                    "",
+                    null,
+                    null
+                ],
+                [
+                    "getOrSet",
+                    "k",
+                    "b",
+                    null,
+                    null
+                ]
+            ],
+            "results": [
+                {
+                    "value": "",
+                    "called": true
+                },
+                {
+                    "value": "",
+                    "called": false
+                }
+            ]
+        },
+        {
+            "name": "rows",
+            "steps": [
+                [
+                    "getOrSet",
+                    "k",
+                    [
+                        {
+                            "id": 1,
+                            "name": "a"
+                        },
+                        {
+                            "id": 2,
+                            "name": null
+                        }
+                    ],
+                    null,
+                    null
+                ],
+                [
+                    "getOrSet",
+                    "k",
+                    "b",
+                    null,
+                    null
+                ]
+            ],
+            "results": [
+                {
+                    "value": [
+                        {
+                            "id": 1,
+                            "name": "a"
+                        },
+                        {
+                            "id": 2,
+                            "name": null
+                        }
+                    ],
+                    "called": true
+                },
+                {
+                    "value": [
+                        {
+                            "id": 1,
+                            "name": "a"
+                        },
+                        {
+                            "id": 2,
+                            "name": null
+                        }
+                    ],
+                    "called": false
+                }
+            ]
+        },
+        {
+            "name": "emptyList",
+            "steps": [
+                [
+                    "getOrSet",
+                    "k",
+                    [],
+                    null,
+                    null
+                ],
+                [
+                    "getOrSet",
+                    "k",
+                    "b",
+                    null,
+                    null
+                ]
+            ],
+            "results": [
+                {
+                    "value": [],
+                    "called": true
+                },
+                {
+                    "value": [],
+                    "called": false
+                }
+            ]
+        },
+        {
+            "name": "zeroTtl",
+            "steps": [
+                [
+                    "getOrSet",
+                    "k",
+                    "a",
+                    0,
+                    null
+                ],
+                [
+                    "getOrSet",
+                    "k",
+                    "b",
+                    0,
+                    null
+                ]
+            ],
+            "results": [
+                {
+                    "value": "a",
+                    "called": true
+                },
+                {
+                    "value": "b",
+                    "called": true
+                }
+            ]
+        },
+        {
+            "name": "negativeTtl",
+            "steps": [
+                [
+                    "getOrSet",
+                    "k",
+                    "a",
+                    -1,
+                    null
+                ],
+                [
+                    "getOrSet",
+                    "k",
+                    "b",
+                    -1,
+                    null
+                ]
+            ],
+            "results": [
+                {
+                    "value": "a",
+                    "called": true
+                },
+                {
+                    "value": "b",
+                    "called": true
+                }
+            ]
+        },
+        {
+            "name": "twoKeys",
+            "steps": [
+                [
+                    "getOrSet",
+                    "k",
+                    "a",
+                    null,
+                    null
+                ],
+                [
+                    "getOrSet",
+                    "l",
+                    "b",
+                    null,
+                    null
+                ],
+                [
+                    "getOrSet",
+                    "k",
+                    "c",
+                    null,
+                    null
+                ],
+                [
+                    "getOrSet",
+                    "l",
+                    "d",
+                    null,
+                    null
+                ]
+            ],
+            "results": [
+                {
+                    "value": "a",
+                    "called": true
+                },
+                {
+                    "value": "b",
+                    "called": true
+                },
+                {
+                    "value": "a",
+                    "called": false
+                },
+                {
+                    "value": "b",
+                    "called": false
+                }
+            ]
+        },
+        {
+            "name": "removed",
+            "steps": [
+                [
+                    "getOrSet",
+                    "k",
+                    "a",
+                    null,
+                    null
+                ],
+                [
+                    "remove",
+                    "k"
+                ],
+                [
+                    "getOrSet",
+                    "k",
+                    "b",
+                    null,
+                    null
+                ],
+                [
+                    "getOrSet",
+                    "k",
+                    "c",
+                    null,
+                    null
+                ]
+            ],
+            "results": [
+                {
+                    "value": "a",
+                    "called": true
+                },
+                null,
+                {
+                    "value": "b",
+                    "called": true
+                },
+                {
+                    "value": "b",
+                    "called": false
+                }
+            ]
+        },
+        {
+            "name": "removedUnknown",
+            "steps": [
+                [
+                    "remove",
+                    "k"
+                ],
+                [
+                    "getOrSet",
+                    "k",
+                    "a",
+                    null,
+                    null
+                ]
+            ],
+            "results": [
+                null,
+                {
+                    "value": "a",
+                    "called": true
+                }
+            ]
+        },
+        {
+            "name": "dependencyUnchanged",
+            "steps": [
+                [
+                    "dependency",
+                    "d",
+                    "2026-01-01 10:00:00"
+                ],
+                [
+                    "getOrSet",
+                    "k",
+                    "a",
+                    3600,
+                    "d"
+                ],
+                [
+                    "getOrSet",
+                    "k",
+                    "b",
+                    3600,
+                    "d"
+                ]
+            ],
+            "results": [
+                null,
+                {
+                    "value": "a",
+                    "called": true
+                },
+                {
+                    "value": "a",
+                    "called": false
+                }
+            ]
+        },
+        {
+            "name": "dependencyChanged",
+            "steps": [
+                [
+                    "dependency",
+                    "d",
+                    "2026-01-01 10:00:00"
+                ],
+                [
+                    "getOrSet",
+                    "k",
+                    "a",
+                    3600,
+                    "d"
+                ],
+                [
+                    "dependency",
+                    "d",
+                    "2026-01-01 10:00:01"
+                ],
+                [
+                    "getOrSet",
+                    "k",
+                    "b",
+                    3600,
+                    "d"
+                ],
+                [
+                    "getOrSet",
+                    "k",
+                    "c",
+                    3600,
+                    "d"
+                ]
+            ],
+            "results": [
+                null,
+                {
+                    "value": "a",
+                    "called": true
+                },
+                null,
+                {
+                    "value": "b",
+                    "called": true
+                },
+                {
+                    "value": "b",
+                    "called": false
+                }
+            ]
+        },
+        {
+            "name": "dependencyWithoutData",
+            "steps": [
+                [
+                    "getOrSet",
+                    "k",
+                    "a",
+                    3600,
+                    "d"
+                ],
+                [
+                    "getOrSet",
+                    "k",
+                    "b",
+                    3600,
+                    "d"
+                ],
+                [
+                    "dependency",
+                    "d",
+                    "2026-01-01 10:00:00"
+                ],
+                [
+                    "getOrSet",
+                    "k",
+                    "c",
+                    3600,
+                    "d"
+                ]
+            ],
+            "results": [
+                {
+                    "value": "a",
+                    "called": true
+                },
+                {
+                    "value": "a",
+                    "called": false
+                },
+                null,
+                {
+                    "value": "c",
+                    "called": true
+                }
+            ]
+        },
+        {
+            "name": "dependencyBackToNull",
+            "steps": [
+                [
+                    "dependency",
+                    "d",
+                    "2026-01-01 10:00:00"
+                ],
+                [
+                    "getOrSet",
+                    "k",
+                    "a",
+                    3600,
+                    "d"
+                ],
+                [
+                    "dependency",
+                    "d",
+                    null
+                ],
+                [
+                    "getOrSet",
+                    "k",
+                    "b",
+                    3600,
+                    "d"
+                ]
+            ],
+            "results": [
+                null,
+                {
+                    "value": "a",
+                    "called": true
+                },
+                null,
+                {
+                    "value": "b",
+                    "called": true
+                }
+            ]
+        },
+        {
+            "name": "dependencyOfAnotherType",
+            "steps": [
+                [
+                    "dependency",
+                    "d",
+                    1
+                ],
+                [
+                    "getOrSet",
+                    "k",
+                    "a",
+                    3600,
+                    "d"
+                ],
+                [
+                    "dependency",
+                    "d",
+                    "1"
+                ],
+                [
+                    "getOrSet",
+                    "k",
+                    "b",
+                    3600,
+                    "d"
+                ]
+            ],
+            "results": [
+                null,
+                {
+                    "value": "a",
+                    "called": true
+                },
+                null,
+                {
+                    "value": "b",
+                    "called": true
+                }
+            ]
+        },
+        {
+            "name": "keptWithoutThenReadWith",
+            "steps": [
+                [
+                    "getOrSet",
+                    "k",
+                    "a",
+                    3600,
+                    null
+                ],
+                [
+                    "dependency",
+                    "d",
+                    "2026-01-01 10:00:00"
+                ],
+                [
+                    "getOrSet",
+                    "k",
+                    "b",
+                    3600,
+                    "d"
+                ]
+            ],
+            "results": [
+                {
+                    "value": "a",
+                    "called": true
+                },
+                null,
+                {
+                    "value": "a",
+                    "called": false
+                }
+            ]
+        }
+    ],
+    "preview": [
+        {
+            "name": "withoutData",
+            "data": null,
+            "active": [
+                false,
+                false
+            ],
+            "simulateDate": null,
+            "reads": 1
+        },
+        {
+            "name": "active",
+            "data": {
+                "active": true
+            },
+            "active": [
+                true,
+                true
+            ],
+            "simulateDate": null,
+            "reads": 1
+        },
+        {
+            "name": "activeWithDate",
+            "data": {
+                "active": true,
+                "simulateDate": "2026-01-15"
+            },
+            "active": [
+                true,
+                true
+            ],
+            "simulateDate": "2026-01-15",
+            "reads": 1
+        },
+        {
+            "name": "activeWithDateAndTime",
+            "data": {
+                "active": true,
+                "simulateDate": "2026-01-15 10:30:00",
+                "signature": "abc"
+            },
+            "active": [
+                true,
+                true
+            ],
+            "simulateDate": "2026-01-15 10:30:00",
+            "reads": 1
+        },
+        {
+            "name": "activeWithNullDate",
+            "data": {
+                "active": true,
+                "simulateDate": null
+            },
+            "active": [
+                true,
+                true
+            ],
+            "simulateDate": null,
+            "reads": 1
+        },
+        {
+            "name": "inactiveWithDate",
+            "data": {
+                "active": false,
+                "simulateDate": "2026-01-15"
+            },
+            "active": [
+                false,
+                false
+            ],
+            "simulateDate": null,
+            "reads": 1
+        },
+        {
+            "name": "dateAlone",
+            "data": {
+                "simulateDate": "2026-01-15"
+            },
+            "active": [
+                false,
+                false
+            ],
+            "simulateDate": null,
+            "reads": 1
+        },
+        {
+            "name": "empty",
+            "data": {},
+            "active": [
+                false,
+                false
+            ],
+            "simulateDate": null,
+            "reads": 1
+        },
+        {
+            "name": "activeOne",
+            "data": {
+                "active": 1,
+                "simulateDate": "2026-01-15"
+            },
+            "active": [
+                true,
+                true
+            ],
+            "simulateDate": "2026-01-15",
+            "reads": 1
+        },
+        {
+            "name": "activeZero",
+            "data": {
+                "active": 0,
+                "simulateDate": "2026-01-15"
+            },
+            "active": [
+                true,
+                true
+            ],
+            "simulateDate": "2026-01-15",
+            "reads": 1
+        },
+        {
+            "name": "activeText",
+            "data": {
+                "active": "0"
+            },
+            "active": [
+                true,
+                true
+            ],
+            "simulateDate": null,
+            "reads": 1
+        },
+        {
+            "name": "activeNull",
+            "data": {
+                "active": null,
+                "simulateDate": "2026-01-15"
+            },
+            "active": [
+                false,
+                false
+            ],
+            "simulateDate": null,
+            "reads": 1
+        }
+    ]
+}

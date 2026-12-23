@@ -1,0 +1,618 @@
+{
+    "labels": [
+        "missing",
+        "missingTag",
+        "invalid",
+        "number",
+        "home",
+        "about",
+        "contact",
+        "noSlug",
+        "redirect",
+        "hiddenSlug",
+        "inactive",
+        "unknown",
+        "bare",
+        "wrong",
+        "errorFr",
+        "errorEn",
+        "tag:news",
+        "tag:error"
+    ],
+    "urls": [
+        {
+            "asked": [
+                "about",
+                "contact",
+                "tag:news",
+                "invalid",
+                "number",
+                "missing"
+            ],
+            "form": "list",
+            "urls": [
+                [
+                    "about",
+                    "/about"
+                ],
+                [
+                    "contact",
+                    "//www.example.com/contact"
+                ],
+                [
+                    "tag:news",
+                    "/tags/news"
+                ],
+                [
+                    "invalid",
+                    null
+                ],
+                [
+                    "missing",
+                    null
+                ]
+            ],
+            "statements": 5
+        },
+        {
+            "asked": [
+                "about"
+            ],
+            "form": "string",
+            "urls": [
+                [
+                    "about",
+                    "/about"
+                ]
+            ],
+            "statements": 0
+        },
+        {
+            "asked": [
+                "noSlug",
+                "redirect",
+                "hiddenSlug",
+                "inactive",
+                "about",
+                "missingTag"
+            ],
+            "form": "list",
+            "urls": [
+                [
+                    "about",
+                    "/about"
+                ],
+                [
+                    "noSlug",
+                    null
+                ],
+                [
+                    "redirect",
+                    "https://example.org/new"
+                ],
+                [
+                    "hiddenSlug",
+                    null
+                ],
+                [
+                    "inactive",
+                    null
+                ],
+                [
+                    "missingTag",
+                    null
+                ]
+            ],
+            "statements": 3
+        },
+        {
+            "asked": [
+                "menus"
+            ],
+            "form": "query",
+            "urls": [
+                [
+                    "about",
+                    "/about"
+                ],
+                [
+                    "contact",
+                    "//www.example.com/contact"
+                ],
+                [
+                    "tag:news",
+                    "/tags/news"
+                ],
+                [
+                    "home",
+                    null
+                ]
+            ],
+            "statements": 1
+        },
+        {
+            "asked": [],
+            "form": "list",
+            "urls": [],
+            "statements": 0
+        }
+    ],
+    "links": {
+        "about": "/about",
+        "contact": "//www.example.com/contact",
+        "noSlug": null,
+        "redirect": "https://example.org/new",
+        "hiddenSlug": null,
+        "inactive": null,
+        "tag:news": "/tags/news",
+        "missing": null,
+        "invalid": null
+    },
+    "extracted": {
+        "first field": "/about",
+        "second field": "https://example.org",
+        "null then url": "/plain",
+        "missing field": "/plain",
+        "nothing": null,
+        "no fields": null,
+        "route without a slug then url": "/plain",
+        "tag": "/tags/news",
+        "on a host": "//www.example.com/contact"
+    },
+    "elements": {
+        "from a content route": {
+            "type": "content",
+            "route": "about",
+            "model": "Blackcube\\Dcore\\Entities\\Content",
+            "sql": "SELECT * FROM `contents` WHERE (NOT EXISTS (SELECT 1 FROM `contents` `ancestors` WHERE (ancestors.`left` <= `contents`.`left` AND ancestors.`right` >= `contents`.`right`) AND ((ancestors.`active` = 0) OR ((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > NOW())) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < NOW()))))) AND (`contents`.`id` = <id>) ORDER BY `contents`.`left`"
+        },
+        "from a tag route": {
+            "type": "tag",
+            "route": "tag:news",
+            "model": "Blackcube\\Dcore\\Entities\\Tag",
+            "sql": "SELECT * FROM `tags` WHERE (NOT EXISTS (SELECT 1 FROM `tags` `ancestors` WHERE (ancestors.`left` <= `tags`.`left` AND ancestors.`right` >= `tags`.`right`) AND (ancestors.`active` = 0))) AND (`tags`.`id` = <id>) ORDER BY `tags`.`left`"
+        },
+        "from a route, as a Model": {
+            "type": "content",
+            "route": "inactive",
+            "model": "Blackcube\\Dcore\\Models\\Content",
+            "sql": "SELECT * FROM `contents` WHERE `contents`.`id` = <id> ORDER BY `contents`.`left`"
+        },
+        "from the route of an inactive content": {
+            "type": "content",
+            "route": "inactive",
+            "model": null,
+            "sql": "SELECT * FROM `contents` WHERE (NOT EXISTS (SELECT 1 FROM `contents` `ancestors` WHERE (ancestors.`left` <= `contents`.`left` AND ancestors.`right` >= `contents`.`right`) AND ((ancestors.`active` = 0) OR ((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > NOW())) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < NOW()))))) AND (`contents`.`id` = <id>) ORDER BY `contents`.`left`"
+        },
+        "from a missing route": {
+            "type": "content",
+            "route": "missing",
+            "model": null,
+            "sql": "SELECT * FROM `contents` WHERE (NOT EXISTS (SELECT 1 FROM `contents` `ancestors` WHERE (ancestors.`left` <= `contents`.`left` AND ancestors.`right` >= `contents`.`right`) AND ((ancestors.`active` = 0) OR ((ancestors.`dateStart` IS NOT NULL) AND (ancestors.`dateStart` > NOW())) OR ((ancestors.`dateEnd` IS NOT NULL) AND (ancestors.`dateEnd` < NOW()))))) AND (`contents`.`id` = <id>) ORDER BY `contents`.`left`"
+        },
+        "from an invalid route": null,
+        "from a content Model": {
+            "type": "content",
+            "route": "about",
+            "model": "Blackcube\\Dcore\\Models\\Content",
+            "sql": "SELECT * FROM `contents` WHERE `contents`.`id` = <id> ORDER BY `contents`.`left`"
+        },
+        "from a tag Model": {
+            "type": "tag",
+            "route": "tag:news",
+            "model": "Blackcube\\Dcore\\Models\\Tag",
+            "sql": "SELECT * FROM `tags` WHERE `tags`.`id` = <id> ORDER BY `tags`.`left`"
+        },
+        "from a content Entity": {
+            "type": "content",
+            "route": "about",
+            "model": "Blackcube\\Dcore\\Entities\\Content",
+            "sql": "SELECT * FROM `contents` WHERE `contents`.`id` = <id> ORDER BY `contents`.`left`"
+        },
+        "from a tag Entity": {
+            "type": "tag",
+            "route": "tag:news",
+            "model": "Blackcube\\Dcore\\Entities\\Tag",
+            "sql": "SELECT * FROM `tags` WHERE `tags`.`id` = <id> ORDER BY `tags`.`left`"
+        },
+        "from the slug of a content": {
+            "type": "content",
+            "route": "about",
+            "model": "Blackcube\\Dcore\\Models\\Content",
+            "sql": "SELECT * FROM `contents` WHERE `contents`.`id` = <id> ORDER BY `contents`.`left`"
+        },
+        "from the Entity slug of a tag": {
+            "type": "tag",
+            "route": "tag:news",
+            "model": "Blackcube\\Dcore\\Entities\\Tag",
+            "sql": "SELECT * FROM `tags` WHERE `tags`.`id` = <id> ORDER BY `tags`.`left`"
+        },
+        "from the Entity slug of an inactive content": null
+    },
+    "mapped": [
+        {
+            "route": "dcore-c-12",
+            "given": {
+                "type": "content",
+                "id": "12"
+            }
+        },
+        {
+            "route": "dcore-t-5",
+            "given": {
+                "type": "tag",
+                "id": "5"
+            }
+        },
+        {
+            "route": "dcore-c-0012",
+            "given": {
+                "type": "content",
+                "id": "0012"
+            }
+        },
+        {
+            "route": "dcore-x-12",
+            "given": null
+        },
+        {
+            "route": "dcore-c-",
+            "given": null
+        },
+        {
+            "route": "dcore-c-abc",
+            "given": null
+        },
+        {
+            "route": " dcore-c-1",
+            "given": null
+        },
+        {
+            "route": "dcore-c-1\n",
+            "given": {
+                "type": "content",
+                "id": "1"
+            }
+        },
+        {
+            "route": "DCORE-C-1",
+            "given": null
+        },
+        {
+            "route": "",
+            "given": null
+        }
+    ],
+    "routed": [
+        {
+            "elementType": {
+                "type": "content",
+                "id": 12
+            },
+            "given": "dcore-c-12"
+        },
+        {
+            "elementType": {
+                "type": "tag",
+                "id": "5"
+            },
+            "given": "dcore-t-5"
+        },
+        {
+            "elementType": {
+                "type": "bloc",
+                "id": 1
+            },
+            "given": null
+        },
+        {
+            "elementType": {
+                "type": "content"
+            },
+            "given": null
+        },
+        {
+            "elementType": {
+                "id": 3
+            },
+            "given": null
+        },
+        {
+            "elementType": {
+                "type": "content",
+                "id": null
+            },
+            "given": null
+        },
+        {
+            "elementType": {},
+            "given": null
+        }
+    ],
+    "hosts": {
+        "known": {
+            "id": "other",
+            "name": "www.example.com"
+        },
+        "unknown": {
+            "id": 1,
+            "name": "*"
+        },
+        "inactive": {
+            "id": 1,
+            "name": "*"
+        },
+        "empty": {
+            "id": 1,
+            "name": "*"
+        }
+    },
+    "parameters": [
+        {
+            "domain": "SITE",
+            "name": "TITLE",
+            "languageId": null,
+            "given": "Title"
+        },
+        {
+            "domain": "SITE",
+            "name": "TITLE",
+            "languageId": "fr",
+            "given": "Titre"
+        },
+        {
+            "domain": "SITE",
+            "name": "TITLE",
+            "languageId": "en",
+            "given": "Title"
+        },
+        {
+            "domain": "SITE",
+            "name": "ONLY",
+            "languageId": "fr",
+            "given": "Seulement"
+        },
+        {
+            "domain": "SITE",
+            "name": "ONLY",
+            "languageId": null,
+            "given": null
+        },
+        {
+            "domain": "SITE",
+            "name": "EMPTY",
+            "languageId": "fr",
+            "given": null
+        },
+        {
+            "domain": "SITE",
+            "name": "MISSING",
+            "languageId": null,
+            "given": null
+        },
+        {
+            "domain": "OTHER",
+            "name": "TITLE",
+            "languageId": "fr",
+            "given": "Other"
+        },
+        {
+            "domain": "NOWHERE",
+            "name": "TITLE",
+            "languageId": null,
+            "given": null
+        },
+        {
+            "domain": "site",
+            "name": "TITLE",
+            "languageId": null,
+            "given": null
+        }
+    ],
+    "descriptors": {
+        "simple": {
+            "class": "SitemapHandler",
+            "mode": "construct",
+            "method": null,
+            "expects": [],
+            "data": [],
+            "error": null
+        },
+        "simple with data": {
+            "class": "RobotsHandler",
+            "mode": "invoke",
+            "method": null,
+            "expects": [
+                "Content|Tag"
+            ],
+            "data": [
+                [
+                    "Content",
+                    "About"
+                ]
+            ],
+            "error": null
+        },
+        "content with a page handler": {
+            "class": "PageHandler",
+            "mode": "construct",
+            "method": null,
+            "expects": [
+                "Content",
+                "Slug",
+                "Element"
+            ],
+            "data": [
+                [
+                    "Content",
+                    "About"
+                ],
+                [
+                    "Slug",
+                    "/about"
+                ],
+                [
+                    "Element",
+                    "about"
+                ]
+            ],
+            "error": null
+        },
+        "content without a slug": {
+            "class": "PageHandler",
+            "mode": "construct",
+            "method": null,
+            "expects": [
+                "Content",
+                "Slug",
+                "Element"
+            ],
+            "data": [
+                [
+                    "Content",
+                    "No slug"
+                ],
+                [
+                    "Element",
+                    "noSlug"
+                ]
+            ],
+            "error": null
+        },
+        "content or tag": {
+            "class": "AnyHandler",
+            "mode": "invoke",
+            "method": null,
+            "expects": [
+                "Content|Tag"
+            ],
+            "data": [
+                [
+                    "Content",
+                    "Contact"
+                ]
+            ],
+            "error": null
+        },
+        "tag": {
+            "class": "TagHandler",
+            "mode": "method",
+            "method": "show",
+            "expects": [
+                "Tag"
+            ],
+            "data": [
+                [
+                    "Tag",
+                    "News"
+                ]
+            ],
+            "error": null
+        },
+        "content on a tag handler": {
+            "class": "TagHandler",
+            "mode": "method",
+            "method": "show",
+            "expects": [
+                "Tag"
+            ],
+            "data": null,
+            "error": {
+                "class": "RuntimeException",
+                "message": "Handler expects Tag but element is Content"
+            }
+        },
+        "handler without expects": {
+            "class": "BareHandler",
+            "mode": "construct",
+            "method": null,
+            "expects": [],
+            "data": [],
+            "error": null
+        },
+        "type without a handler": null,
+        "content without a type": null,
+        "handler the provider does not know": null,
+        "error handler by its route": {
+            "class": "NotFoundHandler",
+            "mode": "construct",
+            "method": null,
+            "expects": [
+                "Content",
+                "Throwable"
+            ],
+            "data": [
+                [
+                    "Content",
+                    "Error fr"
+                ]
+            ],
+            "error": null
+        },
+        "error in fr": {
+            "class": "NotFoundHandler",
+            "mode": "construct",
+            "method": null,
+            "expects": [
+                "Content",
+                "Throwable"
+            ],
+            "data": [
+                [
+                    "Content",
+                    "Error fr"
+                ]
+            ],
+            "error": null
+        },
+        "error in en": {
+            "class": "NotFoundHandler",
+            "mode": "construct",
+            "method": null,
+            "expects": [
+                "Content",
+                "Throwable"
+            ],
+            "data": [
+                [
+                    "Content",
+                    "Error en"
+                ]
+            ],
+            "error": null
+        },
+        "error in de": {
+            "class": "NotFoundHandler",
+            "mode": "construct",
+            "method": null,
+            "expects": [
+                "Content",
+                "Throwable"
+            ],
+            "data": [
+                [
+                    "Content",
+                    "Error fr"
+                ]
+            ],
+            "error": null
+        },
+        "error of a type for tags": {
+            "class": "TagErrorHandler",
+            "mode": "construct",
+            "method": null,
+            "expects": [
+                "Content|Tag"
+            ],
+            "data": [
+                [
+                    "Tag",
+                    "Tag error"
+                ]
+            ],
+            "error": null
+        },
+        "error of a type without an element": null,
+        "error of no type": null
+    }
+}

@@ -1,0 +1,303 @@
+{
+    "png": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAFElEQVQImWM8ISfHAANMDEgAhQMAJtoBCrFI7Y0AAAAASUVORK5CYII=",
+    "files": [
+        "@blfs/seo/hero.png",
+        "@blfs/seo/logo.png",
+        "@blfs/seo/author.png",
+        "@blfs/seo/photo.png"
+    ],
+    "xeo": {
+        "home": {
+            "language": "fr",
+            "alternates": [
+                [
+                    "fr",
+                    "/"
+                ]
+            ],
+            "canonicalLink": "/a-propos",
+            "title": "Accueil <b>SEO</b>",
+            "description": "La description &amp; le reste",
+            "image": "@blfs/seo/hero.png",
+            "noIndex": true,
+            "noFollow": false,
+            "keywords": "cms\n\n php \n0\n",
+            "jsonLds": null,
+            "twitter": "summary_large_image",
+            "og": "website"
+        },
+        "about": {
+            "language": "fr",
+            "alternates": [
+                [
+                    "fr",
+                    "/a-propos"
+                ],
+                [
+                    "en",
+                    "/about"
+                ]
+            ],
+            "canonicalLink": null,
+            "title": "À propos",
+            "description": null,
+            "image": null,
+            "noIndex": false,
+            "noFollow": true,
+            "keywords": null,
+            "jsonLds": null,
+            "twitter": null,
+            "og": "article"
+        },
+        "aboutEn": {
+            "language": "en",
+            "alternates": [
+                [
+                    "en",
+                    "/about"
+                ],
+                [
+                    "fr",
+                    "/a-propos"
+                ]
+            ],
+            "canonicalLink": null,
+            "title": "0",
+            "description": "",
+            "image": null,
+            "noIndex": false,
+            "noFollow": false,
+            "keywords": null,
+            "jsonLds": null,
+            "twitter": null,
+            "og": null
+        },
+        "contact": {
+            "language": "en",
+            "alternates": [
+                [
+                    "en",
+                    "//www.example.com/contact"
+                ]
+            ],
+            "canonicalLink": null,
+            "title": "Contact us",
+            "description": null,
+            "image": "@blfs/seo/missing.png",
+            "noIndex": false,
+            "noFollow": false,
+            "keywords": null,
+            "jsonLds": null,
+            "twitter": null,
+            "og": null
+        },
+        "inactive": {
+            "language": null,
+            "alternates": [],
+            "canonicalLink": null,
+            "title": null,
+            "description": null,
+            "image": null,
+            "noIndex": null,
+            "noFollow": null,
+            "keywords": null,
+            "jsonLds": null,
+            "twitter": null,
+            "og": null
+        },
+        "noSitemap": {
+            "language": "fr",
+            "alternates": [
+                [
+                    "fr",
+                    "/no-sitemap"
+                ]
+            ],
+            "canonicalLink": null,
+            "title": null,
+            "description": null,
+            "image": null,
+            "noIndex": null,
+            "noFollow": null,
+            "keywords": null,
+            "jsonLds": null,
+            "twitter": null,
+            "og": null
+        },
+        "sitemapOff": {
+            "language": "fr",
+            "alternates": [
+                [
+                    "fr",
+                    "/sitemap-off"
+                ]
+            ],
+            "canonicalLink": null,
+            "title": null,
+            "description": null,
+            "image": null,
+            "noIndex": null,
+            "noFollow": null,
+            "keywords": null,
+            "jsonLds": null,
+            "twitter": null,
+            "og": null
+        },
+        "slugOff": null,
+        "plain": {
+            "language": null,
+            "alternates": [],
+            "canonicalLink": null,
+            "title": null,
+            "description": null,
+            "image": null,
+            "noIndex": null,
+            "noFollow": null,
+            "keywords": null,
+            "jsonLds": null,
+            "twitter": null,
+            "og": null
+        },
+        "news": {
+            "language": null,
+            "alternates": [],
+            "canonicalLink": null,
+            "title": "  ",
+            "description": null,
+            "image": null,
+            "noIndex": false,
+            "noFollow": false,
+            "keywords": null,
+            "jsonLds": null,
+            "twitter": "summary",
+            "og": null
+        },
+        "bare": {
+            "language": "fr",
+            "alternates": [
+                [
+                    "fr",
+                    "/bare"
+                ]
+            ],
+            "canonicalLink": null,
+            "title": null,
+            "description": null,
+            "image": null,
+            "noIndex": null,
+            "noFollow": null,
+            "keywords": null,
+            "jsonLds": null,
+            "twitter": null,
+            "og": null
+        },
+        "missing": null,
+        "content": {
+            "language": "en",
+            "alternates": [],
+            "canonicalLink": null,
+            "title": null,
+            "description": null,
+            "image": null,
+            "noIndex": null,
+            "noFollow": null,
+            "keywords": null,
+            "jsonLds": null,
+            "twitter": null,
+            "og": null
+        },
+        "tag": {
+            "language": null,
+            "alternates": [],
+            "canonicalLink": null,
+            "title": null,
+            "description": null,
+            "image": null,
+            "noIndex": null,
+            "noFollow": null,
+            "keywords": null,
+            "jsonLds": null,
+            "twitter": null,
+            "og": null
+        }
+    },
+    "jsonLd": {
+        "home": "[{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"Corporation\",\"name\":\"Blackcube\",\"url\":\"https:\\/\\/request.test\",\"logo\":\"https:\\/\\/request.test\\/cache\\/seo\\/logo-8ace44.png\",\"email\":\"contact@example.org\",\"telephone\":\"+33 1 00 00 00 00\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"1 rue de la Paix\",\"postalCode\":\"75002\",\"addressLocality\":\"Paris\",\"addressCountry\":\"FR\"},\"vatID\":\"FR00000000000\",\"sameAs\":[\"https:\\/\\/a.example\",\"https:\\/\\/b.example\"],\"contactPoint\":{\"@type\":\"ContactPoint\",\"contactType\":\"customer service\",\"telephone\":\"+33 1 00 00 00 00\",\"email\":\"contact@example.org\"},\"foundingDate\":\"2010\",\"numberOfEmployees\":{\"@type\":\"QuantitativeValue\",\"value\":\"12\"}},{\"@type\":\"WebSite\",\"name\":\"Le site\",\"url\":\"https:\\/\\/request.test\",\"inLanguage\":\"fr-FR\",\"potentialAction\":{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/example.org\\/search?q={search_term_string}\"},\"query-input\":\"required name=search_term_string\"}},{\"@type\":\"Article\",\"name\":\"Le titre du h\\u00e9ros\",\"headline\":\"Le surtitre\",\"description\":\"La description du h\\u00e9ros\",\"image\":\"https:\\/\\/request.test\\/cache\\/seo\\/photo-bbff03.png\",\"inLanguage\":\"fr\",\"author\":{\"@type\":\"Person\",\"name\":\"Ada Lovelace\",\"jobTitle\":\"Math\\u00e9maticienne\",\"worksFor\":{\"@type\":\"Organization\",\"name\":\"Analytical Engines\"},\"knowsAbout\":[\"Calcul\",\"Programmes\"],\"url\":\"https:\\/\\/example.org\\/ada\",\"image\":\"https:\\/\\/request.test\\/cache\\/seo\\/author-fe6671.png\",\"sameAs\":[\"https:\\/\\/a.example\\/ada\",\"https:\\/\\/b.example\\/ada\"]},\"speakable\":{\"@type\":\"SpeakableSpecification\",\"cssSelector\":[\"article\",\"h1\",\"h2\"]},\"keywords\":[\"cms\",\"php\"],\"isAccessibleForFree\":true},{\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Premi\\u00e8re question ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Premi\\u00e8re r\\u00e9ponse.\"}},{\"@type\":\"Question\",\"name\":\"Sans r\\u00e9ponse\"}]},{\"@type\":\"ImageObject\",\"name\":\"Une image\",\"caption\":\"Sa l\\u00e9gende\",\"contentUrl\":\"https:\\/\\/request.test\\/cache\\/seo\\/photo-af0ada.png\"},{\"@type\":\"ImageObject\"},{\"@type\":\"VideoObject\",\"name\":\"Une vid\\u00e9o\",\"description\":\"Sa description\",\"contentUrl\":\"https:\\/\\/example.org\\/video.mp4\"},{\"@type\":\"VideoObject\"}]}]",
+        "about": "[{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"Corporation\",\"name\":\"Blackcube\",\"url\":\"https:\\/\\/request.test\",\"logo\":\"https:\\/\\/request.test\\/cache\\/seo\\/logo-8ace44.png\",\"email\":\"contact@example.org\",\"telephone\":\"+33 1 00 00 00 00\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"1 rue de la Paix\",\"postalCode\":\"75002\",\"addressLocality\":\"Paris\",\"addressCountry\":\"FR\"},\"vatID\":\"FR00000000000\",\"sameAs\":[\"https:\\/\\/a.example\",\"https:\\/\\/b.example\"],\"contactPoint\":{\"@type\":\"ContactPoint\",\"contactType\":\"customer service\",\"telephone\":\"+33 1 00 00 00 00\",\"email\":\"contact@example.org\"},\"foundingDate\":\"2010\",\"numberOfEmployees\":{\"@type\":\"QuantitativeValue\",\"value\":\"12\"}},{\"@type\":\"WebSite\",\"name\":\"Le site\",\"url\":\"https:\\/\\/request.test\",\"inLanguage\":\"fr-FR\",\"potentialAction\":{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/example.org\\/search?q={search_term_string}\"},\"query-input\":\"required name=search_term_string\"}},{\"@type\":\"WebPage\",\"name\":\"\\u00c0 propos\",\"headline\":\"\\u00c0 propos\",\"inLanguage\":\"fr\",\"isAccessibleForFree\":false}]}]",
+        "aboutEn": "[{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"Corporation\",\"name\":\"Blackcube\",\"url\":\"https:\\/\\/request.test\",\"logo\":\"https:\\/\\/request.test\\/cache\\/seo\\/logo-8ace44.png\",\"email\":\"contact@example.org\",\"telephone\":\"+33 1 00 00 00 00\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"1 rue de la Paix\",\"postalCode\":\"75002\",\"addressLocality\":\"Paris\",\"addressCountry\":\"FR\"},\"vatID\":\"FR00000000000\",\"sameAs\":[\"https:\\/\\/a.example\",\"https:\\/\\/b.example\"],\"contactPoint\":{\"@type\":\"ContactPoint\",\"contactType\":\"customer service\",\"telephone\":\"+33 1 00 00 00 00\",\"email\":\"contact@example.org\"},\"foundingDate\":\"2010\",\"numberOfEmployees\":{\"@type\":\"QuantitativeValue\",\"value\":\"12\"}},{\"@type\":\"WebSite\",\"name\":\"Le site\",\"url\":\"https:\\/\\/request.test\",\"inLanguage\":\"fr-FR\",\"potentialAction\":{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/example.org\\/search?q={search_term_string}\"},\"query-input\":\"required name=search_term_string\"}},{\"@type\":\"WebPage\",\"inLanguage\":\"en\",\"author\":[{\"@type\":\"Person\",\"name\":\"Ada Lovelace\",\"jobTitle\":\"Math\\u00e9maticienne\",\"worksFor\":{\"@type\":\"Organization\",\"name\":\"Analytical Engines\"},\"knowsAbout\":[\"Calcul\",\"Programmes\"],\"url\":\"https:\\/\\/example.org\\/ada\",\"image\":\"https:\\/\\/request.test\\/cache\\/seo\\/author-fe6671.png\",\"sameAs\":[\"https:\\/\\/a.example\\/ada\",\"https:\\/\\/b.example\\/ada\"]},{\"@type\":\"Person\",\"name\":\"Grace\"}],\"isAccessibleForFree\":true},{\"@type\":\"FAQPage\",\"mainEntity\":[]}]}]",
+        "contact": "[{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"Organization\",\"url\":\"https:\\/\\/www.example.com\"},{\"@type\":\"WebSite\",\"name\":\"Le site\",\"url\":\"https:\\/\\/www.example.com\",\"alternateName\":\"Example\",\"description\":\"An example site\",\"inLanguage\":\"fr-FR\",\"potentialAction\":{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/example.org\\/search?q={search_term_string}\"},\"query-input\":\"required name=search_term_string\"}},{\"@type\":\"WebPage\",\"name\":\"Contact us\",\"headline\":\"Contact us\",\"inLanguage\":\"en\",\"isAccessibleForFree\":true}]}]",
+        "inactive": "[]",
+        "noSitemap": "[]",
+        "sitemapOff": "[]",
+        "slugOff": "[]",
+        "plain": "[]",
+        "news": "[{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"Corporation\",\"name\":\"Blackcube\",\"url\":\"https:\\/\\/request.test\",\"logo\":\"https:\\/\\/request.test\\/cache\\/seo\\/logo-8ace44.png\",\"email\":\"contact@example.org\",\"telephone\":\"+33 1 00 00 00 00\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"1 rue de la Paix\",\"postalCode\":\"75002\",\"addressLocality\":\"Paris\",\"addressCountry\":\"FR\"},\"vatID\":\"FR00000000000\",\"sameAs\":[\"https:\\/\\/a.example\",\"https:\\/\\/b.example\"],\"contactPoint\":{\"@type\":\"ContactPoint\",\"contactType\":\"customer service\",\"telephone\":\"+33 1 00 00 00 00\",\"email\":\"contact@example.org\"},\"foundingDate\":\"2010\",\"numberOfEmployees\":{\"@type\":\"QuantitativeValue\",\"value\":\"12\"}},{\"@type\":\"WebSite\",\"name\":\"Le site\",\"url\":\"https:\\/\\/request.test\",\"inLanguage\":\"fr-FR\",\"potentialAction\":{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/example.org\\/search?q={search_term_string}\"},\"query-input\":\"required name=search_term_string\"}},{\"@type\":\"WebPage\",\"name\":\"\",\"headline\":\"\",\"inLanguage\":\"fr-FR\",\"isAccessibleForFree\":true}]}]",
+        "bare": "[]",
+        "missing": "[]"
+    },
+    "robots": {
+        "wildcard": "User-agent: *\nDisallow: /admin\nSitemap: https://localhost/sitemap.xml",
+        "example": null
+    },
+    "sitemap": {
+        "cms": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url>\n    <loc>https://www.site.test/a-propos</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.5</priority>\n  </url>\n  <url>\n    <loc>https://www.site.test/about</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>monthly</changefreq>\n  </url>\n  <url>\n    <loc>https://www.site.test/</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.8</priority>\n  </url>\n  <url>\n    <loc>https://www.example.com/contact</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1</priority>\n  </url>\n  <url>\n    <loc>https://www.site.test/plain?a=1&amp;b=&lt;2&gt;\"'</loc>\n    <lastmod>2026-03-04</lastmod>\n    <priority>0.25</priority>\n  </url>\n  <url>\n    <loc>https://www.site.test/tags/news</loc>\n    <lastmod>2026-01-02</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1</priority>\n  </url>\n</urlset>",
+        "example": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url>\n    <loc>http://www.site.test/a-propos</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.5</priority>\n  </url>\n  <url>\n    <loc>http://www.site.test/about</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>monthly</changefreq>\n  </url>\n  <url>\n    <loc>http://www.site.test/</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.8</priority>\n  </url>\n  <url>\n    <loc>http://www.example.com/contact</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1</priority>\n  </url>\n  <url>\n    <loc>http://www.site.test/plain?a=1&amp;b=&lt;2&gt;\"'</loc>\n    <lastmod>2026-03-04</lastmod>\n    <priority>0.25</priority>\n  </url>\n  <url>\n    <loc>http://www.site.test/tags/news</loc>\n    <lastmod>2026-01-02</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1</priority>\n  </url>\n</urlset>",
+        "urls": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url>\n    <loc>https://www.site.test/a-propos</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.5</priority>\n  </url>\n  <url>\n    <loc>https://www.site.test/about</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>monthly</changefreq>\n  </url>\n  <url>\n    <loc>https://www.site.test/</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.8</priority>\n  </url>\n  <url>\n    <loc>https://www.example.com/contact</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1</priority>\n  </url>\n  <url>\n    <loc>https://www.site.test/plain?a=1&amp;b=&lt;2&gt;\"'</loc>\n    <lastmod>2026-03-04</lastmod>\n    <priority>0.25</priority>\n  </url>\n  <url>\n    <loc>https://www.site.test/tags/news</loc>\n    <lastmod>2026-01-02</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1</priority>\n  </url>\n  <url>\n    <loc>https://other.test/one?a=1&amp;b=2</loc>\n    <priority>0.2</priority>\n  </url>\n  <url>\n    <loc>https://other.test/&lt;two&gt;</loc>\n  </url>\n  <url>\n    <loc> https://other.test/three </loc>\n    <priority>0.0</priority>\n  </url>\n  <url>\n    <loc></loc>\n    <lastmod>2021-01-01</lastmod>\n  </url>\n  <url>\n    <loc>https://other.test/fré</loc>\n  </url>\n</urlset>",
+        "noNamespace": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url>\n    <loc>https://www.site.test/a-propos</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.5</priority>\n  </url>\n  <url>\n    <loc>https://www.site.test/about</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>monthly</changefreq>\n  </url>\n  <url>\n    <loc>https://www.site.test/</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.8</priority>\n  </url>\n  <url>\n    <loc>https://www.example.com/contact</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1</priority>\n  </url>\n  <url>\n    <loc>https://www.site.test/plain?a=1&amp;b=&lt;2&gt;\"'</loc>\n    <lastmod>2026-03-04</lastmod>\n    <priority>0.25</priority>\n  </url>\n  <url>\n    <loc>https://www.site.test/tags/news</loc>\n    <lastmod>2026-01-02</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1</priority>\n  </url>\n  <url>\n    <loc>https://other.test/plain</loc>\n  </url>\n</urlset>",
+        "noDeclaration": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url>\n    <loc>https://www.site.test/a-propos</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.5</priority>\n  </url>\n  <url>\n    <loc>https://www.site.test/about</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>monthly</changefreq>\n  </url>\n  <url>\n    <loc>https://www.site.test/</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.8</priority>\n  </url>\n  <url>\n    <loc>https://www.example.com/contact</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1</priority>\n  </url>\n  <url>\n    <loc>https://www.site.test/plain?a=1&amp;b=&lt;2&gt;\"'</loc>\n    <lastmod>2026-03-04</lastmod>\n    <priority>0.25</priority>\n  </url>\n  <url>\n    <loc>https://www.site.test/tags/news</loc>\n    <lastmod>2026-01-02</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1</priority>\n  </url>\n  <url>\n    <loc>https://other.test/root</loc>\n  </url>\n</urlset>",
+        "prefixed": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url>\n    <loc>https://www.site.test/a-propos</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.5</priority>\n  </url>\n  <url>\n    <loc>https://www.site.test/about</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>monthly</changefreq>\n  </url>\n  <url>\n    <loc>https://www.site.test/</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.8</priority>\n  </url>\n  <url>\n    <loc>https://www.example.com/contact</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1</priority>\n  </url>\n  <url>\n    <loc>https://www.site.test/plain?a=1&amp;b=&lt;2&gt;\"'</loc>\n    <lastmod>2026-03-04</lastmod>\n    <priority>0.25</priority>\n  </url>\n  <url>\n    <loc>https://www.site.test/tags/news</loc>\n    <lastmod>2026-01-02</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1</priority>\n  </url>\n  <url>\n    <loc>https://other.test/unprefixed</loc>\n  </url>\n</urlset>",
+        "malformed": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url>\n    <loc>https://www.site.test/a-propos</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.5</priority>\n  </url>\n  <url>\n    <loc>https://www.site.test/about</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>monthly</changefreq>\n  </url>\n  <url>\n    <loc>https://www.site.test/</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.8</priority>\n  </url>\n  <url>\n    <loc>https://www.example.com/contact</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1</priority>\n  </url>\n  <url>\n    <loc>https://www.site.test/plain?a=1&amp;b=&lt;2&gt;\"'</loc>\n    <lastmod>2026-03-04</lastmod>\n    <priority>0.25</priority>\n  </url>\n  <url>\n    <loc>https://www.site.test/tags/news</loc>\n    <lastmod>2026-01-02</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1</priority>\n  </url>\n</urlset>",
+        "mismatched": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url>\n    <loc>https://www.site.test/a-propos</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.5</priority>\n  </url>\n  <url>\n    <loc>https://www.site.test/about</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>monthly</changefreq>\n  </url>\n  <url>\n    <loc>https://www.site.test/</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.8</priority>\n  </url>\n  <url>\n    <loc>https://www.example.com/contact</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1</priority>\n  </url>\n  <url>\n    <loc>https://www.site.test/plain?a=1&amp;b=&lt;2&gt;\"'</loc>\n    <lastmod>2026-03-04</lastmod>\n    <priority>0.25</priority>\n  </url>\n  <url>\n    <loc>https://www.site.test/tags/news</loc>\n    <lastmod>2026-01-02</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1</priority>\n  </url>\n</urlset>",
+        "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url>\n    <loc>https://www.site.test/a-propos</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.5</priority>\n  </url>\n  <url>\n    <loc>https://www.site.test/about</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>monthly</changefreq>\n  </url>\n  <url>\n    <loc>https://www.site.test/</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.8</priority>\n  </url>\n  <url>\n    <loc>https://www.example.com/contact</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1</priority>\n  </url>\n  <url>\n    <loc>https://www.site.test/plain?a=1&amp;b=&lt;2&gt;\"'</loc>\n    <lastmod>2026-03-04</lastmod>\n    <priority>0.25</priority>\n  </url>\n  <url>\n    <loc>https://www.site.test/tags/news</loc>\n    <lastmod>2026-01-02</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1</priority>\n  </url>\n</urlset>",
+        "spaces": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url>\n    <loc>https://www.site.test/a-propos</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.5</priority>\n  </url>\n  <url>\n    <loc>https://www.site.test/about</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>monthly</changefreq>\n  </url>\n  <url>\n    <loc>https://www.site.test/</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.8</priority>\n  </url>\n  <url>\n    <loc>https://www.example.com/contact</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1</priority>\n  </url>\n  <url>\n    <loc>https://www.site.test/plain?a=1&amp;b=&lt;2&gt;\"'</loc>\n    <lastmod>2026-03-04</lastmod>\n    <priority>0.25</priority>\n  </url>\n  <url>\n    <loc>https://www.site.test/tags/news</loc>\n    <lastmod>2026-01-02</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1</priority>\n  </url>\n</urlset>",
+        "empty": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url>\n    <loc>https://www.site.test/a-propos</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.5</priority>\n  </url>\n  <url>\n    <loc>https://www.site.test/about</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>monthly</changefreq>\n  </url>\n  <url>\n    <loc>https://www.site.test/</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.8</priority>\n  </url>\n  <url>\n    <loc>https://www.example.com/contact</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1</priority>\n  </url>\n  <url>\n    <loc>https://www.site.test/plain?a=1&amp;b=&lt;2&gt;\"'</loc>\n    <lastmod>2026-03-04</lastmod>\n    <priority>0.25</priority>\n  </url>\n  <url>\n    <loc>https://www.site.test/tags/news</loc>\n    <lastmod>2026-01-02</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1</priority>\n  </url>\n</urlset>",
+        "bareAmpersand": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url>\n    <loc>https://www.site.test/a-propos</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.5</priority>\n  </url>\n  <url>\n    <loc>https://www.site.test/about</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>monthly</changefreq>\n  </url>\n  <url>\n    <loc>https://www.site.test/</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.8</priority>\n  </url>\n  <url>\n    <loc>https://www.example.com/contact</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1</priority>\n  </url>\n  <url>\n    <loc>https://www.site.test/plain?a=1&amp;b=&lt;2&gt;\"'</loc>\n    <lastmod>2026-03-04</lastmod>\n    <priority>0.25</priority>\n  </url>\n  <url>\n    <loc>https://www.site.test/tags/news</loc>\n    <lastmod>2026-01-02</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1</priority>\n  </url>\n</urlset>",
+        "noUrl": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url>\n    <loc>https://www.site.test/a-propos</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.5</priority>\n  </url>\n  <url>\n    <loc>https://www.site.test/about</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>monthly</changefreq>\n  </url>\n  <url>\n    <loc>https://www.site.test/</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.8</priority>\n  </url>\n  <url>\n    <loc>https://www.example.com/contact</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1</priority>\n  </url>\n  <url>\n    <loc>https://www.site.test/plain?a=1&amp;b=&lt;2&gt;\"'</loc>\n    <lastmod>2026-03-04</lastmod>\n    <priority>0.25</priority>\n  </url>\n  <url>\n    <loc>https://www.site.test/tags/news</loc>\n    <lastmod>2026-01-02</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1</priority>\n  </url>\n</urlset>"
+    },
+    "rawSitemaps": {
+        "urls": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url><loc>https://www.site.test/a-propos</loc><lastmod>1999-01-01</lastmod><priority>0.1</priority></url>\n  <url><loc>https://other.test/one?a=1&amp;b=2</loc><lastmod>2020-02-03</lastmod><changefreq>never</changefreq><priority>0.9</priority></url>\n  <url><loc><![CDATA[https://other.test/<two>]]></loc><priority>0</priority></url>\n  <url><loc> https://other.test/three </loc><lastmod>0</lastmod><priority>0.0</priority></url>\n  <url><loc>https://other.test/one?a=1&amp;b=2</loc><priority>0.2</priority></url>\n  <url><lastmod>2021-01-01</lastmod></url>\n  <url><loc>https://other.test/f<b>ou</b>r&#233;</loc><loc>https://other.test/ignored</loc></url>\n  <!-- <url><loc>https://other.test/comment</loc></url> -->\n  <other><url><loc>https://other.test/nested</loc></url></other>\n</urlset>",
+        "noNamespace": "<urlset><url><loc>https://other.test/plain</loc></url></urlset>",
+        "noDeclaration": "\n  <root xmlns=\"urn:x\"><url><loc>https://other.test/root</loc></url></root>\n",
+        "prefixed": "<s:urlset xmlns:s=\"http://www.sitemaps.org/schemas/sitemap/0.9\"><s:url><s:loc>https://other.test/prefixed</s:loc></s:url><url><loc>https://other.test/unprefixed</loc></url></s:urlset>",
+        "malformed": "<urlset><url><loc>https://other.test/broken</loc></url>",
+        "mismatched": "<urlset><url><loc>https://other.test/broken</url></loc></urlset>",
+        "text": "not xml",
+        "spaces": "  \n ",
+        "empty": "",
+        "bareAmpersand": "<urlset><url><loc>https://other.test/a?b=1&c=2</loc></url></urlset>",
+        "noUrl": "<urlset/>"
+    },
+    "markdown": {
+        "home": "Bienvenue\n\n# Un CMS & plus\n\nTexte **riche** &eacute;crit\nsur deux lignes\n\n- un\n- deux\n\n![Héro](https://www.site.test/cache/seo/hero-c000ed.png)\n\n[En savoir plus](https://www.site.test/a-propos)\n[Contact](https://example.org/contact)\n\n## Un titre sur deux lignes\n\nUn [lien interne](https://www.site.test/a-propos), un [chemin](https://www.site.test/chemin), un [lien externe](https://example.org/x), une [ancre](#ancre), un [courriel](mailto:a@example.org) et une [route de tag](https://www.site.test/tags/news).\n\nSans niveau\n\n### \n\nSans titre\n\nUn paragraphe.\n\nUn autre, avec *emphase*.\n\n![Une photo](https://www.site.test/cache/seo/photo-af0ada.png)\n\nSans image\n\n\n\nUne image absente\n\n[Voir](https://example.org/voir)\n\n![Présente](https://www.site.test/cache/seo/photo-af0ada.png)\n\n[Lire](https://www.site.test/dcore-c-999999999)\n\n## Agir\n\nMaintenant\n\n#### Écrire\n\n[Contact](//cdn.example.org/contact)\n\nindex.php\n```php\n<?php\n\necho '<b>bold</b>';\n\n```\n\nUne question ?\n\nUne réponse.\n\n42\n\n**pour cent**\n\n![Logo](https://www.site.test/cache/seo/logo-8ace44.png)\n\nRapide\n\nUne ligne\n\nUne autre\n\n[Rapide](https://www.site.test/guide/demarrer)\n\nhttps://example.org/video.mp4\n",
+        "about": "\n",
+        "aboutEn": "# About us\n\nWho we are\n",
+        "slashed": null,
+        "contactOnWildcard": null,
+        "inactive": null,
+        "slugOff": null,
+        "missing": null,
+        "bare": "\n",
+        "news": "# Les nouvelles\n\nSans balise\n\n\n\n7\n\nnouvelles\n",
+        "contact": "\n",
+        "model": "Bienvenue\n\n# Un CMS & plus\n\nTexte **riche** &eacute;crit\nsur deux lignes\n\n- un\n- deux\n\n![Héro](http://localhost:8080/cache/seo/hero-c000ed.png)\n\n[En savoir plus](http://localhost:8080/a-propos)\n[Contact](https://example.org/contact)\n\n## Un titre sur deux lignes\n\nUn [lien interne](http://localhost:8080/a-propos), un [chemin](http://localhost:8080/chemin), un [lien externe](https://example.org/x), une [ancre](#ancre), un [courriel](mailto:a@example.org) et une [route de tag](http://localhost:8080/tags/news).\n\nSans niveau\n\n### \n\nSans titre\n\nUn paragraphe.\n\nUn autre, avec *emphase*.\n\n![Une photo](http://localhost:8080/cache/seo/photo-af0ada.png)\n\nSans image\n\n\n\nUne image absente\n\n[Voir](https://example.org/voir)\n\n![Présente](http://localhost:8080/cache/seo/photo-af0ada.png)\n\n[Lire](http://localhost:8080/dcore-c-999999999)\n\n## Agir\n\nMaintenant\n\n#### Écrire\n\n[Contact](//cdn.example.org/contact)\n\nindex.php\n```php\n<?php\n\necho '<b>bold</b>';\n\n```\n\nUne question ?\n\nUne réponse.\n\n42\n\n**pour cent**\n\n![Logo](http://localhost:8080/cache/seo/logo-8ace44.png)\n\nRapide\n\nUne ligne\n\nUne autre\n\n[Rapide](http://localhost:8080/guide/demarrer)\n\nhttps://example.org/video.mp4\n\nNote\n\nInactif\n"
+    },
+    "llms": {
+        "none": "# Le projet\n\n> Un résumé\nsur deux lignes\n\n- [Racine](https://www.site.test/.md): La racine\n\n## Documentation\n- [À propos](https://www.site.test/a-propos.md): Qui nous sommes\n- [News](https://www.site.test/tags/news.md)\n\n## Plain\n- [Plain](https://www.site.test/plain?a=1&b=<2>\"'.md)\n- [Bare](https://www.site.test/bare.md)\n- [Accueil encore](https://www.site.test/.md): Un contenu complet\n",
+        "fr": "# Le projet\n\n> Un résumé\nsur deux lignes\n\n- [Racine](https://www.site.test/.md): La racine\n\n## Documentation\n- [À propos](https://www.site.test/a-propos.md): Qui nous sommes\n- [News](https://www.site.test/tags/news.md)\n\n## Plain\n- [Plain](https://www.site.test/plain?a=1&b=<2>\"'.md)\n- [Bare](https://www.site.test/bare.md)\n- [Accueil encore](https://www.site.test/.md): Un contenu complet\n",
+        "en": "# The project\n\n- [Root](https://www.site.test/about.md): 0\n\n## Contact\n- [Contact](https://www.example.com/contact.md): Write to us\n",
+        "de": "# Le projet\n\n> Un résumé\nsur deux lignes\n\n- [Racine](https://www.site.test/.md): La racine\n\n## Documentation\n- [À propos](https://www.site.test/a-propos.md): Qui nous sommes\n- [News](https://www.site.test/tags/news.md)\n\n## Plain\n- [Plain](https://www.site.test/plain?a=1&b=<2>\"'.md)\n- [Bare](https://www.site.test/bare.md)\n- [Accueil encore](https://www.site.test/.md): Un contenu complet\n"
+    },
+    "llmsFull": {
+        "none": "# Le projet\n\n> Un résumé\nsur deux lignes\n\n- [Racine](https://www.site.test/.md): La racine\n\nBienvenue\n\n### Un CMS & plus\n\nTexte **riche** &eacute;crit\nsur deux lignes\n\n- un\n- deux\n\n![Héro](https://www.site.test/cache/seo/hero-c000ed.png)\n\n[En savoir plus](https://www.site.test/a-propos)\n[Contact](https://example.org/contact)\n\n#### Un titre sur deux lignes\n\nUn [lien interne](https://www.site.test/a-propos), un [chemin](https://www.site.test/chemin), un [lien externe](https://example.org/x), une [ancre](#ancre), un [courriel](mailto:a@example.org) et une [route de tag](https://www.site.test/tags/news).\n\nSans niveau\n\n##### \n\nSans titre\n\nUn paragraphe.\n\nUn autre, avec *emphase*.\n\n![Une photo](https://www.site.test/cache/seo/photo-af0ada.png)\n\nSans image\n\n\n\nUne image absente\n\n[Voir](https://example.org/voir)\n\n![Présente](https://www.site.test/cache/seo/photo-af0ada.png)\n\n[Lire](https://www.site.test/dcore-c-999999999)\n\n#### Agir\n\nMaintenant\n\n###### Écrire\n\n[Contact](//cdn.example.org/contact)\n\nindex.php\n```php\n<?php\n\necho '<b>bold</b>';\n\n```\n\nUne question ?\n\nUne réponse.\n\n42\n\n**pour cent**\n\n![Logo](https://www.site.test/cache/seo/logo-8ace44.png)\n\nRapide\n\nUne ligne\n\nUne autre\n\n[Rapide](https://www.site.test/guide/demarrer)\n\nhttps://example.org/video.mp4\n\n\n## Documentation\n\n- [À propos](https://www.site.test/a-propos.md): Qui nous sommes\n\n\n\n\n- [News](https://www.site.test/tags/news.md)\n\n### Les nouvelles\n\nSans balise\n\n\n\n7\n\nnouvelles\n\n\n## Plain\n- [Plain](https://www.site.test/plain?a=1&b=<2>\"'.md)\n\n\n\n\n- [Bare](https://www.site.test/bare.md)\n\n\n\n\n- [Accueil encore](https://www.site.test/.md): Un contenu complet\n\nBienvenue\n\n### Un CMS & plus\n\nTexte **riche** &eacute;crit\nsur deux lignes\n\n- un\n- deux\n\n![Héro](https://www.site.test/cache/seo/hero-c000ed.png)\n\n[En savoir plus](https://www.site.test/a-propos)\n[Contact](https://example.org/contact)\n\n#### Un titre sur deux lignes\n\nUn [lien interne](https://www.site.test/a-propos), un [chemin](https://www.site.test/chemin), un [lien externe](https://example.org/x), une [ancre](#ancre), un [courriel](mailto:a@example.org) et une [route de tag](https://www.site.test/tags/news).\n\nSans niveau\n\n##### \n\nSans titre\n\nUn paragraphe.\n\nUn autre, avec *emphase*.\n\n![Une photo](https://www.site.test/cache/seo/photo-af0ada.png)\n\nSans image\n\n\n\nUne image absente\n\n[Voir](https://example.org/voir)\n\n![Présente](https://www.site.test/cache/seo/photo-af0ada.png)\n\n[Lire](https://www.site.test/dcore-c-999999999)\n\n#### Agir\n\nMaintenant\n\n###### Écrire\n\n[Contact](//cdn.example.org/contact)\n\nindex.php\n```php\n<?php\n\necho '<b>bold</b>';\n\n```\n\nUne question ?\n\nUne réponse.\n\n42\n\n**pour cent**\n\n![Logo](https://www.site.test/cache/seo/logo-8ace44.png)\n\nRapide\n\nUne ligne\n\nUne autre\n\n[Rapide](https://www.site.test/guide/demarrer)\n\nhttps://example.org/video.mp4\n\n",
+        "fr": "# Le projet\n\n> Un résumé\nsur deux lignes\n\n- [Racine](https://www.site.test/.md): La racine\n\nBienvenue\n\n### Un CMS & plus\n\nTexte **riche** &eacute;crit\nsur deux lignes\n\n- un\n- deux\n\n![Héro](https://www.site.test/cache/seo/hero-c000ed.png)\n\n[En savoir plus](https://www.site.test/a-propos)\n[Contact](https://example.org/contact)\n\n#### Un titre sur deux lignes\n\nUn [lien interne](https://www.site.test/a-propos), un [chemin](https://www.site.test/chemin), un [lien externe](https://example.org/x), une [ancre](#ancre), un [courriel](mailto:a@example.org) et une [route de tag](https://www.site.test/tags/news).\n\nSans niveau\n\n##### \n\nSans titre\n\nUn paragraphe.\n\nUn autre, avec *emphase*.\n\n![Une photo](https://www.site.test/cache/seo/photo-af0ada.png)\n\nSans image\n\n\n\nUne image absente\n\n[Voir](https://example.org/voir)\n\n![Présente](https://www.site.test/cache/seo/photo-af0ada.png)\n\n[Lire](https://www.site.test/dcore-c-999999999)\n\n#### Agir\n\nMaintenant\n\n###### Écrire\n\n[Contact](//cdn.example.org/contact)\n\nindex.php\n```php\n<?php\n\necho '<b>bold</b>';\n\n```\n\nUne question ?\n\nUne réponse.\n\n42\n\n**pour cent**\n\n![Logo](https://www.site.test/cache/seo/logo-8ace44.png)\n\nRapide\n\nUne ligne\n\nUne autre\n\n[Rapide](https://www.site.test/guide/demarrer)\n\nhttps://example.org/video.mp4\n\n\n## Documentation\n\n- [À propos](https://www.site.test/a-propos.md): Qui nous sommes\n\n\n\n\n- [News](https://www.site.test/tags/news.md)\n\n### Les nouvelles\n\nSans balise\n\n\n\n7\n\nnouvelles\n\n\n## Plain\n- [Plain](https://www.site.test/plain?a=1&b=<2>\"'.md)\n\n\n\n\n- [Bare](https://www.site.test/bare.md)\n\n\n\n\n- [Accueil encore](https://www.site.test/.md): Un contenu complet\n\nBienvenue\n\n### Un CMS & plus\n\nTexte **riche** &eacute;crit\nsur deux lignes\n\n- un\n- deux\n\n![Héro](https://www.site.test/cache/seo/hero-c000ed.png)\n\n[En savoir plus](https://www.site.test/a-propos)\n[Contact](https://example.org/contact)\n\n#### Un titre sur deux lignes\n\nUn [lien interne](https://www.site.test/a-propos), un [chemin](https://www.site.test/chemin), un [lien externe](https://example.org/x), une [ancre](#ancre), un [courriel](mailto:a@example.org) et une [route de tag](https://www.site.test/tags/news).\n\nSans niveau\n\n##### \n\nSans titre\n\nUn paragraphe.\n\nUn autre, avec *emphase*.\n\n![Une photo](https://www.site.test/cache/seo/photo-af0ada.png)\n\nSans image\n\n\n\nUne image absente\n\n[Voir](https://example.org/voir)\n\n![Présente](https://www.site.test/cache/seo/photo-af0ada.png)\n\n[Lire](https://www.site.test/dcore-c-999999999)\n\n#### Agir\n\nMaintenant\n\n###### Écrire\n\n[Contact](//cdn.example.org/contact)\n\nindex.php\n```php\n<?php\n\necho '<b>bold</b>';\n\n```\n\nUne question ?\n\nUne réponse.\n\n42\n\n**pour cent**\n\n![Logo](https://www.site.test/cache/seo/logo-8ace44.png)\n\nRapide\n\nUne ligne\n\nUne autre\n\n[Rapide](https://www.site.test/guide/demarrer)\n\nhttps://example.org/video.mp4\n\n",
+        "en": "# The project\n\n- [Root](https://www.site.test/about.md): 0\n\n### About us\n\nWho we are\n\n\n## Contact\n- [Contact](https://www.example.com/contact.md): Write to us\n\n\n\n",
+        "de": "# Le projet\n\n> Un résumé\nsur deux lignes\n\n- [Racine](https://www.site.test/.md): La racine\n\nBienvenue\n\n### Un CMS & plus\n\nTexte **riche** &eacute;crit\nsur deux lignes\n\n- un\n- deux\n\n![Héro](https://www.site.test/cache/seo/hero-c000ed.png)\n\n[En savoir plus](https://www.site.test/a-propos)\n[Contact](https://example.org/contact)\n\n#### Un titre sur deux lignes\n\nUn [lien interne](https://www.site.test/a-propos), un [chemin](https://www.site.test/chemin), un [lien externe](https://example.org/x), une [ancre](#ancre), un [courriel](mailto:a@example.org) et une [route de tag](https://www.site.test/tags/news).\n\nSans niveau\n\n##### \n\nSans titre\n\nUn paragraphe.\n\nUn autre, avec *emphase*.\n\n![Une photo](https://www.site.test/cache/seo/photo-af0ada.png)\n\nSans image\n\n\n\nUne image absente\n\n[Voir](https://example.org/voir)\n\n![Présente](https://www.site.test/cache/seo/photo-af0ada.png)\n\n[Lire](https://www.site.test/dcore-c-999999999)\n\n#### Agir\n\nMaintenant\n\n###### Écrire\n\n[Contact](//cdn.example.org/contact)\n\nindex.php\n```php\n<?php\n\necho '<b>bold</b>';\n\n```\n\nUne question ?\n\nUne réponse.\n\n42\n\n**pour cent**\n\n![Logo](https://www.site.test/cache/seo/logo-8ace44.png)\n\nRapide\n\nUne ligne\n\nUne autre\n\n[Rapide](https://www.site.test/guide/demarrer)\n\nhttps://example.org/video.mp4\n\n\n## Documentation\n\n- [À propos](https://www.site.test/a-propos.md): Qui nous sommes\n\n\n\n\n- [News](https://www.site.test/tags/news.md)\n\n### Les nouvelles\n\nSans balise\n\n\n\n7\n\nnouvelles\n\n\n## Plain\n- [Plain](https://www.site.test/plain?a=1&b=<2>\"'.md)\n\n\n\n\n- [Bare](https://www.site.test/bare.md)\n\n\n\n\n- [Accueil encore](https://www.site.test/.md): Un contenu complet\n\nBienvenue\n\n### Un CMS & plus\n\nTexte **riche** &eacute;crit\nsur deux lignes\n\n- un\n- deux\n\n![Héro](https://www.site.test/cache/seo/hero-c000ed.png)\n\n[En savoir plus](https://www.site.test/a-propos)\n[Contact](https://example.org/contact)\n\n#### Un titre sur deux lignes\n\nUn [lien interne](https://www.site.test/a-propos), un [chemin](https://www.site.test/chemin), un [lien externe](https://example.org/x), une [ancre](#ancre), un [courriel](mailto:a@example.org) et une [route de tag](https://www.site.test/tags/news).\n\nSans niveau\n\n##### \n\nSans titre\n\nUn paragraphe.\n\nUn autre, avec *emphase*.\n\n![Une photo](https://www.site.test/cache/seo/photo-af0ada.png)\n\nSans image\n\n\n\nUne image absente\n\n[Voir](https://example.org/voir)\n\n![Présente](https://www.site.test/cache/seo/photo-af0ada.png)\n\n[Lire](https://www.site.test/dcore-c-999999999)\n\n#### Agir\n\nMaintenant\n\n###### Écrire\n\n[Contact](//cdn.example.org/contact)\n\nindex.php\n```php\n<?php\n\necho '<b>bold</b>';\n\n```\n\nUne question ?\n\nUne réponse.\n\n42\n\n**pour cent**\n\n![Logo](https://www.site.test/cache/seo/logo-8ace44.png)\n\nRapide\n\nUne ligne\n\nUne autre\n\n[Rapide](https://www.site.test/guide/demarrer)\n\nhttps://example.org/video.mp4\n\n"
+    },
+    "cached": [
+        "seo/author-fe6671.png",
+        "seo/hero-c000ed.png",
+        "seo/logo-8ace44.png",
+        "seo/photo-af0ada.png",
+        "seo/photo-bbff03.png"
+    ]
+}

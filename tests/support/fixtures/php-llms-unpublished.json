@@ -1,0 +1,4 @@
+{
+    "llms": "# Project\n\n- [Root](https://www.site.test/llms-page.md): Page\n\n## Heading\n- [Under the heading](https://www.site.test/llms-page.md): Page\n\n## Kept section\n- [Kept section](https://www.site.test/llms-page.md): Page\n- [After the hidden tag](https://www.site.test/llms-page.md): Page\n",
+    "llmsFull": "# Project\n\n- [Root](https://www.site.test/llms-page.md): Page\n\n\n\n\n## Heading\n\n- [Under the heading](https://www.site.test/llms-page.md): Page\n\n\n\n\n## Kept section\n- [Kept section](https://www.site.test/llms-page.md): Page\n\n\n\n\n- [After the hidden tag](https://www.site.test/llms-page.md): Page\n\n\n\n"
+}

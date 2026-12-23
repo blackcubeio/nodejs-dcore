@@ -1,0 +1,237 @@
+[
+    {
+        "name": "one",
+        "result": "a",
+        "statements": [
+            "SELECT * FROM `nodeDcoreCacheItems` WHERE `nodeDcoreCacheItems`.`id` = 1",
+            "SELECT MAX(`dateUpdate`) FROM `nodeDcoreCacheItems`",
+            "SHOW CREATE TABLE `nodeDcoreCacheItems`",
+            "SELECT\n    `COLUMN_NAME`,\n    `COLUMN_DEFAULT`,\n    `IS_NULLABLE`,\n    `CHARACTER_SET_NAME`,\n    `COLLATION_NAME`,\n    `COLUMN_TYPE`,\n    `COLUMN_KEY`,\n    `EXTRA`,\n    `COLUMN_COMMENT`\nFROM `INFORMATION_SCHEMA`.`COLUMNS`\nWHERE `TABLE_SCHEMA` = COALESCE(NULL, DATABASE())\n    AND `TABLE_NAME` = 'nodeDcoreCacheItems'\nORDER BY `ORDINAL_POSITION`",
+            "SHOW CREATE TABLE `nodeDcoreCacheItems`",
+            "SELECT `TABLE_COMMENT`\nFROM `INFORMATION_SCHEMA`.`TABLES`\nWHERE\n      `TABLE_SCHEMA` = COALESCE(NULL, DATABASE()) AND\n      `TABLE_NAME` = 'nodeDcoreCacheItems';",
+            "SELECT\n    `kcu`.`CONSTRAINT_NAME` AS `name`,\n    `kcu`.`COLUMN_NAME` AS `column_name`,\nCASE\n    WHEN NULL IS NULL AND `kcu`.`REFERENCED_TABLE_SCHEMA` = DATABASE() THEN ''\nELSE `kcu`.`REFERENCED_TABLE_SCHEMA`\nEND AS `foreign_table_schema`,\n    `kcu`.`REFERENCED_TABLE_NAME` AS `foreign_table_name`,\n    `kcu`.`REFERENCED_COLUMN_NAME` AS `foreign_column_name`,\n    `rc`.`UPDATE_RULE` AS `on_update`,\n    `rc`.`DELETE_RULE` AS `on_delete`,\n    `kcu`.`ORDINAL_POSITION` AS `position`\nFROM `information_schema`.`KEY_COLUMN_USAGE` AS `kcu`\nJOIN `information_schema`.`REFERENTIAL_CONSTRAINTS` AS `rc` ON\n    `rc`.`CONSTRAINT_SCHEMA` = `kcu`.`TABLE_SCHEMA` AND\n    `rc`.`TABLE_NAME` = `kcu`.`TABLE_NAME` AND\n    `rc`.`CONSTRAINT_NAME` = `kcu`.`CONSTRAINT_NAME`\nWHERE\n    `kcu`.`TABLE_SCHEMA` = COALESCE(:schemaName, DATABASE()) AND\n    `kcu`.`TABLE_NAME` = 'nodeDcoreCacheItems'\nORDER BY `position` ASC",
+            "SELECT\n    `s`.`INDEX_NAME` AS `name`,\n    `s`.`COLUMN_NAME` AS `column_name`,\n    `s`.`NON_UNIQUE` ^ 1 AS `is_unique`,\n    `s`.`INDEX_NAME` = 'PRIMARY' AS `is_primary_key`\nFROM `information_schema`.`STATISTICS` AS `s`\nWHERE\n    `s`.`TABLE_SCHEMA` = COALESCE(NULL, DATABASE()) AND\n    `s`.`INDEX_SCHEMA` = `s`.`TABLE_SCHEMA` AND\n    `s`.`TABLE_NAME` = 'nodeDcoreCacheItems'\nORDER BY `s`.`SEQ_IN_INDEX` ASC"
+        ],
+        "keys": [
+            "dcore.nodeDcoreCacheItems.4c93acbe201838ff78d596ac09541fc67d6da756"
+        ]
+    },
+    {
+        "name": "one again",
+        "result": "a",
+        "statements": [],
+        "keys": []
+    },
+    {
+        "name": "another one",
+        "result": "b",
+        "statements": [
+            "SELECT * FROM `nodeDcoreCacheItems` WHERE `nodeDcoreCacheItems`.`id` = 2"
+        ],
+        "keys": [
+            "dcore.nodeDcoreCacheItems.ec5c0aa11c2d1651e4455b8caf86f0fa5b0f3309"
+        ]
+    },
+    {
+        "name": "all",
+        "result": [
+            "a",
+            "b"
+        ],
+        "statements": [
+            "SELECT * FROM `nodeDcoreCacheItems` WHERE `nodeDcoreCacheItems`.`active` = TRUE ORDER BY `id`"
+        ],
+        "keys": [
+            "dcore.nodeDcoreCacheItems.e5b3023be8a56fe5dea29c69d9ef42c4927a57bf"
+        ]
+    },
+    {
+        "name": "all again",
+        "result": [
+            "a",
+            "b"
+        ],
+        "statements": [],
+        "keys": []
+    },
+    {
+        "name": "scalar",
+        "result": "3",
+        "statements": [
+            "SELECT COUNT(*) FROM `nodeDcoreCacheItems`"
+        ],
+        "keys": [
+            "dcore.nodeDcoreCacheItems.f355c15504ff7ffcdc40f6057d9a333019524fc7"
+        ]
+    },
+    {
+        "name": "scalar again",
+        "result": "3",
+        "statements": [],
+        "keys": []
+    },
+    {
+        "name": "one without the scope",
+        "result": "a",
+        "statements": [
+            "SELECT * FROM `nodeDcoreCacheItems` WHERE `nodeDcoreCacheItems`.`id` = 1"
+        ],
+        "keys": []
+    },
+    {
+        "name": "no row",
+        "result": null,
+        "statements": [
+            "SELECT * FROM `nodeDcoreCacheItems` WHERE `nodeDcoreCacheItems`.`id` = 99"
+        ],
+        "keys": [
+            "dcore.nodeDcoreCacheItems.5641f965fc96804b3d4ba306e4cecb0353f81182"
+        ]
+    },
+    {
+        "name": "no row again",
+        "result": null,
+        "statements": [
+            "SELECT * FROM `nodeDcoreCacheItems` WHERE `nodeDcoreCacheItems`.`id` = 99"
+        ],
+        "keys": [
+            "dcore.nodeDcoreCacheItems.5641f965fc96804b3d4ba306e4cecb0353f81182"
+        ]
+    },
+    {
+        "name": "no rows",
+        "result": [],
+        "statements": [
+            "SELECT * FROM `nodeDcoreCacheItems` WHERE `nodeDcoreCacheItems`.`id` = 99"
+        ],
+        "keys": [
+            "dcore.nodeDcoreCacheItems.353c4eb9817c54660a447f6220d5b8732f793783"
+        ]
+    },
+    {
+        "name": "no rows again",
+        "result": [],
+        "statements": [],
+        "keys": []
+    },
+    {
+        "name": "emulated one",
+        "result": null,
+        "statements": [],
+        "keys": []
+    },
+    {
+        "name": "emulated all",
+        "result": [],
+        "statements": [],
+        "keys": []
+    },
+    {
+        "name": "emulated scalar",
+        "result": null,
+        "statements": [],
+        "keys": []
+    },
+    {
+        "name": "write through the model",
+        "result": "b2",
+        "statements": [
+            "SELECT * FROM `nodeDcoreCacheItems` WHERE `nodeDcoreCacheItems`.`id` = 2",
+            "UPDATE `nodeDcoreCacheItems` SET `name`='b2', `dateUpdate`='2026-02-01 11:00:00.000000' WHERE `id` = 2"
+        ],
+        "keys": []
+    },
+    {
+        "name": "all after the write",
+        "result": [
+            "a",
+            "b2"
+        ],
+        "statements": [
+            "SELECT MAX(`dateUpdate`) FROM `nodeDcoreCacheItems`",
+            "SELECT * FROM `nodeDcoreCacheItems` WHERE `nodeDcoreCacheItems`.`active` = TRUE ORDER BY `id`"
+        ],
+        "keys": [
+            "dcore.nodeDcoreCacheItems.e5b3023be8a56fe5dea29c69d9ef42c4927a57bf"
+        ]
+    },
+    {
+        "name": "all after the write again",
+        "result": [
+            "a",
+            "b2"
+        ],
+        "statements": [],
+        "keys": []
+    },
+    {
+        "name": "write beside the model",
+        "result": 1,
+        "statements": [
+            "UPDATE `nodeDcoreCacheItems` SET `name` = 'a9', `dateUpdate` = '2026-03-01 09:00:00' WHERE `id` = 1"
+        ],
+        "keys": []
+    },
+    {
+        "name": "all, stale",
+        "result": [
+            "a",
+            "b2"
+        ],
+        "statements": [],
+        "keys": []
+    },
+    {
+        "name": "reset",
+        "result": null,
+        "statements": [],
+        "keys": []
+    },
+    {
+        "name": "all after the reset",
+        "result": [
+            "a9",
+            "b2"
+        ],
+        "statements": [
+            "SELECT MAX(`dateUpdate`) FROM `nodeDcoreCacheItems`",
+            "SELECT * FROM `nodeDcoreCacheItems` WHERE `nodeDcoreCacheItems`.`active` = TRUE ORDER BY `id`"
+        ],
+        "keys": [
+            "dcore.nodeDcoreCacheItems.e5b3023be8a56fe5dea29c69d9ef42c4927a57bf"
+        ]
+    },
+    {
+        "name": "two tables",
+        "result": "c",
+        "statements": [
+            "SELECT * FROM `nodeDcoreCacheItems` WHERE `nodeDcoreCacheItems`.`id` = 3",
+            "SELECT MAX(`date`) FROM ((SELECT MAX(`dateUpdate`) as `date` FROM `nodeDcoreCacheItems`) UNION ( SELECT MAX(`dateUpdate`) as `date` FROM `nodeDcoreCacheOthers` )) `sub`"
+        ],
+        "keys": [
+            "dcore.nodeDcoreCacheItems.fa5d3f2b9dd4824b79153eda2cdc23a3911fecb3"
+        ]
+    },
+    {
+        "name": "two tables again",
+        "result": "c",
+        "statements": [],
+        "keys": []
+    },
+    {
+        "name": "without a cache",
+        "result": "c",
+        "statements": [
+            "SELECT * FROM `nodeDcoreCacheItems` WHERE `nodeDcoreCacheItems`.`id` = 3"
+        ],
+        "keys": []
+    },
+    {
+        "name": "without a cache again",
+        "result": "c",
+        "statements": [
+            "SELECT * FROM `nodeDcoreCacheItems` WHERE `nodeDcoreCacheItems`.`id` = 3"
+        ],
+        "keys": []
+    }
+]

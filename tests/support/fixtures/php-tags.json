@@ -1,0 +1,316 @@
+{
+    "initial": {
+        "tags": [],
+        "tagCount": 0,
+        "hasTag": [
+            false,
+            false,
+            false,
+            false,
+            false
+        ],
+        "livingTags": [
+            0,
+            1,
+            2,
+            3,
+            4
+        ]
+    },
+    "gestures": [
+        {
+            "method": "attachTag",
+            "targets": [
+                0
+            ],
+            "state": {
+                "tags": [
+                    0
+                ],
+                "tagCount": 1,
+                "hasTag": [
+                    true,
+                    false,
+                    false,
+                    false,
+                    false
+                ],
+                "livingTags": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                ]
+            }
+        },
+        {
+            "method": "attachTag",
+            "targets": [
+                2
+            ],
+            "state": {
+                "tags": [
+                    0,
+                    2
+                ],
+                "tagCount": 2,
+                "hasTag": [
+                    true,
+                    false,
+                    true,
+                    false,
+                    false
+                ],
+                "livingTags": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                ]
+            }
+        },
+        {
+            "method": "attachTag",
+            "targets": [
+                0
+            ],
+            "state": {
+                "tags": [
+                    0,
+                    2
+                ],
+                "tagCount": 2,
+                "hasTag": [
+                    true,
+                    false,
+                    true,
+                    false,
+                    false
+                ],
+                "livingTags": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                ]
+            }
+        },
+        {
+            "method": "detachTag",
+            "targets": [
+                4
+            ],
+            "state": {
+                "tags": [
+                    0,
+                    2
+                ],
+                "tagCount": 2,
+                "hasTag": [
+                    true,
+                    false,
+                    true,
+                    false,
+                    false
+                ],
+                "livingTags": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                ]
+            }
+        },
+        {
+            "method": "syncTags",
+            "targets": [
+                2,
+                3,
+                4
+            ],
+            "state": {
+                "tags": [
+                    2,
+                    3,
+                    4
+                ],
+                "tagCount": 3,
+                "hasTag": [
+                    false,
+                    false,
+                    true,
+                    true,
+                    true
+                ],
+                "livingTags": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                ]
+            }
+        },
+        {
+            "method": "syncTags",
+            "targets": [
+                4,
+                4,
+                1
+            ],
+            "state": {
+                "tags": [
+                    1,
+                    4
+                ],
+                "tagCount": 2,
+                "hasTag": [
+                    false,
+                    true,
+                    false,
+                    false,
+                    true
+                ],
+                "livingTags": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                ]
+            }
+        },
+        {
+            "method": "detachTag",
+            "targets": [
+                4
+            ],
+            "state": {
+                "tags": [
+                    1
+                ],
+                "tagCount": 1,
+                "hasTag": [
+                    false,
+                    true,
+                    false,
+                    false,
+                    false
+                ],
+                "livingTags": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                ]
+            }
+        },
+        {
+            "method": "detachTag",
+            "targets": [
+                4
+            ],
+            "state": {
+                "tags": [
+                    1
+                ],
+                "tagCount": 1,
+                "hasTag": [
+                    false,
+                    true,
+                    false,
+                    false,
+                    false
+                ],
+                "livingTags": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                ]
+            }
+        },
+        {
+            "method": "syncTags",
+            "targets": [
+                1
+            ],
+            "state": {
+                "tags": [
+                    1
+                ],
+                "tagCount": 1,
+                "hasTag": [
+                    false,
+                    true,
+                    false,
+                    false,
+                    false
+                ],
+                "livingTags": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                ]
+            }
+        },
+        {
+            "method": "syncTags",
+            "targets": [],
+            "state": {
+                "tags": [],
+                "tagCount": 0,
+                "hasTag": [
+                    false,
+                    false,
+                    false,
+                    false,
+                    false
+                ],
+                "livingTags": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                ]
+            }
+        },
+        {
+            "method": "syncTags",
+            "targets": [
+                3,
+                0
+            ],
+            "state": {
+                "tags": [
+                    0,
+                    3
+                ],
+                "tagCount": 2,
+                "hasTag": [
+                    true,
+                    false,
+                    false,
+                    true,
+                    false
+                ],
+                "livingTags": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                ]
+            }
+        }
+    ]
+}
