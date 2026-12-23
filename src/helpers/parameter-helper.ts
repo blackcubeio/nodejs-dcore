@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { phpStrtoupper } from '@blackcube/php-js-toolkit';
+import { phpStrtoupper } from '@blackcube/php-compat';
 import { Dcore } from '../dcore';
 import { Parameter } from '../models/index';
 

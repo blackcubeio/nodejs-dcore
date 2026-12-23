@@ -5,7 +5,7 @@
  */
 
 import type { AbstractActiveRecord } from '@blackcube/active-record';
-import { phpUcfirst } from '@blackcube/php-js-toolkit';
+import { phpUcfirst } from '@blackcube/php-compat';
 import { SortDirection } from '@blackcube/query';
 import type { IIdentified, IOrderedConfig } from '../interfaces/model.interfaces';
 import type { IMixinArguments } from '../internal/mixin';

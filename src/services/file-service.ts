@@ -7,7 +7,7 @@
 import { posix } from 'node:path';
 import type { AbstractActiveRecord } from '@blackcube/active-record';
 import type { FileProvider } from '@blackcube/fileprovider';
-import { isPlainObject, PHP_ASCII_SPACE, phpStrtolower, phpUcfirst } from '@blackcube/php-js-toolkit';
+import { isPlainObject, PHP_ASCII_SPACE, phpStrtolower, phpUcfirst } from '@blackcube/php-compat';
 import { Dcore } from '../dcore';
 import { type Bloc, ElasticSchema } from '../models/index';
 

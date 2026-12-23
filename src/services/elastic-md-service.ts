@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { PHP_ASCII_SPACE, PHP_SPACE, phpInteger, phpString, phpStrtr, phpTrim } from '@blackcube/php-js-toolkit';
+import { PHP_ASCII_SPACE, PHP_SPACE, phpInteger, phpString, phpStrtr, phpTrim } from '@blackcube/php-compat';
 import { Dcore } from '../dcore';
 import { ContentHelper } from '../helpers/content-helper';
 import { Element } from '../helpers/element';

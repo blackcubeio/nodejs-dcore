@@ -86,7 +86,8 @@ const page = await Entities.Content.query().andWhere({ slugId: 12 }).one();
 ```
 
 - A Model reads and writes everything. `dateCreate` and `dateUpdate` are set when it is inserted and updated.
-- An Entity extends the Model of the same name; its `query()` is `publishable().cache({ ttl: 3600 })`.
+- An Entity extends the Model of the same name; its `query()` is `publishable().cache({ ttl: 3600 })` — `cache({ ttl: 3600 })`
+  alone for `LlmMenu`.
 - A relation gives records of the kind of the record it is read from: Entities from an Entity, Models from a Model.
   A relation read from an Entity is publishable too.
 
@@ -122,12 +123,13 @@ A query of dcore carries six scopes, each called with an object:
 
 ```typescript
 const news = await Models.Content.query()
+    .atDate({ date: '2026-12-24 00:00:00' })
     .publishable()
     .language({ languageId: 'fr' })
-    .atDate({ date: '2026-12-24 00:00:00' })
     .all();
 ```
 
+A scope is applied when it is called: `atDate` goes before `available` or `publishable`, which read the date it set.
 The SQL of each scope is the SQL of the PHP, condition for condition.
 
 ## Cache
@@ -181,7 +183,7 @@ const robots = await new RobotsService().generate(host);
 const sitemap = await new SitemapService().generate(host, 'www.example.com', 'https');
 
 const elasticMd = new ElasticMdService();
-const page = await new MdService(elasticMd).generate(host, 'www.example.com', '/about', 'https');
+const page = await new MdService(elasticMd).generate(host, 'www.example.com', 'about', 'https');
 const llms = await new LlmsService(elasticMd).generate('https', 'www.example.com', 'en');
 const llmsFull = await new LlmsService(elasticMd).generateFull('https', 'www.example.com', 'en');
 ```
@@ -192,7 +194,7 @@ const llmsFull = await new LlmsService(elasticMd).generateFull('https', 'www.exa
 | `JsonLdBuilder.build(slugId, host)` | nothing without an active Xeo; one graph: Organization, WebSite, the type of the page, FAQ, images, videos. The global entry of the host, else the one of the host 1 |
 | `RobotsService.generate(host)` | the `rawData` of the active `Robots` entry of the host, else `null` |
 | `SitemapService.generate(host, hostname, scheme)` | the published contents and tags whose slug and sitemap are active, then the URLs of the `Sitemap` entry of the host; `null` without a URL |
-| `MdService.generate(host, hostname, path, scheme)` | the markdown of the element behind a path, `null` without one |
+| `MdService.generate(host, hostname, path, scheme)` | the markdown of the element behind a path — the `path` of its slug, as it is stored —, `null` without one |
 | `ElasticMdService.renderMarkdown(model, scheme, hostname)` | the `mdMapping` template of each schema, line by line; stored images by their public URL, internal links absolute |
 | `LlmsService.generate`, `generateFull` | `llms.txt` and `llms-full.txt` from the tree of `LlmMenu` and the parameters `PROJECT` / `NAME` and `PROJECT` / `SUMMARY` |
 
