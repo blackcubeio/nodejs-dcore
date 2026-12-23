@@ -95,11 +95,11 @@ Any call that reads or writes the model has read it; the helpers and the service
 
 ## Build
 
-`npm run build` → `dist/`: CommonJS (`dist/index.cjs`), ES module, declarations (`package.json:39-45`). The archive holds `dist` only (`package.json:18-20`).
+`npm run build` → `dist/`: CommonJS (`dist/index.cjs`), ES module, declarations. The archive holds `dist`, `docs`, `llm-doc` and `CHANGELOG.md` (`package.json`, `files`).
 
 ## Tests
 
-`npm test` (jest): 39 spec files, 375 `it()` declarations in the sources. The cases of the Cests of the PHP package, case for case, and what PHP gave for the same calls.
+`npm test` (jest): 39 spec files, 377 `it()` declarations in the sources. The cases of the Cests of the PHP package, case for case, and what PHP gave for the same calls.
 
 - The cases that need a database read `DB_URL` (`mysql://login:password@host:port/databaseName`) and `DB_TABLE_PREFIX` from `.env` or from the environment (`tests/support/database-helper.ts:12-23`); without `DB_URL` they are skipped.
 - They create and drop tables of their own, named `nodeDcore…`, with the rows the migrations of PHP write. Files are real ones, in a temporary folder. No mock.
