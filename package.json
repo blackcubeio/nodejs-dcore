@@ -30,10 +30,10 @@
         "CHANGELOG.md"
     ],
     "dependencies": {
-        "@blackcube/active-record": "^1.0.0",
-        "@blackcube/fileprovider": "^1.0.0",
-        "@blackcube/php-compat": "^1.0.0",
-        "@blackcube/query": "^1.0.0",
+        "@blackcube/active-record": "^1.0",
+        "@blackcube/fileprovider": "^1.0",
+        "@blackcube/php-compat": "^1.0",
+        "@blackcube/query": "^1.0",
         "@xmldom/xmldom": "^0.9.12"
     },
     "devDependencies": {
