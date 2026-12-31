@@ -14,6 +14,13 @@ package.
 npm install @blackcube/dcore
 ```
 
+## Getting started
+
+The [NestJS starter](https://github.com/blackcubeio/nestjs-starter) is a complete site on this package, with
+`@blackcube/ssr` and `@blackcube/nestjs-cms`. The same starter exists for
+[Yii3](https://github.com/blackcubeio/starter), [Slim](https://github.com/blackcubeio/slim-starter),
+[Laravel](https://github.com/blackcubeio/laravel-starter) and [Rust](https://github.com/blackcubeio/rust-starter).
+
 ## Usage
 
 ```typescript
@@ -42,6 +49,7 @@ await Dcore.scope(async () => {                                    // one HTTP r
 | Package | |
 |---|---|
 | [`blackcube/dcore`](https://packagist.org/packages/blackcube/dcore) ([GitHub](https://github.com/blackcubeio/dcore)) | the PHP original |
+| [`blackcube-dcore`](https://crates.io/crates/blackcube-dcore) ([GitHub](https://github.com/blackcubeio/rust-dcore)) | the port for Rust |
 
 ## Tests
 
