@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-31
+
+- `package.json` declares its keywords: `cms`, `blackcube`, `content`, `seo`, `json-schema`, `tree`.
+- README: a Getting started section that links the starters, the Rust port under Related packages.
+- The Blackcube packages are required in `^1.0`.
+
 ## [1.0.0] - 2026-12-23
 
 Initial release, the port of `blackcube/dcore` 2.0.0.

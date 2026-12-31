@@ -16,7 +16,7 @@
 | SEO | `Xeo`, `XeoOg`, `XeoTwitter`, `JsonLdBuilder`, `RobotsService`, `SitemapService`, `MdService`, `ElasticMdService`, `LlmsService`, `JsonLdKind` |
 | Other | `FileService`, `ParameterHelper`, `ContentHelper`, `PreviewManager`, `ElasticSchemaKind` |
 | Errors | none of its own: `InvalidConfigError` (`@blackcube/active-record`), `InvalidArgumentError`, `LogicError` (`@blackcube/query`), `Error` |
-| Requires | `@blackcube/active-record` ^1.0.0, `@blackcube/query` ^1.0.0, `@blackcube/fileprovider` ^1.0.0, `@blackcube/php-compat` ^1.0.0, `@xmldom/xmldom` ^0.9.12 (`package.json`) |
+| Requires | `@blackcube/active-record` ^1.0, `@blackcube/query` ^1.0, `@blackcube/fileprovider` ^1.0, `@blackcube/php-compat` ^1.0, `@xmldom/xmldom` ^0.9.12 (`package.json`) |
 | PHP counterpart | `blackcube/dcore` |
 | License | BSD-3-Clause |
 
