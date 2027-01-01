@@ -42,6 +42,7 @@ export class HandlerDescriptorFactory {
                     info.method ?? null,
                     info.expects ?? [],
                     async () => await this.buildElementData(element, info.expects ?? []),
+                    type?.isNoLanguage() === true,
                 );
             }
         }

@@ -87,7 +87,7 @@ Same API on `Tag` with `TagTranslationGroup`.
 ## Schemas and types
 
 - `ElasticSchema`: `getKind(): ElasticSchemaKind` (`COMMON` everywhere but SEO, `PAGE` contents and tags, `BLOC` blocs, `XEO` SEO blocs and GlobalXeo), `getMdMapping()` (the markdown template, `xeo.md`), `isBuiltin()`, `isHidden()`, `getOrder()`, `isActive()`.
-- `Type`: `getName()`, `getHandler()` (the name of the SSR route that renders the elements of the type), `isContentAllowed()`, `isTagAllowed()`, `getElasticSchemasQuery()` (the schemas allowed).
+- `Type`: `getName()`, `getHandler()` (the name of the SSR route that renders the elements of the type), `isContentAllowed()`, `isTagAllowed()`, `isNoLanguage()` (the language of an element of this type is left out of the request), `getElasticSchemasQuery()` (the schemas allowed).
 - `SchemaSchema`: a regular schema → a SEO schema, with a JSON `mapping`.
 
 ## Hosts, languages, parameters, menus

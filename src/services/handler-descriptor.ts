@@ -21,6 +21,7 @@ export class HandlerDescriptor {
         protected readonly method: string | null = null,
         protected readonly expects: string[] = [],
         protected readonly dataLoader: IHandlerDataLoader | null = null,
+        protected readonly noLanguage = false,
     ) {
     }
 
@@ -50,5 +51,12 @@ export class HandlerDescriptor {
 
     getMode(): string {
         return this.mode;
+    }
+
+    /**
+     * Whether the Type of the element asks that its language is not forced on the request.
+     */
+    isNoLanguage(): boolean {
+        return this.noLanguage;
     }
 }
