@@ -24,7 +24,20 @@ dbDescribe('TypeCest', () => {
         expect(type.getId()).not.toBeNull();
         expect(type.isContentAllowed()).toBe(true);
         expect(type.isTagAllowed()).toBe(true);
+        expect(type.isNoLanguage()).toBe(false);
         expect(type.getDateCreate()).not.toBeNull();
+    });
+
+    it('testNoLanguage', async () => {
+        const type = new Type();
+
+        type.setName('language redirection');
+        type.setNoLanguage(true);
+        await type.save();
+
+        const stored = await Type.query().andWhere({ id: type.getId() }).one() as Type;
+
+        expect(stored.isNoLanguage()).toBe(true);
     });
 
     it('testUpdate', async () => {

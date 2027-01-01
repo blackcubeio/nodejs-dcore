@@ -22,6 +22,8 @@ export abstract class BaseType extends WithModelKind(MagicActiveRecord) {
 
     protected tagAllowed = true;
 
+    protected noLanguage = false;
+
     protected dateCreate: Date | null = null;
 
     protected dateUpdate: Date | null = null;
@@ -61,6 +63,13 @@ export abstract class BaseType extends WithModelKind(MagicActiveRecord) {
         return this.contentAllowed;
     }
 
+    /**
+     * Whether the language of an element of this type is left out of the request.
+     */
+    isNoLanguage(): boolean {
+        return this.noLanguage;
+    }
+
     isTagAllowed(): boolean {
         return this.tagAllowed;
     }
@@ -75,6 +84,10 @@ export abstract class BaseType extends WithModelKind(MagicActiveRecord) {
 
     setName(name: string): void {
         this.name = name;
+    }
+
+    setNoLanguage(noLanguage: boolean): void {
+        this.noLanguage = noLanguage;
     }
 
     setTagAllowed(tagAllowed: boolean): void {

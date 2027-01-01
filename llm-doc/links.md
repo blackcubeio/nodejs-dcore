@@ -56,11 +56,11 @@ Route format: `dcore-c-<id>` (content), `dcore-t-<id>` (tag). Measured on the bu
 
 | Method | Behaviour |
 |---|---|
-| `await fromElement(element: Content \| Tag): HandlerDescriptor \| null` | route = `Type.getHandler()` of the element; info = `routeProvider.getHandlerInfo(route)`, else `getErrorHandlerInfoByRoute(route)`; `null` without handler or info (`:29-50`) |
-| `await fromError(route, languageId): HandlerDescriptor \| null` | the `Type` whose handler is the route, then the first active Content (then Tag) of the type in the language, else in any language, then `fromElement()` (`:56-68`, `:135-156`) |
-| `simple(handlerClass, mode, expects = [], dataLoader = null): HandlerDescriptor` | for the special routes (robots, sitemap, llms, markdown) (`:73-80`) |
+| `await fromElement(element: Content \| Tag): HandlerDescriptor \| null` | route = `Type.getHandler()` of the element; info = `routeProvider.getHandlerInfo(route)`, else `getErrorHandlerInfoByRoute(route)`; `null` without handler or info. The descriptor carries `Type.isNoLanguage()` (`:29-51`) |
+| `await fromError(route, languageId): HandlerDescriptor \| null` | the `Type` whose handler is the route, then the first active Content (then Tag) of the type in the language, else in any language, then `fromElement()` (`:57-69`, `:136-157`) |
+| `simple(handlerClass, mode, expects = [], dataLoader = null): HandlerDescriptor` | for the special routes (robots, sitemap, llms, markdown) (`:74-81`) |
 
-`HandlerDescriptor` (`src/services/handler-descriptor.ts`): `getClass()`, `getMode()`, `getMethod()`, `getExpects()`, `await getData()` (built when asked). The data of an element is a list in the order of `expects` (`:88-130`):
+`HandlerDescriptor` (`src/services/handler-descriptor.ts`): `getClass()`, `getMode()`, `getMethod()`, `getExpects()`, `await getData()` (built when asked), `isNoLanguage()` (whether the Type of the element asks that its language is not forced on the request; `false` for a special route). The data of an element is a list in the order of `expects` (`:89-131`):
 
 | `expects` | Value |
 |---|---|
