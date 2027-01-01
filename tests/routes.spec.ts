@@ -492,4 +492,21 @@ dbDescribe('the routes and the links of dcore, against the PHP', () => {
         expect(await descriptor.getData()).toEqual({ path: 'about' });
         expect(built).toBe(1);
     });
+
+    it('carries on the descriptor what the type says of the language', async () => {
+        const factory = new HandlerDescriptorFactory(new MeasuredRouteProvider());
+        const about = async (): Promise<ContentEntity> => await ContentEntity.query().andWhere({ id: contents.about.getId() }).one() as ContentEntity;
+        const forced = await factory.fromElement(await about());
+
+        const page = await Type.query().andWhere({ handler: 'page' }).one() as Type;
+
+        page.setNoLanguage(true);
+        await page.save();
+
+        const left = await factory.fromElement(await about());
+
+        expect(forced?.isNoLanguage()).toBe(false);
+        expect(left?.isNoLanguage()).toBe(true);
+        expect(factory.simple('SitemapHandler', 'construct').isNoLanguage()).toBe(false);
+    });
 });
